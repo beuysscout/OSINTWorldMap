@@ -8,23 +8,32 @@ interface TimeSliderProps {
 
 export default function TimeSlider({ selectedYear, onChange, onClose }: TimeSliderProps) {
   const activeSnapshot =
-    selectedYear !== null ? HISTORICAL_SNAPSHOTS.find((s) => s.year === selectedYear) ?? null : null;
+    selectedYear !== null
+      ? (HISTORICAL_SNAPSHOTS.find((s) => s.year === selectedYear) ?? null)
+      : null;
 
   return (
     <div className="time-slider">
       {/* Panel header */}
       <div className="time-panel-header">
         <div className="time-panel-title">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+          >
             <circle cx="12" cy="12" r="10" />
             <polyline points="12 6 12 12 16 14" />
           </svg>
           Timeline
-          {activeSnapshot && (
-            <span className="time-panel-era">· {activeSnapshot.era}</span>
-          )}
+          {activeSnapshot && <span className="time-panel-era">· {activeSnapshot.era}</span>}
         </div>
-        <button className="time-close" onClick={onClose} title="Close timeline">×</button>
+        <button className="time-close" onClick={onClose} title="Close timeline">
+          ×
+        </button>
       </div>
 
       {/* Year nodes */}

@@ -18,18 +18,18 @@ import type { PowerAllianceCategory } from './powerAlliances';
 
 // All member lists in one place for shared assertions
 const ALL_LISTS: Record<PowerAllianceCategory, string[]> = {
-  nato:              NATO_MEMBERS,
-  csto:              CSTO_MEMBERS,
-  sco:               SCO_MEMBERS,
-  aukus:             AUKUS_MEMBERS,
-  quad:              QUAD_MEMBERS,
-  sphereUS:          US_SPHERE_COUNTRIES,
-  sphereChina:       CHINA_SPHERE_COUNTRIES,
-  sphereRussia:      RUSSIA_SPHERE_COUNTRIES,
-  unWestern:         UN_WESTERN_BLOC,
+  nato: NATO_MEMBERS,
+  csto: CSTO_MEMBERS,
+  sco: SCO_MEMBERS,
+  aukus: AUKUS_MEMBERS,
+  quad: QUAD_MEMBERS,
+  sphereUS: US_SPHERE_COUNTRIES,
+  sphereChina: CHINA_SPHERE_COUNTRIES,
+  sphereRussia: RUSSIA_SPHERE_COUNTRIES,
+  unWestern: UN_WESTERN_BLOC,
   unRussiaChinaBloc: UN_RUSSIA_CHINA_BLOC,
-  sanctionsUS:       US_SANCTIONS_COUNTRIES,
-  sanctionsEU:       EU_SANCTIONS_COUNTRIES,
+  sanctionsUS: US_SANCTIONS_COUNTRIES,
+  sanctionsEU: EU_SANCTIONS_COUNTRIES,
 };
 
 // ── Layer definitions ────────────────────────────────────────────────────────
@@ -46,7 +46,9 @@ describe('POWER_ALLIANCE_LAYER_DEFS', () => {
       expect(def.label, `${def.id}: label`).toBeTruthy();
       expect(def.description, `${def.id}: description`).toBeTruthy();
       expect(def.color, `${def.id}: color`).toMatch(/^#[0-9a-fA-F]{6}$/);
-      expect(['alliances', 'spheres', 'unVoting', 'sanctions'], `${def.id}: group`).toContain(def.group);
+      expect(['alliances', 'spheres', 'unVoting', 'sanctions'], `${def.id}: group`).toContain(
+        def.group,
+      );
     }
   });
 
@@ -90,23 +92,23 @@ describe('no duplicate codes within a list', () => {
 
 describe('formal alliance membership counts', () => {
   it('NATO has 32 members', () => expect(NATO_MEMBERS).toHaveLength(32));
-  it('CSTO has 6 members',  () => expect(CSTO_MEMBERS).toHaveLength(6));
-  it('SCO has 10 members',  () => expect(SCO_MEMBERS).toHaveLength(10));
+  it('CSTO has 6 members', () => expect(CSTO_MEMBERS).toHaveLength(6));
+  it('SCO has 10 members', () => expect(SCO_MEMBERS).toHaveLength(10));
   it('AUKUS has 3 members', () => expect(AUKUS_MEMBERS).toHaveLength(3));
-  it('QUAD has 4 members',  () => expect(QUAD_MEMBERS).toHaveLength(4));
+  it('QUAD has 4 members', () => expect(QUAD_MEMBERS).toHaveLength(4));
 });
 
 // ── Spot-check key memberships ────────────────────────────────────────────────
 
 describe('spot-check memberships', () => {
-  it('USA is in NATO',    () => expect(NATO_MEMBERS).toContain('USA'));
-  it('GBR is in NATO',    () => expect(NATO_MEMBERS).toContain('GBR'));
-  it('SWE is in NATO',    () => expect(NATO_MEMBERS).toContain('SWE'));
-  it('RUS is in CSTO',    () => expect(CSTO_MEMBERS).toContain('RUS'));
-  it('CHN is in SCO',     () => expect(SCO_MEMBERS).toContain('CHN'));
-  it('IRN is in SCO',     () => expect(SCO_MEMBERS).toContain('IRN'));
-  it('IND is in QUAD',    () => expect(QUAD_MEMBERS).toContain('IND'));
-  it('AUS is in AUKUS',   () => expect(AUKUS_MEMBERS).toContain('AUS'));
+  it('USA is in NATO', () => expect(NATO_MEMBERS).toContain('USA'));
+  it('GBR is in NATO', () => expect(NATO_MEMBERS).toContain('GBR'));
+  it('SWE is in NATO', () => expect(NATO_MEMBERS).toContain('SWE'));
+  it('RUS is in CSTO', () => expect(CSTO_MEMBERS).toContain('RUS'));
+  it('CHN is in SCO', () => expect(SCO_MEMBERS).toContain('CHN'));
+  it('IRN is in SCO', () => expect(SCO_MEMBERS).toContain('IRN'));
+  it('IND is in QUAD', () => expect(QUAD_MEMBERS).toContain('IND'));
+  it('AUS is in AUKUS', () => expect(AUKUS_MEMBERS).toContain('AUS'));
 
   // Non-members
   it('RUS is not in NATO', () => expect(NATO_MEMBERS).not.toContain('RUS'));

@@ -32,27 +32,52 @@ function formatPopulation(n: number | undefined): string {
   return n.toLocaleString();
 }
 
-export default function InfoPanel({ country, liveData, indicators, loading, onClose }: InfoPanelProps) {
+export default function InfoPanel({
+  country,
+  liveData,
+  indicators,
+  loading,
+  onClose,
+}: InfoPanelProps) {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
 
   return (
     <div className="info-panel">
       <div className="panel-header">
         <div className="panel-title-row">
-          {liveData?.flag && <img src={liveData.flag} alt={`${country.name} flag`} className="country-flag" />}
+          {liveData?.flag && (
+            <img src={liveData.flag} alt={`${country.name} flag`} className="country-flag" />
+          )}
           <div>
             <h2>{country.name}</h2>
-            <span className="capital">{country.capital} &middot; {country.region}</span>
+            <span className="capital">
+              {country.capital} &middot; {country.region}
+            </span>
           </div>
         </div>
-        <button className="btn btn-ghost btn-sm btn-circle text-base-content/50" onClick={onClose} aria-label="Close panel">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+        <button
+          className="btn btn-ghost btn-sm btn-circle text-base-content/50"
+          onClick={onClose}
+          aria-label="Close panel"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
       </div>
 
-      <div role="tablist" className="tabs tabs-border w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div
+        role="tablist"
+        className="tabs tabs-border w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
         {TABS.map((tab) => (
           <button
             key={tab.id}
@@ -67,10 +92,17 @@ export default function InfoPanel({ country, liveData, indicators, loading, onCl
 
       <div className="panel-body">
         {activeTab === 'overview' && (
-          <OverviewTab country={country} liveData={liveData} indicators={indicators} loading={loading} />
+          <OverviewTab
+            country={country}
+            liveData={liveData}
+            indicators={indicators}
+            loading={loading}
+          />
         )}
         {activeTab === 'history' && <HistoryTab country={country} />}
-        {activeTab === 'economics' && <EconomicsTab country={country} indicators={indicators} loading={loading} />}
+        {activeTab === 'economics' && (
+          <EconomicsTab country={country} indicators={indicators} loading={loading} />
+        )}
         {activeTab === 'geopolitics' && <GeopoliticsTab country={country} />}
         {activeTab === 'culture' && <CultureTab country={country} />}
       </div>
@@ -107,7 +139,9 @@ function OverviewTab({
         </div>
         <div className="stat-card">
           <span className="stat-label">Area</span>
-          <span className="stat-value">{liveData?.area ? `${liveData.area.toLocaleString()} km²` : 'N/A'}</span>
+          <span className="stat-value">
+            {liveData?.area ? `${liveData.area.toLocaleString()} km²` : 'N/A'}
+          </span>
         </div>
         <div className="stat-card">
           <span className="stat-label">GDP</span>
@@ -124,7 +158,9 @@ function OverviewTab({
         <div className="stat-card">
           <span className="stat-label">Pop. Growth</span>
           <span className="stat-value">
-            {indicators?.populationGrowth !== undefined ? `${indicators.populationGrowth.toFixed(2)}%` : 'N/A'}
+            {indicators?.populationGrowth !== undefined
+              ? `${indicators.populationGrowth.toFixed(2)}%`
+              : 'N/A'}
           </span>
         </div>
       </div>
@@ -197,7 +233,9 @@ function EconomicsTab({
         <h4>Key Sectors</h4>
         <div className="tag-list">
           {country.economics.keySectors.map((s) => (
-            <span key={s} className="badge badge-outline badge-primary badge-sm">{s}</span>
+            <span key={s} className="badge badge-outline badge-primary badge-sm">
+              {s}
+            </span>
           ))}
         </div>
       </div>
@@ -206,7 +244,9 @@ function EconomicsTab({
         <h4>Major Trade Partners</h4>
         <div className="tag-list">
           {country.economics.tradePartners.map((p) => (
-            <span key={p} className="badge badge-outline badge-success badge-sm">{p}</span>
+            <span key={p} className="badge badge-outline badge-success badge-sm">
+              {p}
+            </span>
           ))}
         </div>
       </div>
@@ -237,7 +277,9 @@ function GeopoliticsTab({ country }: { country: CountryStaticData }) {
         <h4>Alliances &amp; Organizations</h4>
         <div className="tag-list">
           {country.geopolitics.alliances.map((a) => (
-            <span key={a} className="badge badge-outline badge-info badge-sm">{a}</span>
+            <span key={a} className="badge badge-outline badge-info badge-sm">
+              {a}
+            </span>
           ))}
         </div>
       </div>
@@ -247,7 +289,9 @@ function GeopoliticsTab({ country }: { country: CountryStaticData }) {
           <h4>Tensions &amp; Rivals</h4>
           <div className="tag-list">
             {country.geopolitics.rivals.map((r) => (
-              <span key={r} className="badge badge-outline badge-error badge-sm">{r}</span>
+              <span key={r} className="badge badge-outline badge-error badge-sm">
+                {r}
+              </span>
             ))}
           </div>
         </div>
@@ -274,7 +318,9 @@ function CultureTab({ country }: { country: CountryStaticData }) {
         <h4>Languages</h4>
         <div className="tag-list">
           {country.culture.languages.map((l) => (
-            <span key={l} className="badge badge-outline badge-primary badge-sm">{l}</span>
+            <span key={l} className="badge badge-outline badge-primary badge-sm">
+              {l}
+            </span>
           ))}
         </div>
       </div>
@@ -283,7 +329,9 @@ function CultureTab({ country }: { country: CountryStaticData }) {
         <h4>Religions</h4>
         <div className="tag-list">
           {country.culture.religions.map((r) => (
-            <span key={r} className="badge badge-outline badge-primary badge-sm">{r}</span>
+            <span key={r} className="badge badge-outline badge-primary badge-sm">
+              {r}
+            </span>
           ))}
         </div>
       </div>

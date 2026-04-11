@@ -4,8 +4,18 @@
 export type MilitaryFeatureCategory = 'bases' | 'naval' | 'nuclear';
 
 export type MilitaryNation =
-  | 'US' | 'RU' | 'CN' | 'UK' | 'FR' | 'NATO'
-  | 'IN' | 'PK' | 'IL' | 'KP' | 'IR' | 'AU';
+  | 'US'
+  | 'RU'
+  | 'CN'
+  | 'UK'
+  | 'FR'
+  | 'NATO'
+  | 'IN'
+  | 'PK'
+  | 'IL'
+  | 'KP'
+  | 'IR'
+  | 'AU';
 
 export interface MilitaryInstallation {
   id: string;
@@ -64,18 +74,18 @@ export const NATION_LABELS: Record<MilitaryNation, string> = {
 
 // Colors by nation — used for circle fill in the bases/naval layers
 export const NATION_COLORS: Record<MilitaryNation, string> = {
-  US:    '#2196f3',
-  RU:    '#f44336',
-  CN:    '#ff5722',
-  UK:    '#9c27b0',
-  FR:    '#4caf50',
-  NATO:  '#00bcd4',
-  IN:    '#ff9800',
-  PK:    '#8bc34a',
-  IL:    '#3f51b5',
-  KP:    '#e91e63',
-  IR:    '#607d8b',
-  AU:    '#009688',
+  US: '#2196f3',
+  RU: '#f44336',
+  CN: '#ff5722',
+  UK: '#9c27b0',
+  FR: '#4caf50',
+  NATO: '#00bcd4',
+  IN: '#ff9800',
+  PK: '#8bc34a',
+  IL: '#3f51b5',
+  KP: '#e91e63',
+  IR: '#607d8b',
+  AU: '#009688',
 };
 
 // ── Land Military Bases ───────────────────────────────────────────────────────
@@ -87,7 +97,7 @@ export const militaryBases: MilitaryInstallation[] = [
     name: 'Ramstein Air Base',
     category: 'bases',
     nation: 'US',
-    coordinates: [7.60, 49.44],
+    coordinates: [7.6, 49.44],
     description: 'USAF hub in Europe; HQ US Air Forces in Europe. Key airlift and logistics node.',
   },
   {
@@ -95,7 +105,7 @@ export const militaryBases: MilitaryInstallation[] = [
     name: 'USAG Grafenwöhr',
     category: 'bases',
     nation: 'US',
-    coordinates: [11.97, 49.70],
+    coordinates: [11.97, 49.7],
     description: 'Largest US Army training area in Europe; primary ground forces hub.',
   },
   {
@@ -112,7 +122,8 @@ export const militaryBases: MilitaryInstallation[] = [
     category: 'bases',
     nation: 'US',
     coordinates: [28.49, 44.36],
-    description: 'Romanian air base; NATO eastern flank staging area significantly expanded post-2022.',
+    description:
+      'Romanian air base; NATO eastern flank staging area significantly expanded post-2022.',
   },
   {
     id: 'base-rota',
@@ -127,7 +138,7 @@ export const militaryBases: MilitaryInstallation[] = [
     name: 'İncirlik Air Base',
     category: 'bases',
     nation: 'US',
-    coordinates: [35.43, 37.00],
+    coordinates: [35.43, 37.0],
     description: 'USAF base in Turkey; hosts NATO nuclear weapons (B61 gravity bombs).',
   },
   {
@@ -152,7 +163,7 @@ export const militaryBases: MilitaryInstallation[] = [
     name: 'Al Dhafra Air Base',
     category: 'bases',
     nation: 'US',
-    coordinates: [54.50, 24.24],
+    coordinates: [54.5, 24.24],
     description: 'USAF base in UAE; hosts U-2, F-35, RQ-4 reconnaissance assets.',
   },
   {
@@ -160,7 +171,7 @@ export const militaryBases: MilitaryInstallation[] = [
     name: 'Camp Arifjan',
     category: 'bases',
     nation: 'US',
-    coordinates: [48.10, 29.10],
+    coordinates: [48.1, 29.1],
     description: 'Major US Army logistics base in Kuwait; pre-positioned equipment for region.',
   },
   {
@@ -209,7 +220,7 @@ export const militaryBases: MilitaryInstallation[] = [
     name: 'Guantanamo Bay',
     category: 'bases',
     nation: 'US',
-    coordinates: [-75.10, 19.90],
+    coordinates: [-75.1, 19.9],
     description: 'Oldest US overseas base; detention facility and Naval Station, Cuba.',
   },
   // Russia
@@ -218,8 +229,9 @@ export const militaryBases: MilitaryInstallation[] = [
     name: 'Khmeimim Air Base',
     category: 'bases',
     nation: 'RU',
-    coordinates: [35.79, 35.60],
-    description: 'Main Russian air operations base in Syria; established 2015, key Middle East projection.',
+    coordinates: [35.79, 35.6],
+    description:
+      'Main Russian air operations base in Syria; established 2015, key Middle East projection.',
   },
   {
     id: 'base-gyumri',
@@ -242,7 +254,7 @@ export const militaryBases: MilitaryInstallation[] = [
     name: 'Gudauta Base',
     category: 'bases',
     nation: 'RU',
-    coordinates: [41.12, 43.10],
+    coordinates: [41.12, 43.1],
     description: 'Russian base in Abkhazia (occupied Georgian territory) since 2008.',
   },
   {
@@ -260,7 +272,8 @@ export const militaryBases: MilitaryInstallation[] = [
     category: 'bases',
     nation: 'CN',
     coordinates: [43.28, 11.52],
-    description: 'China\'s first and only acknowledged overseas military base; logistics and naval support.',
+    description:
+      "China's first and only acknowledged overseas military base; logistics and naval support.",
   },
   {
     id: 'base-fiery-cross',
@@ -268,7 +281,8 @@ export const militaryBases: MilitaryInstallation[] = [
     category: 'bases',
     nation: 'CN',
     coordinates: [114.22, 9.55],
-    description: 'Artificial island base in Spratlys (disputed); runway, radar, and missile systems (OSINT).',
+    description:
+      'Artificial island base in Spratlys (disputed); runway, radar, and missile systems (OSINT).',
   },
   {
     id: 'base-mischief-reef',
@@ -276,7 +290,8 @@ export const militaryBases: MilitaryInstallation[] = [
     category: 'bases',
     nation: 'CN',
     coordinates: [115.53, 9.92],
-    description: 'Artificial island installation in disputed Spratlys; structures and military facilities.',
+    description:
+      'Artificial island installation in disputed Spratlys; structures and military facilities.',
   },
   {
     id: 'base-subi-reef',
@@ -292,7 +307,8 @@ export const militaryBases: MilitaryInstallation[] = [
     category: 'bases',
     nation: 'CN',
     coordinates: [112.34, 16.84],
-    description: 'Chinese garrison in disputed Paracels; YJ-12B anti-ship and HQ-9B SAM systems (OSINT).',
+    description:
+      'Chinese garrison in disputed Paracels; YJ-12B anti-ship and HQ-9B SAM systems (OSINT).',
   },
   // United Kingdom
   {
@@ -301,7 +317,8 @@ export const militaryBases: MilitaryInstallation[] = [
     category: 'bases',
     nation: 'UK',
     coordinates: [32.98, 34.58],
-    description: 'UK Sovereign Base Area in Cyprus; key Middle East and Eastern Mediterranean staging base.',
+    description:
+      'UK Sovereign Base Area in Cyprus; key Middle East and Eastern Mediterranean staging base.',
   },
   {
     id: 'base-gibraltar',
@@ -309,7 +326,8 @@ export const militaryBases: MilitaryInstallation[] = [
     category: 'bases',
     nation: 'UK',
     coordinates: [-5.35, 36.14],
-    description: 'UK-controlled territory at the Strait of Gibraltar; commands Atlantic–Mediterranean passage.',
+    description:
+      'UK-controlled territory at the Strait of Gibraltar; commands Atlantic–Mediterranean passage.',
   },
   {
     id: 'base-falklands',
@@ -317,7 +335,8 @@ export const militaryBases: MilitaryInstallation[] = [
     category: 'bases',
     nation: 'UK',
     coordinates: [-58.45, -51.82],
-    description: 'UK military hub in the Falkland Islands; Typhoon fighters, garrison, and naval support.',
+    description:
+      'UK military hub in the Falkland Islands; Typhoon fighters, garrison, and naval support.',
   },
   // France
   {
@@ -330,15 +349,16 @@ export const militaryBases: MilitaryInstallation[] = [
   },
   {
     id: 'base-abidjan',
-    name: 'Forces Côte d\'Ivoire',
+    name: "Forces Côte d'Ivoire",
     category: 'bases',
     nation: 'FR',
     coordinates: [-4.02, 5.35],
-    description: 'French military presence in Abidjan; regional rapid reaction force for West Africa.',
+    description:
+      'French military presence in Abidjan; regional rapid reaction force for West Africa.',
   },
   {
     id: 'base-ndjamena',
-    name: 'N\'Djamena Air Base',
+    name: "N'Djamena Air Base",
     category: 'bases',
     nation: 'FR',
     coordinates: [15.04, 12.13],
@@ -363,8 +383,8 @@ export const navalBases: MilitaryInstallation[] = [
     name: 'Naval Station Norfolk',
     category: 'naval',
     nation: 'US',
-    coordinates: [-76.30, 36.93],
-    description: 'World\'s largest naval base; HQ US Fleet Forces Command and 2nd Fleet.',
+    coordinates: [-76.3, 36.93],
+    description: "World's largest naval base; HQ US Fleet Forces Command and 2nd Fleet.",
   },
   {
     id: 'naval-sandiego',
@@ -387,7 +407,7 @@ export const navalBases: MilitaryInstallation[] = [
     name: 'Naval Submarine Base Kings Bay',
     category: 'naval',
     nation: 'US',
-    coordinates: [-81.91, 30.80],
+    coordinates: [-81.91, 30.8],
     description: 'Homeport of US Atlantic Trident SSBN fleet, Georgia.',
   },
   {
@@ -412,7 +432,8 @@ export const navalBases: MilitaryInstallation[] = [
     category: 'naval',
     nation: 'US',
     coordinates: [50.59, 26.22],
-    description: 'HQ US Naval Forces Central Command and 5th Fleet; controls Persian Gulf–Indian Ocean.',
+    description:
+      'HQ US Naval Forces Central Command and 5th Fleet; controls Persian Gulf–Indian Ocean.',
   },
   {
     id: 'naval-changi',
@@ -445,7 +466,8 @@ export const navalBases: MilitaryInstallation[] = [
     category: 'naval',
     nation: 'RU',
     coordinates: [37.77, 44.72],
-    description: 'Primary Russian Black Sea Fleet base since Sevastopol became contested post-2022.',
+    description:
+      'Primary Russian Black Sea Fleet base since Sevastopol became contested post-2022.',
   },
   {
     id: 'naval-tartus',
@@ -453,7 +475,7 @@ export const navalBases: MilitaryInstallation[] = [
     category: 'naval',
     nation: 'RU',
     coordinates: [35.87, 34.89],
-    description: 'Russia\'s only Mediterranean naval base in Syria; expanded under 2017 agreement.',
+    description: "Russia's only Mediterranean naval base in Syria; expanded under 2017 agreement.",
   },
   {
     id: 'naval-baltiysk',
@@ -470,7 +492,8 @@ export const navalBases: MilitaryInstallation[] = [
     category: 'naval',
     nation: 'CN',
     coordinates: [109.54, 18.22],
-    description: 'Major PLAN base in Hainan; hosts Type 094 Jin-class SSBNs and nuclear submarines.',
+    description:
+      'Major PLAN base in Hainan; hosts Type 094 Jin-class SSBNs and nuclear submarines.',
   },
   {
     id: 'naval-zhanjiang',
@@ -554,7 +577,7 @@ export const navalBases: MilitaryInstallation[] = [
     category: 'naval',
     nation: 'AU',
     coordinates: [115.69, -32.12],
-    description: 'Australia\'s primary western naval base; designated future AUKUS SSN homeport.',
+    description: "Australia's primary western naval base; designated future AUKUS SSN homeport.",
   },
 ];
 
@@ -594,7 +617,7 @@ export const nuclearSites: MilitaryInstallation[] = [
     name: 'Ghedi Air Base',
     category: 'nuclear',
     nation: 'NATO',
-    coordinates: [10.27, 45.40],
+    coordinates: [10.27, 45.4],
     description: 'NATO nuclear sharing site; B61 bombs hosted alongside Italian PA-200 Tornados.',
     facilityType: 'NATO Nuclear Storage',
   },
@@ -603,7 +626,7 @@ export const nuclearSites: MilitaryInstallation[] = [
     name: 'Aviano Air Base',
     category: 'nuclear',
     nation: 'US',
-    coordinates: [12.60, 46.03],
+    coordinates: [12.6, 46.03],
     description: 'NATO nuclear sharing site; estimated 50 B61 bombs, Italy. USAF F-16s certified.',
     facilityType: 'NATO Nuclear Storage',
   },
@@ -612,8 +635,9 @@ export const nuclearSites: MilitaryInstallation[] = [
     name: 'İncirlik — Nuclear Vault',
     category: 'nuclear',
     nation: 'NATO',
-    coordinates: [35.43, 37.00],
-    description: 'NATO nuclear sharing site in Turkey; ~50 B61 bombs. Access periodically contested.',
+    coordinates: [35.43, 37.0],
+    description:
+      'NATO nuclear sharing site in Turkey; ~50 B61 bombs. Access periodically contested.',
     facilityType: 'NATO Nuclear Storage',
   },
   // United States — ICBM fields
@@ -677,7 +701,7 @@ export const nuclearSites: MilitaryInstallation[] = [
     name: 'Kozelsk ICBM Field',
     category: 'nuclear',
     nation: 'RU',
-    coordinates: [35.75, 54.00],
+    coordinates: [35.75, 54.0],
     description: 'SS-19 / RS-18 Stiletto ICBM silo field, western Russia.',
     facilityType: 'ICBM Field',
   },
@@ -686,8 +710,8 @@ export const nuclearSites: MilitaryInstallation[] = [
     name: 'Tatishchevo ICBM Base',
     category: 'nuclear',
     nation: 'RU',
-    coordinates: [45.50, 51.75],
-    description: 'RS-12M2 Topol-M / RS-24 Yars silos; one of Russia\'s largest ICBM garrisons.',
+    coordinates: [45.5, 51.75],
+    description: "RS-12M2 Topol-M / RS-24 Yars silos; one of Russia's largest ICBM garrisons.",
     facilityType: 'ICBM Field',
   },
   {
@@ -695,7 +719,7 @@ export const nuclearSites: MilitaryInstallation[] = [
     name: 'Uzhur ICBM Field',
     category: 'nuclear',
     nation: 'RU',
-    coordinates: [89.83, 55.30],
+    coordinates: [89.83, 55.3],
     description: 'RS-20 Voevoda / SS-18 Satan heavy ICBM silo field, Siberia.',
     facilityType: 'ICBM Field',
   },
@@ -715,7 +739,8 @@ export const nuclearSites: MilitaryInstallation[] = [
     category: 'nuclear',
     nation: 'UK',
     coordinates: [-1.22, 51.38],
-    description: 'UK nuclear warhead design and production facility. Warheads stored at RNAD Coulport.',
+    description:
+      'UK nuclear warhead design and production facility. Warheads stored at RNAD Coulport.',
     facilityType: 'Warhead Production',
   },
   {
@@ -733,8 +758,8 @@ export const nuclearSites: MilitaryInstallation[] = [
     name: 'Île Longue SSBN Base',
     category: 'nuclear',
     nation: 'FR',
-    coordinates: [-4.52, 48.30],
-    description: 'France\'s sole SSBN base; Triomphant-class submarines with M51 SLBMs.',
+    coordinates: [-4.52, 48.3],
+    description: "France's sole SSBN base; Triomphant-class submarines with M51 SLBMs.",
     facilityType: 'SSBN Base',
   },
   {
@@ -753,7 +778,8 @@ export const nuclearSites: MilitaryInstallation[] = [
     category: 'nuclear',
     nation: 'CN',
     coordinates: [97.54, 40.48],
-    description: 'Large DF-41 ICBM silo field discovered 2021; ~120 silos (OSINT/satellite imagery).',
+    description:
+      'Large DF-41 ICBM silo field discovered 2021; ~120 silos (OSINT/satellite imagery).',
     facilityType: 'ICBM Silo Field',
   },
   {
@@ -770,8 +796,9 @@ export const nuclearSites: MilitaryInstallation[] = [
     name: 'Ordos ICBM Silo Field',
     category: 'nuclear',
     nation: 'CN',
-    coordinates: [110.00, 38.85],
-    description: 'Third PLA Rocket Force DF-41 silo field identified via satellite imagery (OSINT).',
+    coordinates: [110.0, 38.85],
+    description:
+      'Third PLA Rocket Force DF-41 silo field identified via satellite imagery (OSINT).',
     facilityType: 'ICBM Silo Field',
   },
   // Pakistan
@@ -781,7 +808,8 @@ export const nuclearSites: MilitaryInstallation[] = [
     category: 'nuclear',
     nation: 'PK',
     coordinates: [73.39, 33.71],
-    description: 'Pakistan\'s primary uranium enrichment facility; birthplace of Pakistani nuclear program.',
+    description:
+      "Pakistan's primary uranium enrichment facility; birthplace of Pakistani nuclear program.",
     facilityType: 'Enrichment Facility',
   },
   {
@@ -800,7 +828,8 @@ export const nuclearSites: MilitaryInstallation[] = [
     category: 'nuclear',
     nation: 'IN',
     coordinates: [72.93, 19.02],
-    description: 'Bhabha Atomic Research Centre; India\'s primary nuclear R&D and plutonium reprocessing.',
+    description:
+      "Bhabha Atomic Research Centre; India's primary nuclear R&D and plutonium reprocessing.",
     facilityType: 'Research / Reprocessing',
   },
   {
@@ -808,8 +837,9 @@ export const nuclearSites: MilitaryInstallation[] = [
     name: 'INS Arihant SSBN Base',
     category: 'nuclear',
     nation: 'IN',
-    coordinates: [83.30, 17.72],
-    description: 'Indian SSBN facility near Visakhapatnam; homeport of INS Arihant and INS Arighaat.',
+    coordinates: [83.3, 17.72],
+    description:
+      'Indian SSBN facility near Visakhapatnam; homeport of INS Arihant and INS Arighaat.',
     facilityType: 'SSBN Base',
   },
   // Israel
@@ -818,8 +848,9 @@ export const nuclearSites: MilitaryInstallation[] = [
     name: 'Negev Nuclear Research Center (Dimona)',
     category: 'nuclear',
     nation: 'IL',
-    coordinates: [35.08, 31.00],
-    description: 'Israel\'s presumed plutonium production reactor. Israel maintains nuclear ambiguity policy.',
+    coordinates: [35.08, 31.0],
+    description:
+      "Israel's presumed plutonium production reactor. Israel maintains nuclear ambiguity policy.",
     facilityType: 'Presumed Production Reactor',
   },
   // North Korea
@@ -829,7 +860,8 @@ export const nuclearSites: MilitaryInstallation[] = [
     category: 'nuclear',
     nation: 'KP',
     coordinates: [125.75, 39.79],
-    description: 'North Korea\'s primary nuclear complex; 5MW reactor, enrichment, and reprocessing.',
+    description:
+      "North Korea's primary nuclear complex; 5MW reactor, enrichment, and reprocessing.",
     facilityType: 'Nuclear Complex',
   },
   {
@@ -838,7 +870,8 @@ export const nuclearSites: MilitaryInstallation[] = [
     category: 'nuclear',
     nation: 'KP',
     coordinates: [129.08, 41.27],
-    description: 'Site of all six North Korean nuclear tests (2006–2017). Tunnels partially collapsed.',
+    description:
+      'Site of all six North Korean nuclear tests (2006–2017). Tunnels partially collapsed.',
     facilityType: 'Nuclear Test Site',
   },
   {
@@ -857,7 +890,8 @@ export const nuclearSites: MilitaryInstallation[] = [
     category: 'nuclear',
     nation: 'IR',
     coordinates: [51.73, 33.73],
-    description: 'Iran\'s main uranium enrichment site; underground cascade halls. Subject to IAEA monitoring.',
+    description:
+      "Iran's main uranium enrichment site; underground cascade halls. Subject to IAEA monitoring.",
     facilityType: 'Enrichment Facility',
   },
   {
@@ -875,7 +909,7 @@ export const nuclearSites: MilitaryInstallation[] = [
     category: 'nuclear',
     nation: 'IR',
     coordinates: [50.89, 28.83],
-    description: 'Russian-built 1000 MW reactor; Iran\'s only operational nuclear power plant.',
+    description: "Russian-built 1000 MW reactor; Iran's only operational nuclear power plant.",
     facilityType: 'Nuclear Power Plant',
   },
   {
@@ -884,7 +918,8 @@ export const nuclearSites: MilitaryInstallation[] = [
     category: 'nuclear',
     nation: 'IR',
     coordinates: [51.72, 32.64],
-    description: 'Uranium conversion facility (UF6 production); research reactors and fuel fabrication.',
+    description:
+      'Uranium conversion facility (UF6 production); research reactors and fuel fabrication.',
     facilityType: 'Conversion Facility',
   },
 ];

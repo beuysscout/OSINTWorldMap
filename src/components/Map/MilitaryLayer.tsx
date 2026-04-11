@@ -14,9 +14,10 @@ interface MilitaryLayerProps {
   activeLayers: Set<MilitaryFeatureCategory>;
 }
 
-const COLORS = Object.fromEntries(
-  MILITARY_LAYER_DEFS.map((d) => [d.id, d.color]),
-) as Record<MilitaryFeatureCategory, string>;
+const COLORS = Object.fromEntries(MILITARY_LAYER_DEFS.map((d) => [d.id, d.color])) as Record<
+  MilitaryFeatureCategory,
+  string
+>;
 
 function vis(active: boolean) {
   return { visibility: active ? ('visible' as const) : ('none' as const) };
@@ -25,50 +26,53 @@ function vis(active: boolean) {
 // Build a Mapbox match expression for nation → color
 function nationColorExpression(fallback: string) {
   const pairs = Object.entries(NATION_COLORS).flatMap(([nation, color]) => [nation, color]);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
   return ['match', ['get', 'nation'], ...pairs, fallback] as any;
 }
 
 export default function MilitaryLayer({ activeLayers }: MilitaryLayerProps) {
-  const pointsGeoJSON = useMemo<FeatureCollection<Point>>(() => ({
-    type: 'FeatureCollection',
-    features: [
-      ...militaryBases.map((b) => ({
-        type: 'Feature' as const,
-        id: b.id,
-        geometry: { type: 'Point' as const, coordinates: b.coordinates },
-        properties: {
-          category: b.category,
-          name: b.name,
-          nation: b.nation,
-          description: b.description ?? null,
-        },
-      })),
-      ...navalBases.map((b) => ({
-        type: 'Feature' as const,
-        id: b.id,
-        geometry: { type: 'Point' as const, coordinates: b.coordinates },
-        properties: {
-          category: b.category,
-          name: b.name,
-          nation: b.nation,
-          description: b.description ?? null,
-        },
-      })),
-      ...nuclearSites.map((b) => ({
-        type: 'Feature' as const,
-        id: b.id,
-        geometry: { type: 'Point' as const, coordinates: b.coordinates },
-        properties: {
-          category: b.category,
-          name: b.name,
-          nation: b.nation,
-          description: b.description ?? null,
-          facilityType: b.facilityType ?? null,
-        },
-      })),
-    ],
-  }), []);
+  const pointsGeoJSON = useMemo<FeatureCollection<Point>>(
+    () => ({
+      type: 'FeatureCollection',
+      features: [
+        ...militaryBases.map((b) => ({
+          type: 'Feature' as const,
+          id: b.id,
+          geometry: { type: 'Point' as const, coordinates: b.coordinates },
+          properties: {
+            category: b.category,
+            name: b.name,
+            nation: b.nation,
+            description: b.description ?? null,
+          },
+        })),
+        ...navalBases.map((b) => ({
+          type: 'Feature' as const,
+          id: b.id,
+          geometry: { type: 'Point' as const, coordinates: b.coordinates },
+          properties: {
+            category: b.category,
+            name: b.name,
+            nation: b.nation,
+            description: b.description ?? null,
+          },
+        })),
+        ...nuclearSites.map((b) => ({
+          type: 'Feature' as const,
+          id: b.id,
+          geometry: { type: 'Point' as const, coordinates: b.coordinates },
+          properties: {
+            category: b.category,
+            name: b.name,
+            nation: b.nation,
+            description: b.description ?? null,
+            facilityType: b.facilityType ?? null,
+          },
+        })),
+      ],
+    }),
+    [],
+  );
 
   const basesActive = activeLayers.has('bases');
   const navalActive = activeLayers.has('naval');

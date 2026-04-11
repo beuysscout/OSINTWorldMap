@@ -5,7 +5,9 @@ const WORLD_BANK_BASE = 'https://api.worldbank.org/v2';
 
 export async function fetchCountryLiveData(code: string): Promise<LiveCountryData | null> {
   try {
-    const res = await fetch(`${REST_COUNTRIES_BASE}/alpha/${code}?fields=population,area,flags,currencies`);
+    const res = await fetch(
+      `${REST_COUNTRIES_BASE}/alpha/${code}?fields=population,area,flags,currencies`,
+    );
     if (!res.ok) return null;
     const data = await res.json();
     return {
@@ -26,7 +28,7 @@ export async function fetchWorldBankIndicators(code: string): Promise<WorldBankI
   const fetchIndicator = async (indicator: string): Promise<number | undefined> => {
     try {
       const res = await fetch(
-        `${WORLD_BANK_BASE}/country/${code}/indicator/${indicator}?date=${year - 2}:${year}&format=json&per_page=5`
+        `${WORLD_BANK_BASE}/country/${code}/indicator/${indicator}?date=${year - 2}:${year}&format=json&per_page=5`,
       );
       if (!res.ok) return undefined;
       const data = await res.json();

@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback } from 'react';
 import WorldMap from './components/Map/WorldMap';
+import { useTheme } from './hooks/useTheme';
 import InfoPanel from './components/Panel/InfoPanel';
 import RelationshipCard from './components/Panel/RelationshipCard';
 import AllianceDrag from './components/Simulation/AllianceDrag';
@@ -8,6 +9,7 @@ import { useLiveData } from './hooks/useCountryData';
 import { SCENARIOS, getActiveRoles } from './data/allianceDrag';
 
 export default function App() {
+  const { theme, toggleTheme } = useTheme();
   const [selectedCode, setSelectedCode] = useState<string | null>(null); // alpha-3
   const [compareCode, setCompareCode] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
@@ -102,6 +104,7 @@ export default function App() {
           historicalYear={historicalYear}
           onHistoricalYearChange={setHistoricalYear}
           onSimulate={() => setSimPicking(true)}
+          colorScheme={theme}
         />
 
         {/* Floating UI layer — pointer-events disabled on wrapper, enabled per child */}
@@ -110,7 +113,14 @@ export default function App() {
             {/* Brand + search card — hidden when side drawer is open */}
             <div className={`search-card${panelOpen ? ' search-card--hidden' : ''}`}>
               <div className="brand-mark">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
                   <circle cx="12" cy="12" r="10" />
                   <line x1="2" y1="12" x2="22" y2="12" />
                   <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
@@ -119,7 +129,15 @@ export default function App() {
               </div>
 
               <div className="search-row">
-                <svg className="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <svg
+                  className="search-icon"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                >
                   <circle cx="11" cy="11" r="8" />
                   <line x1="21" y1="21" x2="16.65" y2="16.65" />
                 </svg>
@@ -140,6 +158,40 @@ export default function App() {
                     ✕
                   </button>
                 )}
+                <button
+                  type="button"
+                  className="theme-toggle-btn"
+                  onClick={toggleTheme}
+                  title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                  aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                >
+                  {theme === 'dark' ? (
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden
+                    >
+                      <circle cx="12" cy="12" r="4" />
+                      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                    </svg>
+                  ) : (
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      aria-hidden
+                    >
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                  )}
+                </button>
               </div>
             </div>
 
@@ -148,7 +200,14 @@ export default function App() {
               <ul className="search-suggestions">
                 {suggestions.map((s) => (
                   <li key={s.code} onClick={() => handleSearchSelect(s.code)}>
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
                       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                       <circle cx="12" cy="10" r="3" />
                     </svg>
@@ -161,8 +220,8 @@ export default function App() {
         </div>
 
         {/* Country panels — hidden during simulation */}
-        {!simScenarioId && (
-          selectedCountry && compareCountry ? (
+        {!simScenarioId &&
+          (selectedCountry && compareCountry ? (
             <RelationshipCard
               countryA={selectedCountry}
               countryB={compareCountry}
@@ -179,8 +238,7 @@ export default function App() {
               loading={loading}
               onClose={handleClose}
             />
-          ) : null
-        )}
+          ) : null)}
 
         {/* Alliance Drag simulation — picker + controls (trigger chip lives in WorldMap chips bar) */}
         <AllianceDrag

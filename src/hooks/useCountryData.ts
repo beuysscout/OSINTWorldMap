@@ -46,8 +46,10 @@ export function useLiveData(countryCode: string | null) {
       if (!cancelled) setLoading(false);
     };
 
-    load();
-    return () => { cancelled = true; };
+    void load();
+    return () => {
+      cancelled = true;
+    };
   }, [countryCode]);
 
   return { liveData, indicators, loading };

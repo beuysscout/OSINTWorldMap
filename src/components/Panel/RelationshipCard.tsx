@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { CountryStaticData, LiveCountryData } from '../../types';
+import type { CountryStaticData } from '../../types';
 import { computeRelationship, type RelationshipLevel } from '../../data/relationships';
 
 interface RelationshipCardProps {
@@ -12,10 +12,10 @@ interface RelationshipCardProps {
 }
 
 const LEVEL_STYLES: Record<RelationshipLevel, { color: string; bg: string; dot: string }> = {
-  ally:    { color: '#1a7f4b', bg: 'rgba(26,127,75,0.1)',   dot: '#1a7f4b' },
-  partner: { color: '#1d6fa8', bg: 'rgba(29,111,168,0.1)',  dot: '#1d6fa8' },
-  neutral: { color: '#7a6a30', bg: 'rgba(122,106,48,0.1)',  dot: '#9a8840' },
-  rival:   { color: '#b5371a', bg: 'rgba(181,55,26,0.1)',   dot: '#c94124' },
+  ally: { color: '#1a7f4b', bg: 'rgba(26,127,75,0.1)', dot: '#1a7f4b' },
+  partner: { color: '#1d6fa8', bg: 'rgba(29,111,168,0.1)', dot: '#1d6fa8' },
+  neutral: { color: '#7a6a30', bg: 'rgba(122,106,48,0.1)', dot: '#9a8840' },
+  rival: { color: '#b5371a', bg: 'rgba(181,55,26,0.1)', dot: '#c94124' },
 };
 
 export default function RelationshipCard({
@@ -39,9 +39,7 @@ export default function RelationshipCard({
       <div className="rel-header">
         <div className="rel-countries">
           <div className="rel-country-a">
-            {flagA && (
-              <img src={flagA} alt={countryA.name} className="rel-flag rel-flag-a" />
-            )}
+            {flagA && <img src={flagA} alt={countryA.name} className="rel-flag rel-flag-a" />}
             <span className="rel-country-name">{countryA.name}</span>
           </div>
 
@@ -51,7 +49,14 @@ export default function RelationshipCard({
             title="Swap countries"
             aria-label="Swap countries"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            >
               <path d="M7 16V4m0 0L3 8m4-4l4 4" />
               <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
             </svg>
@@ -59,9 +64,7 @@ export default function RelationshipCard({
 
           <div className="rel-country-b">
             <span className="rel-country-name">{countryB.name}</span>
-            {flagB && (
-              <img src={flagB} alt={countryB.name} className="rel-flag rel-flag-b" />
-            )}
+            {flagB && <img src={flagB} alt={countryB.name} className="rel-flag rel-flag-b" />}
           </div>
         </div>
 
@@ -70,8 +73,16 @@ export default function RelationshipCard({
           onClick={onClose}
           aria-label="Close"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
       </div>
@@ -79,12 +90,16 @@ export default function RelationshipCard({
       {/* Relationship level badge */}
       <div className="rel-level-bar" style={{ background: style.bg }}>
         <span className="rel-level-dot" style={{ background: style.dot }} />
-        <span className="rel-level-label" style={{ color: style.color }}>{rel.levelLabel}</span>
+        <span className="rel-level-label" style={{ color: style.color }}>
+          {rel.levelLabel}
+        </span>
         <span className="rel-level-sub" style={{ color: style.color }}>
           {rel.level === 'rival' && 'Designated rivals'}
           {rel.level === 'ally' && 'Formal alliance members'}
           {rel.level === 'partner' && 'Bilateral trade relationship'}
-          {rel.level === 'neutral' && rel.sharedAlliances.length > 0 && 'Rivals with shared memberships'}
+          {rel.level === 'neutral' &&
+            rel.sharedAlliances.length > 0 &&
+            'Rivals with shared memberships'}
           {rel.level === 'neutral' && rel.sharedAlliances.length === 0 && 'Limited documented ties'}
         </span>
       </div>
@@ -96,7 +111,9 @@ export default function RelationshipCard({
             <div className="rel-section-label">Shared Organizations</div>
             <div className="tag-list">
               {rel.sharedAlliances.map((a) => (
-                <span key={a} className="badge badge-outline badge-info badge-sm">{a}</span>
+                <span key={a} className="badge badge-outline badge-info badge-sm">
+                  {a}
+                </span>
               ))}
             </div>
           </div>
@@ -149,7 +166,9 @@ export default function RelationshipCard({
                 <span className="rel-sub-label">Languages</span>
                 <div className="tag-list">
                   {rel.sharedLanguages.map((l) => (
-                    <span key={l} className="badge badge-outline badge-primary badge-sm">{l}</span>
+                    <span key={l} className="badge badge-outline badge-primary badge-sm">
+                      {l}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -159,7 +178,9 @@ export default function RelationshipCard({
                 <span className="rel-sub-label">Religions</span>
                 <div className="tag-list">
                   {rel.sharedReligions.map((r) => (
-                    <span key={r} className="badge badge-outline badge-primary badge-sm">{r}</span>
+                    <span key={r} className="badge badge-outline badge-primary badge-sm">
+                      {r}
+                    </span>
                   ))}
                 </div>
               </div>
@@ -180,7 +201,9 @@ export default function RelationshipCard({
               <div className="rel-interests-country">{countryA.name}</div>
               <ul className="rel-list">
                 {countryA.geopolitics.strategicInterests.map((s) => (
-                  <li key={s} className="rel-list-item rel-list-item--neutral">{s}</li>
+                  <li key={s} className="rel-list-item rel-list-item--neutral">
+                    {s}
+                  </li>
                 ))}
               </ul>
             </div>
@@ -188,7 +211,9 @@ export default function RelationshipCard({
               <div className="rel-interests-country">{countryB.name}</div>
               <ul className="rel-list">
                 {countryB.geopolitics.strategicInterests.map((s) => (
-                  <li key={s} className="rel-list-item rel-list-item--neutral">{s}</li>
+                  <li key={s} className="rel-list-item rel-list-item--neutral">
+                    {s}
+                  </li>
                 ))}
               </ul>
             </div>

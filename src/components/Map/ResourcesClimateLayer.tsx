@@ -47,20 +47,18 @@ function buildMatchById<L extends string>(
   data: Record<string, L>,
   colorMap: Record<L, string>,
   fallback = 'transparent',
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): any {
   const pairs = Object.entries(data).flatMap(([code, level]) => [code, colorMap[level]]);
   return ['match', ['id'], ...pairs, fallback];
 }
 
 // match expression on the 'mineralType' feature property
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 function buildMineralColorExpr(fallback: string): any {
   const pairs = Object.entries(MINERAL_COLORS).flatMap(([type, color]) => [type, color]);
   return ['match', ['get', 'mineralType'], ...pairs, fallback];
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const MINERAL_RADIUS_EXPR: any = ['match', ['get', 'scale'], 'major', 7, 5];
 
 export default function ResourcesClimateLayer({ activeLayers }: ResourcesClimateLayerProps) {
@@ -98,10 +96,10 @@ export default function ResourcesClimateLayer({ activeLayers }: ResourcesClimate
   );
   const mineralColorExpr = useMemo(() => buildMineralColorExpr(_COLORS.minerals), []);
 
-  const mineralsActive  = activeLayers.has('minerals');
-  const waterActive     = activeLayers.has('waterStress');
-  const foodActive      = activeLayers.has('foodImport');
-  const climateActive   = activeLayers.has('climateDisplacement');
+  const mineralsActive = activeLayers.has('minerals');
+  const waterActive = activeLayers.has('waterStress');
+  const foodActive = activeLayers.has('foodImport');
+  const climateActive = activeLayers.has('climateDisplacement');
 
   return (
     <>

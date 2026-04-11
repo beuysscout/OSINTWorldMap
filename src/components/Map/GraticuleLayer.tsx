@@ -30,7 +30,13 @@ function buildGraticule(): FeatureCollection<LineString> {
 
 const GRATICULE_DATA = buildGraticule();
 
-export default function GraticuleLayer({ visible = true }: { visible?: boolean }) {
+export default function GraticuleLayer({
+  visible = true,
+  lineColor = '#a09880',
+}: {
+  visible?: boolean;
+  lineColor?: string;
+}) {
   if (!visible) return null;
   return (
     <Source id="graticule" type="geojson" data={GRATICULE_DATA}>
@@ -38,9 +44,9 @@ export default function GraticuleLayer({ visible = true }: { visible?: boolean }
         id="graticule-lines"
         type="line"
         paint={{
-          'line-color': '#a09880',
-          'line-width': 0.4,
-          'line-opacity': 0.5,
+          'line-color': lineColor,
+          'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.4, 8, 0.38, 11, 0.15],
+          'line-opacity': ['interpolate', ['linear'], ['zoom'], 2, 0.5, 6, 0.45, 9, 0.12, 11, 0],
         }}
       />
     </Source>

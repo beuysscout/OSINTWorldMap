@@ -30,9 +30,11 @@ Without it, certain countries (Russia, China, others) are silently excluded or d
 ## Country Feature IDs
 
 The `countries` source uses:
+
 ```ts
 promoteId={{ country_boundaries: 'iso_3166_1_alpha_3' }}
 ```
+
 Feature IDs are **alpha-3 strings** (e.g. `"RUS"`, `"CHN"`), not numeric. All `setFeatureState` and `removeFeatureState` calls use alpha-3 codes.
 
 ## Coordinate Convention
@@ -44,11 +46,13 @@ Feature IDs are **alpha-3 strings** (e.g. `"RUS"`, `"CHN"`), not numeric. All `s
 ## State Ownership
 
 **`App.tsx`** owns all cross-cutting state:
+
 - `selectedCode` / `compareCode` — alpha-3 codes for selected and compared countries
 - `simScenarioId` / `simStep` — Alliance Drag simulation scenario and step
 - `historicalYear` — active year for historical borders mode
 
 **`WorldMap.tsx`** owns local map state:
+
 - Layer visibility sets (`activeLayers`, `activeNaturalLayers`, `activeMilitaryLayers`, `activeResourcesLayers`)
 - Tooltip content and position
 - Panel/chip open flags (`layerPanelOpen`, `timelineOpen`)
@@ -57,11 +61,11 @@ Feature IDs are **alpha-3 strings** (e.g. `"RUS"`, `"CHN"`), not numeric. All `s
 
 Click behavior changes based on active mode — do not break these exclusions:
 
-| Mode | Trigger | Click behavior |
-|------|---------|----------------|
-| Normal | default | First click selects; second click on different country compares |
-| Historical | `historicalYear !== null` | Click disabled; empire tooltip shown |
-| Simulation | `simulationRoles != null` | Click disabled; countries colored by conflict role |
+| Mode       | Trigger                   | Click behavior                                                  |
+| ---------- | ------------------------- | --------------------------------------------------------------- |
+| Normal     | default                   | First click selects; second click on different country compares |
+| Historical | `historicalYear !== null` | Click disabled; empire tooltip shown                            |
+| Simulation | `simulationRoles != null` | Click disabled; countries colored by conflict role              |
 
 ## Adding New Overlay Layers
 

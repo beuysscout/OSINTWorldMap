@@ -8,50 +8,55 @@ An interactive world map application where users can explore countries and learn
 
 ## Tech Stack
 
-| Layer | Technology | Rationale |
-|-------|-----------|-----------|
-| Frontend | React 18 + TypeScript | Strong ecosystem, type safety, component model |
-| Map Engine | React-Leaflet + Leaflet.js | Free, open-source, no API key required for base tiles |
-| GeoJSON | Natural Earth Data | Public domain country boundaries |
-| Styling | Tailwind CSS | Rapid UI development, responsive by default |
-| State Management | Zustand | Lightweight, minimal boilerplate |
-| Build Tool | Vite | Fast HMR, modern defaults for React+TS |
-| Data Fetching | TanStack Query (React Query) | Caching, deduplication, background refresh for API data |
-| Deployment | Vercel | Free tier, instant deploys from Git, edge CDN |
+| Layer            | Technology                   | Rationale                                               |
+| ---------------- | ---------------------------- | ------------------------------------------------------- |
+| Frontend         | React 18 + TypeScript        | Strong ecosystem, type safety, component model          |
+| Map Engine       | React-Leaflet + Leaflet.js   | Free, open-source, no API key required for base tiles   |
+| GeoJSON          | Natural Earth Data           | Public domain country boundaries                        |
+| Styling          | Tailwind CSS                 | Rapid UI development, responsive by default             |
+| State Management | Zustand                      | Lightweight, minimal boilerplate                        |
+| Build Tool       | Vite                         | Fast HMR, modern defaults for React+TS                  |
+| Data Fetching    | TanStack Query (React Query) | Caching, deduplication, background refresh for API data |
+| Deployment       | Vercel                       | Free tier, instant deploys from Git, edge CDN           |
 
 ---
 
 ## Data Strategy (Hybrid Approach)
 
 ### Static Baseline Data
+
 Curated JSON files shipped with the app, providing editorial control and offline fallback:
+
 - Country metadata (name, capital, region, languages, currency)
 - Historical summaries (key events, independence dates, formation)
 - Cultural overviews (religions, traditions, notable facts)
 - Geopolitical context (alliances, disputes, government type)
 
 ### Live API Enrichment
+
 Real-time data fetched from open APIs for always-current indicators:
 
-| Data Category | Source | API |
-|--------------|--------|-----|
-| Economic indicators | World Bank | `api.worldbank.org/v2` |
-| Demographics | World Bank | `api.worldbank.org/v2` |
-| Country basics | REST Countries | `restcountries.com/v3.1` |
-| News/current events | GNews / MediaStack | Free tier APIs |
-| Flag images | Flagpedia | `flagcdn.com` |
-| Geographic data | Natural Earth | Static GeoJSON |
+| Data Category       | Source             | API                      |
+| ------------------- | ------------------ | ------------------------ |
+| Economic indicators | World Bank         | `api.worldbank.org/v2`   |
+| Demographics        | World Bank         | `api.worldbank.org/v2`   |
+| Country basics      | REST Countries     | `restcountries.com/v3.1` |
+| News/current events | GNews / MediaStack | Free tier APIs           |
+| Flag images         | Flagpedia          | `flagcdn.com`            |
+| Geographic data     | Natural Earth      | Static GeoJSON           |
 
 ---
 
 ## MVP Scope - Phase 1: Major Powers
 
 ### Countries (Initial 20)
+
 United States, China, Russia, United Kingdom, France, Germany, Japan, India, Brazil, Canada, Australia, South Korea, Mexico, Indonesia, Saudi Arabia, Turkey, Italy, South Africa, Argentina, Nigeria
 
 ### Core Features
 
 #### 1. Interactive Map
+
 - Zoomable, pannable world map with country boundaries
 - Click/tap on a country to select it
 - Hover tooltips showing country name and basic stats
@@ -59,21 +64,25 @@ United States, China, Russia, United Kingdom, France, Germany, Japan, India, Bra
 - Zoom-to-fit when selecting a country
 
 #### 2. Country Profile Panel
+
 A slide-out or sidebar panel showing detailed country information organized in tabs:
 
 **Overview Tab**
+
 - Flag, official name, capital, population
 - Region, subregion, continent
 - Languages, currency, time zones
 - Quick-stat cards (GDP, HDI, area)
 
 **History Tab**
+
 - Timeline of key historical events
 - Independence/formation date
 - Notable historical periods
 - Curated editorial summaries
 
 **Economics Tab**
+
 - GDP (current + historical chart)
 - GDP per capita
 - Major industries and exports
@@ -83,6 +92,7 @@ A slide-out or sidebar panel showing detailed country information organized in t
 - Data sourced live from World Bank API
 
 **Geopolitics Tab**
+
 - Government type and current leader
 - International organization memberships (UN, NATO, EU, etc.)
 - Active territorial disputes
@@ -90,6 +100,7 @@ A slide-out or sidebar panel showing detailed country information organized in t
 - Military spending (% of GDP)
 
 **Culture Tab**
+
 - Major religions and demographics
 - UNESCO World Heritage Sites
 - Notable cultural practices
@@ -97,6 +108,7 @@ A slide-out or sidebar panel showing detailed country information organized in t
 - Cuisine highlights
 
 #### 3. Map Layer Controls
+
 - Toggle between data visualization layers:
   - Political boundaries (default)
   - GDP heatmap
@@ -105,6 +117,7 @@ A slide-out or sidebar panel showing detailed country information organized in t
 - Layer legend with scale
 
 #### 4. Search and Navigation
+
 - Country search bar with autocomplete
 - Region quick-filters (continent selector)
 - Keyboard navigation support
@@ -114,10 +127,12 @@ A slide-out or sidebar panel showing detailed country information organized in t
 ## Phase 2: Expansion (Post-MVP)
 
 ### Additional Countries
+
 - Expand to all ~195 UN-recognized countries
 - Prioritize by region: Europe > Middle East > Asia > Africa > Americas > Oceania
 
 ### New Features
+
 - **Country Comparison Tool**: Side-by-side comparison of 2-3 countries
 - **Timeline Slider**: Scrub through years to see how indicators change over time
 - **Conflict Map Layer**: Active conflicts, peacekeeping missions
@@ -207,6 +222,7 @@ OSINTWorldMap/
 ## Implementation Milestones
 
 ### Milestone 1: Foundation
+
 - [ ] Initialize Vite + React + TypeScript project
 - [ ] Set up Tailwind CSS
 - [ ] Set up ESLint + Prettier
@@ -215,6 +231,7 @@ OSINTWorldMap/
 - [ ] Implement country click handler (log country code)
 
 ### Milestone 2: Country Data Layer
+
 - [ ] Create static JSON data files for 20 MVP countries
 - [ ] Define TypeScript interfaces for country data
 - [ ] Build World Bank API service with caching
@@ -223,6 +240,7 @@ OSINTWorldMap/
 - [ ] Set up Zustand store for selected country and active layer
 
 ### Milestone 3: Country Profile Panel
+
 - [ ] Build the slide-out CountryPanel component
 - [ ] Implement Overview tab with flag, stats, quick facts
 - [ ] Implement History tab with timeline component
@@ -232,6 +250,7 @@ OSINTWorldMap/
 - [ ] Add tab navigation and transitions
 
 ### Milestone 4: Map Interactivity
+
 - [ ] Add hover tooltips on countries
 - [ ] Implement choropleth coloring for GDP layer
 - [ ] Add layer toggle controls (GDP, population, HDI)
@@ -240,6 +259,7 @@ OSINTWorldMap/
 - [ ] Style selected country highlight
 
 ### Milestone 5: Search and Polish
+
 - [ ] Build search bar with autocomplete
 - [ ] Add region quick-filter buttons
 - [ ] Implement responsive layout (mobile sidebar becomes bottom sheet)
@@ -255,8 +275,8 @@ OSINTWorldMap/
 
 ```typescript
 interface CountryData {
-  code: string;             // ISO 3166-1 alpha-2
-  code3: string;            // ISO 3166-1 alpha-3
+  code: string; // ISO 3166-1 alpha-2
+  code3: string; // ISO 3166-1 alpha-3
   name: string;
   officialName: string;
   capital: string;
@@ -278,7 +298,7 @@ interface CountryData {
   geopolitics: {
     governmentType: string;
     headOfState: string;
-    organizations: string[];       // UN, NATO, EU, etc.
+    organizations: string[]; // UN, NATO, EU, etc.
     disputes: string[];
     alliances: string[];
   };
@@ -306,7 +326,7 @@ interface LiveIndicators {
   inflation: number;
   militarySpendingPctGdp: number;
   lifeExpectancy: number;
-  area: number;               // sq km
+  area: number; // sq km
   gdpHistory: Array<{ year: number; value: number }>;
   populationHistory: Array<{ year: number; value: number }>;
 }
@@ -316,27 +336,27 @@ interface LiveIndicators {
 
 ## Open-Source Data Sources Reference
 
-| Source | URL | License |
-|--------|-----|---------|
-| Natural Earth (GeoJSON) | naturalearthdata.com | Public Domain |
-| World Bank Open Data | data.worldbank.org | CC BY 4.0 |
-| REST Countries | restcountries.com | MPL 2.0 |
-| CIA World Factbook | cia.gov/the-world-factbook | Public Domain |
-| Flagpedia | flagpedia.net | Free for any use |
-| UNDP HDI Data | hdr.undp.org | Open data |
-| OpenStreetMap Tiles | openstreetmap.org | ODbL |
+| Source                  | URL                        | License          |
+| ----------------------- | -------------------------- | ---------------- |
+| Natural Earth (GeoJSON) | naturalearthdata.com       | Public Domain    |
+| World Bank Open Data    | data.worldbank.org         | CC BY 4.0        |
+| REST Countries          | restcountries.com          | MPL 2.0          |
+| CIA World Factbook      | cia.gov/the-world-factbook | Public Domain    |
+| Flagpedia               | flagpedia.net              | Free for any use |
+| UNDP HDI Data           | hdr.undp.org               | Open data        |
+| OpenStreetMap Tiles     | openstreetmap.org          | ODbL             |
 
 ---
 
 ## Risks and Mitigations
 
-| Risk | Impact | Mitigation |
-|------|--------|------------|
-| API rate limits on free tiers | Data loading failures | Aggressive caching, static fallbacks, request batching |
-| GeoJSON file size (detailed boundaries) | Slow initial load | Use simplified geometries, lazy load detail on zoom |
-| Data accuracy/freshness | Misleading information | Show data source and date, allow user to report issues |
-| Scope creep beyond MVP | Delayed delivery | Strict phase gating, MVP-first mentality |
-| World Bank API downtime | Empty economics tabs | Cache last-known values, show "data unavailable" gracefully |
+| Risk                                    | Impact                 | Mitigation                                                  |
+| --------------------------------------- | ---------------------- | ----------------------------------------------------------- |
+| API rate limits on free tiers           | Data loading failures  | Aggressive caching, static fallbacks, request batching      |
+| GeoJSON file size (detailed boundaries) | Slow initial load      | Use simplified geometries, lazy load detail on zoom         |
+| Data accuracy/freshness                 | Misleading information | Show data source and date, allow user to report issues      |
+| Scope creep beyond MVP                  | Delayed delivery       | Strict phase gating, MVP-first mentality                    |
+| World Bank API downtime                 | Empty economics tabs   | Cache last-known values, show "data unavailable" gracefully |
 
 ---
 

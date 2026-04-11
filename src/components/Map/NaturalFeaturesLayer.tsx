@@ -8,42 +8,49 @@ interface NaturalFeaturesLayerProps {
   activeLayers: Set<NaturalFeatureCategory>;
 }
 
-const COLORS = Object.fromEntries(
-  NATURAL_LAYER_DEFS.map((d) => [d.id, d.color]),
-) as Record<NaturalFeatureCategory, string>;
+const COLORS = Object.fromEntries(NATURAL_LAYER_DEFS.map((d) => [d.id, d.color])) as Record<
+  NaturalFeatureCategory,
+  string
+>;
 
 function vis(active: boolean) {
   return { visibility: active ? ('visible' as const) : ('none' as const) };
 }
 
 export default function NaturalFeaturesLayer({ activeLayers }: NaturalFeaturesLayerProps) {
-  const linesGeoJSON = useMemo<FeatureCollection<LineString>>(() => ({
-    type: 'FeatureCollection',
-    features: [
-      ...rivers.map((r) => ({
-        type: 'Feature' as const,
-        id: r.id,
-        geometry: { type: 'LineString' as const, coordinates: r.coordinates },
-        properties: { category: r.category, name: r.name, description: r.description ?? null },
-      })),
-      ...mountains.map((m) => ({
-        type: 'Feature' as const,
-        id: m.id,
-        geometry: { type: 'LineString' as const, coordinates: m.coordinates },
-        properties: { category: m.category, name: m.name, description: m.description ?? null },
-      })),
-    ],
-  }), []);
+  const linesGeoJSON = useMemo<FeatureCollection<LineString>>(
+    () => ({
+      type: 'FeatureCollection',
+      features: [
+        ...rivers.map((r) => ({
+          type: 'Feature' as const,
+          id: r.id,
+          geometry: { type: 'LineString' as const, coordinates: r.coordinates },
+          properties: { category: r.category, name: r.name, description: r.description ?? null },
+        })),
+        ...mountains.map((m) => ({
+          type: 'Feature' as const,
+          id: m.id,
+          geometry: { type: 'LineString' as const, coordinates: m.coordinates },
+          properties: { category: m.category, name: m.name, description: m.description ?? null },
+        })),
+      ],
+    }),
+    [],
+  );
 
-  const polygonsGeoJSON = useMemo<FeatureCollection<Polygon>>(() => ({
-    type: 'FeatureCollection',
-    features: deserts.map((d) => ({
-      type: 'Feature' as const,
-      id: d.id,
-      geometry: { type: 'Polygon' as const, coordinates: d.polygon },
-      properties: { category: d.category, name: d.name, description: d.description ?? null },
-    })),
-  }), []);
+  const polygonsGeoJSON = useMemo<FeatureCollection<Polygon>>(
+    () => ({
+      type: 'FeatureCollection',
+      features: deserts.map((d) => ({
+        type: 'Feature' as const,
+        id: d.id,
+        geometry: { type: 'Polygon' as const, coordinates: d.polygon },
+        properties: { category: d.category, name: d.name, description: d.description ?? null },
+      })),
+    }),
+    [],
+  );
 
   return (
     <>

@@ -18,7 +18,10 @@ function nameMatch(entry: string, target: string): boolean {
   return e.includes(t) || t.includes(e);
 }
 
-export function computeRelationship(a: CountryStaticData, b: CountryStaticData): CountryRelationship {
+export function computeRelationship(
+  a: CountryStaticData,
+  b: CountryStaticData,
+): CountryRelationship {
   const sharedAlliances = a.geopolitics.alliances.filter((al) =>
     b.geopolitics.alliances.some((bl) => al.toLowerCase() === bl.toLowerCase()),
   );

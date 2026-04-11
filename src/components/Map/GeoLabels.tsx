@@ -10,7 +10,9 @@ export default function GeoLabels() {
     if (!map) return;
     const onZoom = () => setZoom(map.getZoom());
     map.on('zoom', onZoom);
-    return () => { map.off('zoom', onZoom); };
+    return () => {
+      map.off('zoom', onZoom);
+    };
   }, [map]);
 
   const visible = useMemo(
@@ -27,9 +29,7 @@ export default function GeoLabels() {
           latitude={label.coordinates[0]}
           style={{ pointerEvents: 'none' }}
         >
-          <span className={`geo-label geo-label--${label.category}`}>
-            {label.name}
-          </span>
+          <span className={`geo-label geo-label--${label.category}`}>{label.name}</span>
         </Marker>
       ))}
     </>

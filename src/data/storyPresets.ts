@@ -3,6 +3,10 @@ import type { NaturalFeatureCategory } from './naturalFeatures';
 import type { MilitaryFeatureCategory } from './militaryFeatures';
 import type { ResourcesClimateCategory } from './resourcesClimate';
 import type { PowerAllianceCategory } from './powerAlliances';
+import type { FoodWaterCategory } from './foodWaterSystems';
+import type { IllicitEconomyCategory } from './illicitEconomies';
+import type { SpacePntCategory } from './spacePnt';
+import type { HealthShockCategory } from './healthShock';
 
 export interface LayerPreset {
   id: string;
@@ -15,6 +19,10 @@ export interface LayerPreset {
   military: MilitaryFeatureCategory[];
   resources: ResourcesClimateCategory[];
   alliances: PowerAllianceCategory[];
+  foodWater: FoodWaterCategory[];
+  illicit: IllicitEconomyCategory[];
+  space: SpacePntCategory[];
+  health: HealthShockCategory[];
 }
 
 export const STORY_PRESETS: LayerPreset[] = [
@@ -30,6 +38,10 @@ export const STORY_PRESETS: LayerPreset[] = [
     military: [],
     resources: ['minerals'],
     alliances: ['sco', 'sphereChina'],
+    foodWater: [],
+    illicit: [],
+    space: [],
+    health: [],
   },
   {
     id: 'energy-chokepoints',
@@ -43,6 +55,10 @@ export const STORY_PRESETS: LayerPreset[] = [
     military: ['naval'],
     resources: [],
     alliances: [],
+    foodWater: [],
+    illicit: [],
+    space: [],
+    health: [],
   },
   {
     id: 'new-cold-war',
@@ -55,7 +71,20 @@ export const STORY_PRESETS: LayerPreset[] = [
     natural: [],
     military: ['nuclear', 'bases'],
     resources: [],
-    alliances: ['nato', 'csto', 'sco', 'sphereUS', 'sphereChina', 'sphereRussia', 'sanctionsUS', 'sanctionsEU'],
+    alliances: [
+      'nato',
+      'csto',
+      'sco',
+      'sphereUS',
+      'sphereChina',
+      'sphereRussia',
+      'sanctionsUS',
+      'sanctionsEU',
+    ],
+    foodWater: [],
+    illicit: [],
+    space: [],
+    health: [],
   },
   {
     id: 'maritime-dominance',
@@ -69,6 +98,10 @@ export const STORY_PRESETS: LayerPreset[] = [
     military: ['naval'],
     resources: [],
     alliances: [],
+    foodWater: [],
+    illicit: [],
+    space: [],
+    health: [],
   },
   {
     id: 'climate-flashpoints',
@@ -82,6 +115,10 @@ export const STORY_PRESETS: LayerPreset[] = [
     military: [],
     resources: ['waterStress', 'foodImport', 'climateDisplacement'],
     alliances: [],
+    foodWater: ['riverBasins'],
+    illicit: [],
+    space: [],
+    health: [],
   },
   {
     id: 'resource-wars',
@@ -95,5 +132,94 @@ export const STORY_PRESETS: LayerPreset[] = [
     military: ['bases'],
     resources: ['minerals', 'waterStress'],
     alliances: [],
+    foodWater: [],
+    illicit: [],
+    space: [],
+    health: [],
+  },
+  {
+    id: 'hydropolitics',
+    title: 'Hydropolitics',
+    tagline: 'Shared rivers, shared tensions',
+    description:
+      'Transboundary river stems, major breadbaskets, and national water-stress paint where climate and sovereignty collide — from the Nile and Mekong to the Indus and Colorado.',
+    accentColor: '#0284c7',
+    trade: [],
+    natural: ['rivers'],
+    military: [],
+    resources: ['waterStress'],
+    alliances: [],
+    foodWater: ['riverBasins', 'breadbaskets'],
+    illicit: [],
+    space: [],
+    health: [],
+  },
+  {
+    id: 'food-security-web',
+    title: 'Food Security Web',
+    tagline: 'Breadbaskets, wheat risk, and fertilizer arteries',
+    description:
+      'Global grain belts, coarse fertilizer trade corridors, wheat import vulnerability, and water stress show how a crop failure or sanctions shock propagates.',
+    accentColor: '#2e7d32',
+    trade: ['commodity', 'shipping'],
+    natural: ['rivers'],
+    military: [],
+    resources: ['foodImport', 'waterStress'],
+    alliances: [],
+    foodWater: ['breadbaskets', 'fertilizerRoutes'],
+    illicit: [],
+    space: [],
+    health: [],
+  },
+  {
+    id: 'shadow-enforcement',
+    title: 'Shadow Enforcement',
+    tagline: 'Why sanctions and alliances miss',
+    description:
+      'Corruption perception, informal-economy proxies, and schematic narcotics corridors alongside sanction overlays — governance and enforcement friction, not contraband accounting.',
+    accentColor: '#4a148c',
+    trade: [],
+    natural: [],
+    military: [],
+    resources: [],
+    alliances: ['sanctionsUS', 'sanctionsEU'],
+    foodWater: [],
+    illicit: ['corruptionCpi', 'shadowEconomy', 'narcoticsRoutes'],
+    space: [],
+    health: [],
+  },
+  {
+    id: 'spectrum-and-sky',
+    title: 'Spectrum & Sky',
+    tagline: 'Launch, GNSS, and gateways',
+    description:
+      'Civil and test launch sites, navigation and deep-space ground segments, and major teleports — the geography of spectrum and reach, remote from trade lanes.',
+    accentColor: '#0277bd',
+    trade: [],
+    natural: [],
+    military: [],
+    resources: [],
+    alliances: [],
+    foodWater: [],
+    illicit: [],
+    space: ['launchSites', 'gnssTtc', 'teleports'],
+    health: [],
+  },
+  {
+    id: 'health-shock-resilience',
+    title: 'Health & Shock Risk',
+    tagline: 'Preparedness, supply, endemic context',
+    description:
+      'Health-security tiers, vaccine and API manufacturing anchors, and static endemic belts — humanitarian and logistics framing without live outbreak claims.',
+    accentColor: '#00695c',
+    trade: [],
+    natural: [],
+    military: [],
+    resources: ['climateDisplacement'],
+    alliances: [],
+    foodWater: [],
+    illicit: [],
+    space: [],
+    health: ['healthSecurity', 'vaccineHubs', 'diseaseBelts'],
   },
 ];

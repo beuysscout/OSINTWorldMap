@@ -9,6 +9,14 @@ import { RC_LAYER_DEFS } from '../../data/resourcesClimate';
 import type { ResourcesClimateCategory } from '../../data/resourcesClimate';
 import { POWER_ALLIANCE_LAYER_DEFS } from '../../data/powerAlliances';
 import type { PowerAllianceCategory } from '../../data/powerAlliances';
+import { FW_LAYER_DEFS } from '../../data/foodWaterSystems';
+import type { FoodWaterCategory } from '../../data/foodWaterSystems';
+import { ILLICIT_LAYER_DEFS } from '../../data/illicitEconomies';
+import type { IllicitEconomyCategory } from '../../data/illicitEconomies';
+import { SPACE_LAYER_DEFS } from '../../data/spacePnt';
+import type { SpacePntCategory } from '../../data/spacePnt';
+import { HEALTH_LAYER_DEFS } from '../../data/healthShock';
+import type { HealthShockCategory } from '../../data/healthShock';
 import { STORY_PRESETS } from '../../data/storyPresets';
 import type { LayerPreset } from '../../data/storyPresets';
 
@@ -23,6 +31,18 @@ interface LayerControlProps {
   onResourcesToggle: (id: ResourcesClimateCategory) => void;
   activePowerAllianceLayers: Set<PowerAllianceCategory>;
   onPowerAllianceToggle: (id: PowerAllianceCategory) => void;
+  activeFoodWaterLayers: Set<FoodWaterCategory>;
+  onFoodWaterToggle: (id: FoodWaterCategory) => void;
+  activeIllicitLayers: Set<IllicitEconomyCategory>;
+  onIllicitToggle: (id: IllicitEconomyCategory) => void;
+  activeSpaceLayers: Set<SpacePntCategory>;
+  onSpaceToggle: (id: SpacePntCategory) => void;
+  activeHealthLayers: Set<HealthShockCategory>;
+  onHealthToggle: (id: HealthShockCategory) => void;
+  terrainReliefEnabled: boolean;
+  onTerrainReliefToggle: () => void;
+  terrain3dEnabled: boolean;
+  onTerrain3dToggle: () => void;
   activePresetId: string | null;
   onApplyPreset: (preset: LayerPreset) => void;
 }
@@ -33,6 +53,10 @@ const NATURAL_LAYER_DEF_MAP = Object.fromEntries(NATURAL_LAYER_DEFS.map((d) => [
 const MILITARY_LAYER_DEF_MAP = Object.fromEntries(MILITARY_LAYER_DEFS.map((d) => [d.id, d]));
 const RC_LAYER_DEF_MAP = Object.fromEntries(RC_LAYER_DEFS.map((d) => [d.id, d]));
 const POWER_ALLIANCE_DEF_MAP = Object.fromEntries(POWER_ALLIANCE_LAYER_DEFS.map((d) => [d.id, d]));
+const FW_LAYER_DEF_MAP = Object.fromEntries(FW_LAYER_DEFS.map((d) => [d.id, d]));
+const ILLICIT_DEF_MAP = Object.fromEntries(ILLICIT_LAYER_DEFS.map((d) => [d.id, d]));
+const SPACE_DEF_MAP = Object.fromEntries(SPACE_LAYER_DEFS.map((d) => [d.id, d]));
+const HEALTH_DEF_MAP = Object.fromEntries(HEALTH_LAYER_DEFS.map((d) => [d.id, d]));
 
 const DIPLOMATIC_GROUPS: { label: string; ids: PowerAllianceCategory[] }[] = [
   { label: 'Formal Alliances', ids: ['nato', 'csto', 'sco', 'aukus', 'quad'] },
@@ -72,6 +96,22 @@ function getPresetLayerChips(preset: LayerPreset): { label: string; color: strin
     const def = NATURAL_LAYER_DEF_MAP[id];
     if (def) chips.push({ label: def.label, color: def.color });
   });
+  preset.foodWater.forEach((id) => {
+    const def = FW_LAYER_DEF_MAP[id];
+    if (def) chips.push({ label: def.label, color: def.color });
+  });
+  preset.illicit.forEach((id) => {
+    const def = ILLICIT_DEF_MAP[id];
+    if (def) chips.push({ label: def.label, color: def.color });
+  });
+  preset.space.forEach((id) => {
+    const def = SPACE_DEF_MAP[id];
+    if (def) chips.push({ label: def.label, color: def.color });
+  });
+  preset.health.forEach((id) => {
+    const def = HEALTH_DEF_MAP[id];
+    if (def) chips.push({ label: def.label, color: def.color });
+  });
   return chips;
 }
 
@@ -79,8 +119,14 @@ function Chevron({ open }: { open: boolean }) {
   return (
     <svg
       className={`layer-chevron${open ? ' open' : ''}`}
-      width="10" height="10" viewBox="0 0 24 24"
-      fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+      width="10"
+      height="10"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     >
       <polyline points="6 9 12 15 18 9" />
     </svg>
@@ -113,7 +159,11 @@ function LayerBtn({
       <span className="layer-label">{label}</span>
       <span
         className={`badge badge-xs font-bold ${active ? '' : 'opacity-40'}`}
-        style={active ? { backgroundColor: color, borderColor: color, color: '#fff' } : { borderColor: 'currentColor' }}
+        style={
+          active
+            ? { backgroundColor: color, borderColor: color, color: '#fff' }
+            : { borderColor: 'currentColor' }
+        }
       >
         {active ? 'ON' : 'OFF'}
       </span>
@@ -135,9 +185,7 @@ function SectionHeader({
   return (
     <button className={`layer-section-header${open ? ' open' : ''}`} onClick={onToggle}>
       <span className="layer-section-label">{label}</span>
-      {activeCount > 0 && !open && (
-        <span className="layer-section-badge">{activeCount} on</span>
-      )}
+      {activeCount > 0 && !open && <span className="layer-section-badge">{activeCount} on</span>}
       <Chevron open={open} />
     </button>
   );
@@ -154,17 +202,30 @@ export default function LayerControl({
   onResourcesToggle,
   activePowerAllianceLayers,
   onPowerAllianceToggle,
+  activeFoodWaterLayers,
+  onFoodWaterToggle,
+  activeIllicitLayers,
+  onIllicitToggle,
+  activeSpaceLayers,
+  onSpaceToggle,
+  activeHealthLayers,
+  onHealthToggle,
+  terrainReliefEnabled,
+  onTerrainReliefToggle,
+  terrain3dEnabled,
+  onTerrain3dToggle,
   activePresetId,
   onApplyPreset,
 }: LayerControlProps) {
   const [activeTab, setActiveTab] = useState<'stories' | 'layers'>('stories');
   const [expandedPresetId, setExpandedPresetId] = useState<string | null>(null);
-  const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set());
+  const [expandedSections, setExpandedSections] = useState<Set<string>>(() => new Set(['terrain']));
 
   function toggleSection(id: string) {
     setExpandedSections((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) next.delete(id); else next.add(id);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
       return next;
     });
   }
@@ -227,17 +288,33 @@ export default function LayerControl({
                     </div>
                     <button
                       className={`preset-activate-btn${isActive ? ' active' : ''}`}
-                      style={isActive ? { backgroundColor: preset.accentColor, borderColor: preset.accentColor } : { borderColor: preset.accentColor, color: preset.accentColor }}
-                      onClick={(e) => { e.stopPropagation(); onApplyPreset(preset); }}
+                      style={
+                        isActive
+                          ? { backgroundColor: preset.accentColor, borderColor: preset.accentColor }
+                          : { borderColor: preset.accentColor, color: preset.accentColor }
+                      }
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onApplyPreset(preset);
+                      }}
                     >
                       {isActive ? (
                         <>
-                          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                          <svg
+                            width="10"
+                            height="10"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="3"
+                          >
                             <polyline points="20 6 9 17 4 12" />
                           </svg>
                           Active
                         </>
-                      ) : 'Activate'}
+                      ) : (
+                        'Activate'
+                      )}
                     </button>
                   </div>
                 </div>
@@ -250,6 +327,37 @@ export default function LayerControl({
       {/* Layers tab */}
       {activeTab === 'layers' && (
         <ul className="layer-control-list">
+          {/* ── Terrain (Mapbox DEM) ─────────────────────────────────────────── */}
+          <li className="layer-section">
+            <SectionHeader
+              label="Terrain"
+              activeCount={(terrainReliefEnabled ? 1 : 0) + (terrain3dEnabled ? 1 : 0)}
+              open={expandedSections.has('terrain')}
+              onToggle={() => toggleSection('terrain')}
+            />
+            {expandedSections.has('terrain') && (
+              <ul className="layer-section-body">
+                <li>
+                  <LayerBtn
+                    active={terrainReliefEnabled}
+                    color="#6b7c3a"
+                    label="Shaded relief"
+                    description="Global hillshade from terrain elevation (2D)"
+                    onToggle={onTerrainReliefToggle}
+                  />
+                </li>
+                <li>
+                  <LayerBtn
+                    active={terrain3dEnabled}
+                    color="#5a6d8a"
+                    label="3D terrain"
+                    description="Extruded surface with pitch; max pitch capped for stability"
+                    onToggle={onTerrain3dToggle}
+                  />
+                </li>
+              </ul>
+            )}
+          </li>
 
           {/* ── Diplomatic ───────────────────────────────────────────────────── */}
           <li className="layer-section">
@@ -401,6 +509,105 @@ export default function LayerControl({
             )}
           </li>
 
+          {/* ── Food & Water Systems ──────────────────────────────────────────── */}
+          <li className="layer-section">
+            <SectionHeader
+              label="Food & Water"
+              activeCount={activeFoodWaterLayers.size}
+              open={expandedSections.has('foodWater')}
+              onToggle={() => toggleSection('foodWater')}
+            />
+            {expandedSections.has('foodWater') && (
+              <ul className="layer-section-body">
+                {FW_LAYER_DEFS.map((def) => (
+                  <li key={def.id}>
+                    <LayerBtn
+                      active={activeFoodWaterLayers.has(def.id)}
+                      color={def.color}
+                      label={def.label}
+                      description={def.description}
+                      onToggle={() => onFoodWaterToggle(def.id)}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+
+          {/* ── Illicit economies ─────────────────────────────────────────────── */}
+          <li className="layer-section">
+            <SectionHeader
+              label="Illicit economies"
+              activeCount={activeIllicitLayers.size}
+              open={expandedSections.has('illicit')}
+              onToggle={() => toggleSection('illicit')}
+            />
+            {expandedSections.has('illicit') && (
+              <ul className="layer-section-body">
+                {ILLICIT_LAYER_DEFS.map((def) => (
+                  <li key={def.id}>
+                    <LayerBtn
+                      active={activeIllicitLayers.has(def.id)}
+                      color={def.color}
+                      label={def.label}
+                      description={def.description}
+                      onToggle={() => onIllicitToggle(def.id)}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+
+          {/* ── Space & PNT ───────────────────────────────────────────────────── */}
+          <li className="layer-section">
+            <SectionHeader
+              label="Space & PNT"
+              activeCount={activeSpaceLayers.size}
+              open={expandedSections.has('spacePnt')}
+              onToggle={() => toggleSection('spacePnt')}
+            />
+            {expandedSections.has('spacePnt') && (
+              <ul className="layer-section-body">
+                {SPACE_LAYER_DEFS.map((def) => (
+                  <li key={def.id}>
+                    <LayerBtn
+                      active={activeSpaceLayers.has(def.id)}
+                      color={def.color}
+                      label={def.label}
+                      description={def.description}
+                      onToggle={() => onSpaceToggle(def.id)}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+
+          {/* ── Health & shock ───────────────────────────────────────────────── */}
+          <li className="layer-section">
+            <SectionHeader
+              label="Health & shock"
+              activeCount={activeHealthLayers.size}
+              open={expandedSections.has('healthShock')}
+              onToggle={() => toggleSection('healthShock')}
+            />
+            {expandedSections.has('healthShock') && (
+              <ul className="layer-section-body">
+                {HEALTH_LAYER_DEFS.map((def) => (
+                  <li key={def.id}>
+                    <LayerBtn
+                      active={activeHealthLayers.has(def.id)}
+                      color={def.color}
+                      label={def.label}
+                      description={def.description}
+                      onToggle={() => onHealthToggle(def.id)}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
         </ul>
       )}
     </div>
