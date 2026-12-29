@@ -270,9 +270,7 @@ export default function WorldMap({
     const map = mapRef.current?.getMap();
     if (!map) return;
     const base = MAP_THEME[colorScheme].fog;
-    const fog = horizonViewActive
-      ? { ...base, 'star-intensity': HORIZON_STAR_INTENSITY }
-      : base;
+    const fog = horizonViewActive ? { ...base, 'star-intensity': HORIZON_STAR_INTENSITY } : base;
     const apply = () => {
       map.setFog(fog);
     };
@@ -1196,149 +1194,149 @@ export default function WorldMap({
           onMouseOut={onMouseLeave}
           onClick={onClick}
         >
-        {/* Basemap background — ocean / empty style fill */}
-        <Layer id="background" type="background" paint={{ 'background-color': mt.bg }} />
+          {/* Basemap background — ocean / empty style fill */}
+          <Layer id="background" type="background" paint={{ 'background-color': mt.bg }} />
 
-        <TerrainReliefLayer
-          colorScheme={colorScheme}
-          showHillshade={terrainReliefEnabled}
-          demNeeded={demNeeded}
-        />
+          <TerrainReliefLayer
+            colorScheme={colorScheme}
+            showHillshade={terrainReliefEnabled}
+            demNeeded={demNeeded}
+          />
 
-        {/* Zoom-dependent street cartography (Mapbox Streets), under graticule + countries */}
-        <Source id="mapbox-streets" type="vector" url="mapbox://mapbox.mapbox-streets-v8">
-          <StreetDetailLayers colorScheme={colorScheme} />
-        </Source>
+          {/* Zoom-dependent street cartography (Mapbox Streets), under graticule + countries */}
+          <Source id="mapbox-streets" type="vector" url="mapbox://mapbox.mapbox-streets-v8">
+            <StreetDetailLayers colorScheme={colorScheme} />
+          </Source>
 
-        {/* Graticule grid — lat/lng lines at 30° intervals */}
-        <GraticuleLayer lineColor={mt.graticule} />
+          {/* Graticule grid — lat/lng lines at 30° intervals */}
+          <GraticuleLayer lineColor={mt.graticule} />
 
-        {/* Historical empire layer — rendered below country outlines */}
-        {historicalSnapshot && <HistoricalBordersLayer snapshot={historicalSnapshot} />}
+          {/* Historical empire layer — rendered below country outlines */}
+          {historicalSnapshot && <HistoricalBordersLayer snapshot={historicalSnapshot} />}
 
-        {/* Country polygons from Mapbox vector tileset — exact border alignment */}
-        <Source
-          id="countries"
-          type="vector"
-          url="mapbox://mapbox.country-boundaries-v1"
-          promoteId={{ country_boundaries: 'iso_3166_1_alpha_3' }}
-        >
+          {/* Country polygons from Mapbox vector tileset — exact border alignment */}
+          <Source
+            id="countries"
+            type="vector"
+            url="mapbox://mapbox.country-boundaries-v1"
+            promoteId={{ country_boundaries: 'iso_3166_1_alpha_3' }}
+          >
+            <Layer
+              id="countries-fill"
+              type="fill"
+              source-layer="country_boundaries"
+              filter={WORLDVIEW_FILTER}
+              paint={{
+                'fill-color': mt.countryFill,
+                'fill-opacity':
+                  historicalYear !== null
+                    ? 0
+                    : [
+                        'case',
+                        ['boolean', ['feature-state', 'selected'], false],
+                        0.001,
+                        ['boolean', ['feature-state', 'compared'], false],
+                        0.001,
+                        ['boolean', ['feature-state', 'hovered'], false],
+                        0.1,
+                        0.001,
+                      ],
+              }}
+            />
+            {/* Simulation fill — colored by conflictRole feature state; transparent when not in simulation */}
+            <Layer
+              id="countries-sim-fill"
+              type="fill"
+              source-layer="country_boundaries"
+              filter={WORLDVIEW_FILTER}
+              paint={{
+                'fill-color': [
+                  'case',
+                  ['==', ['feature-state', 'conflictRole'], 'aggressor'],
+                  '#dc2626',
+                  ['==', ['feature-state', 'conflictRole'], 'target'],
+                  '#d97706',
+                  ['==', ['feature-state', 'conflictRole'], 'defending'],
+                  '#1d4ed8',
+                  ['==', ['feature-state', 'conflictRole'], 'defending-allied'],
+                  '#60a5fa',
+                  ['==', ['feature-state', 'conflictRole'], 'aggressor-aligned'],
+                  '#f97316',
+                  ['==', ['feature-state', 'conflictRole'], 'contested'],
+                  '#7c3aed',
+                  ['==', ['feature-state', 'conflictRole'], 'neutral'],
+                  '#94a3b8',
+                  'rgba(0,0,0,0)',
+                ],
+                'fill-opacity': 0.55,
+              }}
+            />
+            <Layer
+              id="countries-line"
+              type="line"
+              source-layer="country_boundaries"
+              filter={BORDER_WORLDVIEW_FILTER}
+              paint={{
+                'line-color': [
+                  'case',
+                  ['boolean', ['feature-state', 'selected'], false],
+                  mt.countryLineSelected,
+                  ['boolean', ['feature-state', 'compared'], false],
+                  mt.countryLineCompared,
+                  ['boolean', ['feature-state', 'hovered'], false],
+                  mt.countryLineSelected,
+                  mt.countryLineDefault,
+                ],
+                'line-width': [
+                  'case',
+                  ['boolean', ['feature-state', 'selected'], false],
+                  1.8,
+                  ['boolean', ['feature-state', 'compared'], false],
+                  1.8,
+                  ['boolean', ['feature-state', 'hovered'], false],
+                  1.0,
+                  0.5,
+                ],
+              }}
+            />
+          </Source>
+
+          {/* Country labels from Mapbox Streets (same source id as StreetDetailLayers) */}
           <Layer
-            id="countries-fill"
-            type="fill"
-            source-layer="country_boundaries"
-            filter={WORLDVIEW_FILTER}
+            id="country-labels"
+            type="symbol"
+            source="mapbox-streets"
+            source-layer="place_label"
+            filter={['==', ['get', 'type'], 'country']}
+            layout={{
+              'text-field': ['coalesce', ['get', 'name_en'], ['get', 'name']],
+              'text-font': ['DIN Offc Pro Medium', 'Arial Unicode MS Regular'],
+              'text-size': ['interpolate', ['linear'], ['zoom'], 1, 8, 4, 11, 7, 13],
+              'text-transform': 'uppercase',
+              'text-letter-spacing': 0.08,
+              'text-max-width': 6,
+              'text-anchor': 'center',
+            }}
             paint={{
-              'fill-color': mt.countryFill,
-              'fill-opacity':
-                historicalYear !== null
-                  ? 0
-                  : [
-                      'case',
-                      ['boolean', ['feature-state', 'selected'], false],
-                      0.001,
-                      ['boolean', ['feature-state', 'compared'], false],
-                      0.001,
-                      ['boolean', ['feature-state', 'hovered'], false],
-                      0.1,
-                      0.001,
-                    ],
+              'text-color': mt.labelText,
+              'text-opacity': 0.65,
+              'text-halo-color': mt.labelHalo,
+              'text-halo-width': 1.2,
             }}
           />
-          {/* Simulation fill — colored by conflictRole feature state; transparent when not in simulation */}
-          <Layer
-            id="countries-sim-fill"
-            type="fill"
-            source-layer="country_boundaries"
-            filter={WORLDVIEW_FILTER}
-            paint={{
-              'fill-color': [
-                'case',
-                ['==', ['feature-state', 'conflictRole'], 'aggressor'],
-                '#dc2626',
-                ['==', ['feature-state', 'conflictRole'], 'target'],
-                '#d97706',
-                ['==', ['feature-state', 'conflictRole'], 'defending'],
-                '#1d4ed8',
-                ['==', ['feature-state', 'conflictRole'], 'defending-allied'],
-                '#60a5fa',
-                ['==', ['feature-state', 'conflictRole'], 'aggressor-aligned'],
-                '#f97316',
-                ['==', ['feature-state', 'conflictRole'], 'contested'],
-                '#7c3aed',
-                ['==', ['feature-state', 'conflictRole'], 'neutral'],
-                '#94a3b8',
-                'rgba(0,0,0,0)',
-              ],
-              'fill-opacity': 0.55,
-            }}
-          />
-          <Layer
-            id="countries-line"
-            type="line"
-            source-layer="country_boundaries"
-            filter={BORDER_WORLDVIEW_FILTER}
-            paint={{
-              'line-color': [
-                'case',
-                ['boolean', ['feature-state', 'selected'], false],
-                mt.countryLineSelected,
-                ['boolean', ['feature-state', 'compared'], false],
-                mt.countryLineCompared,
-                ['boolean', ['feature-state', 'hovered'], false],
-                mt.countryLineSelected,
-                mt.countryLineDefault,
-              ],
-              'line-width': [
-                'case',
-                ['boolean', ['feature-state', 'selected'], false],
-                1.8,
-                ['boolean', ['feature-state', 'compared'], false],
-                1.8,
-                ['boolean', ['feature-state', 'hovered'], false],
-                1.0,
-                0.5,
-              ],
-            }}
-          />
-        </Source>
 
-        {/* Country labels from Mapbox Streets (same source id as StreetDetailLayers) */}
-        <Layer
-          id="country-labels"
-          type="symbol"
-          source="mapbox-streets"
-          source-layer="place_label"
-          filter={['==', ['get', 'type'], 'country']}
-          layout={{
-            'text-field': ['coalesce', ['get', 'name_en'], ['get', 'name']],
-            'text-font': ['DIN Offc Pro Medium', 'Arial Unicode MS Regular'],
-            'text-size': ['interpolate', ['linear'], ['zoom'], 1, 8, 4, 11, 7, 13],
-            'text-transform': 'uppercase',
-            'text-letter-spacing': 0.08,
-            'text-max-width': 6,
-            'text-anchor': 'center',
-          }}
-          paint={{
-            'text-color': mt.labelText,
-            'text-opacity': 0.65,
-            'text-halo-color': mt.labelHalo,
-            'text-halo-width': 1.2,
-          }}
-        />
+          <PowerAlliancesLayer activeLayers={activePowerAllianceLayers} />
+          <TradeLanesLayer activeLayers={activeLayers} />
+          <NaturalFeaturesLayer activeLayers={activeNaturalLayers} />
+          <MilitaryLayer activeLayers={activeMilitaryLayers} />
+          <ResourcesClimateLayer activeLayers={activeResourcesLayers} />
+          <FoodWaterLayer activeLayers={activeFoodWaterLayers} />
+          <IllicitEconomiesLayer activeLayers={activeIllicitLayers} />
+          <HealthShockLayer activeLayers={activeHealthLayers} />
+          <SpacePntLayer activeLayers={activeSpaceLayers} />
+          <GeoLabels />
 
-        <PowerAlliancesLayer activeLayers={activePowerAllianceLayers} />
-        <TradeLanesLayer activeLayers={activeLayers} />
-        <NaturalFeaturesLayer activeLayers={activeNaturalLayers} />
-        <MilitaryLayer activeLayers={activeMilitaryLayers} />
-        <ResourcesClimateLayer activeLayers={activeResourcesLayers} />
-        <FoodWaterLayer activeLayers={activeFoodWaterLayers} />
-        <IllicitEconomiesLayer activeLayers={activeIllicitLayers} />
-        <HealthShockLayer activeLayers={activeHealthLayers} />
-        <SpacePntLayer activeLayers={activeSpaceLayers} />
-        <GeoLabels />
-
-        <NavigationControl position="bottom-right" />
+          <NavigationControl position="bottom-right" />
         </Map>
       </div>
 
