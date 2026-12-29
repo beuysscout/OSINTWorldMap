@@ -1,12 +1,11 @@
 import { useMemo } from 'react';
 import type { CountryStaticData } from '../../types';
+import { flagUrl } from '../../utils/flags';
 import { computeRelationship, type RelationshipLevel } from '../../data/relationships';
 
 interface RelationshipCardProps {
   countryA: CountryStaticData;
   countryB: CountryStaticData;
-  flagA?: string | null;
-  flagB?: string | null;
   onClose: () => void;
   onSwap: () => void;
 }
@@ -21,8 +20,6 @@ const LEVEL_STYLES: Record<RelationshipLevel, { color: string; bg: string; dot: 
 export default function RelationshipCard({
   countryA,
   countryB,
-  flagA,
-  flagB,
   onClose,
   onSwap,
 }: RelationshipCardProps) {
@@ -39,7 +36,7 @@ export default function RelationshipCard({
       <div className="rel-header">
         <div className="rel-countries">
           <div className="rel-country-a">
-            {flagA && <img src={flagA} alt={countryA.name} className="rel-flag rel-flag-a" />}
+            <img src={flagUrl(countryA.code)} alt="" className="rel-flag rel-flag-a" />
             <span className="rel-country-name">{countryA.name}</span>
           </div>
 
@@ -64,7 +61,7 @@ export default function RelationshipCard({
 
           <div className="rel-country-b">
             <span className="rel-country-name">{countryB.name}</span>
-            {flagB && <img src={flagB} alt={countryB.name} className="rel-flag rel-flag-b" />}
+            <img src={flagUrl(countryB.code)} alt="" className="rel-flag rel-flag-b" />
           </div>
         </div>
 

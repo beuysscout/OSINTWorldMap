@@ -1086,6 +1086,12 @@ body {
   margin-top: 0.5rem;
 }
 
+.live-data-error {
+  font-size: 0.8rem;
+  color: var(--text-default);
+  margin-bottom: 0.5rem;
+}
+
 /* ─── Info Sections ─────────────────────────────── */
 .info-section {
   margin-bottom: 1rem;

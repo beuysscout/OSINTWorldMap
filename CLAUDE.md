@@ -88,7 +88,7 @@ Follow this pattern for every new data layer:
 - `src/components/Map/HistoricalBordersLayer.tsx` — exports `HISTORICAL_FILL_ID`
 - `src/components/UI/LayerControl.tsx` — layer toggle panel
 - `src/data/countries.ts` — static country data keyed by alpha-3; exports `supportedAlpha3Codes` Set
-- `src/hooks/useCountryData.ts` — fetches live data from restcountries API + World Bank
+- `src/hooks/useCountryData.ts` — fetches live indicators from the World Bank API (flags are bundled in `public/flags`)
 - `src/types/index.ts` — shared TypeScript interfaces
 - `src/App.css` — all styles (no Leaflet selectors)
 

@@ -32,6 +32,7 @@ export interface CountryStaticData {
   name: string;
   capital: string;
   region: string;
+  currency: { name: string; symbol: string };
   overview: string;
   history: HistoryEntry[];
   economics: EconomicsData;
@@ -39,14 +40,9 @@ export interface CountryStaticData {
   culture: CultureData;
 }
 
-export interface LiveCountryData {
-  population: number;
-  area: number;
-  flag: string;
-  currencies: Record<string, { name: string; symbol: string }>;
-}
-
 export interface WorldBankIndicator {
+  population?: number;
+  area?: number;
   gdp?: number;
   gdpPerCapita?: number;
   populationGrowth?: number;
@@ -54,7 +50,6 @@ export interface WorldBankIndicator {
 
 export interface CountryData {
   static: CountryStaticData;
-  live?: LiveCountryData;
   indicators?: WorldBankIndicator;
 }
 

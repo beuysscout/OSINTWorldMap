@@ -7,6 +7,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'United States',
     capital: 'Washington, D.C.',
     region: 'Americas',
+    currency: { name: 'US dollar', symbol: '$' },
     overview:
       "The United States is the world's largest economy and most powerful military force, wielding enormous influence over global politics, finance, and culture. As a federal republic of 50 states, it has shaped the post-WWII international order through institutions like NATO, the UN, and the Bretton Woods system.",
     history: [
@@ -79,6 +80,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'China',
     capital: 'Beijing',
     region: 'Asia',
+    currency: { name: 'Chinese yuan', symbol: '¥' },
     overview:
       "China is the world's most populous country and second-largest economy, with a civilization stretching back over 5,000 years. Under the Chinese Communist Party, it has undergone rapid industrialization and now challenges American hegemony as a rising superpower.",
     history: [
@@ -157,6 +159,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Russia',
     capital: 'Moscow',
     region: 'Europe',
+    currency: { name: 'Russian ruble', symbol: '₽' },
     overview:
       "Russia is the world's largest country by area, spanning 11 time zones from Eastern Europe to the Pacific. A nuclear superpower and major energy exporter, it plays a pivotal role in global geopolitics despite economic challenges.",
     history: [
@@ -229,6 +232,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'United Kingdom',
     capital: 'London',
     region: 'Europe',
+    currency: { name: 'Pound sterling', symbol: '£' },
     overview:
       'The United Kingdom, comprising England, Scotland, Wales, and Northern Ireland, was once the center of the largest empire in history. Today it remains a major global financial center, nuclear power, and permanent member of the UN Security Council.',
     history: [
@@ -313,6 +317,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'France',
     capital: 'Paris',
     region: 'Europe',
+    currency: { name: 'Euro', symbol: '€' },
     overview:
       "France is Western Europe's largest country and a founding member of the EU. A nuclear power and UN Security Council permanent member, it wields significant soft power through its language, culture, cuisine, and diplomatic tradition.",
     history: [
@@ -391,6 +396,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Germany',
     capital: 'Berlin',
     region: 'Europe',
+    currency: { name: 'Euro', symbol: '€' },
     overview:
       "Germany is Europe's largest economy and the de facto leader of the European Union. Rebuilt from the devastation of World War II and reunified in 1990, it is a manufacturing powerhouse known for engineering excellence and export-driven growth.",
     history: [
@@ -469,6 +475,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Japan',
     capital: 'Tokyo',
     region: 'Asia',
+    currency: { name: 'Japanese yen', symbol: '¥' },
     overview:
       "Japan is the world's third-largest economy and a technological leader known for innovation, manufacturing excellence, and a unique blend of ancient tradition and ultra-modernity. It is a key U.S. ally in the Indo-Pacific.",
     history: [
@@ -547,6 +554,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'India',
     capital: 'New Delhi',
     region: 'Asia',
+    currency: { name: 'Indian rupee', symbol: '₹' },
     overview:
       "India is the world's most populous country and its fastest-growing major economy. The birthplace of Hinduism and Buddhism, it is the world's largest democracy and an emerging great power with a young, dynamic workforce.",
     history: [
@@ -625,6 +633,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Brazil',
     capital: 'Brasília',
     region: 'Americas',
+    currency: { name: 'Brazilian real', symbol: 'R$' },
     overview:
       "Brazil is South America's largest country and the world's ninth-largest economy. Home to most of the Amazon rainforest and extraordinary biodiversity, it is a regional powerhouse and major agricultural exporter.",
     history: [
@@ -703,6 +712,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Saudi Arabia',
     capital: 'Riyadh',
     region: 'Asia',
+    currency: { name: 'Saudi riyal', symbol: 'SAR' },
     overview:
       "Saudi Arabia is the world's largest oil exporter and custodian of Islam's two holiest cities, Mecca and Medina. It wields enormous influence in global energy markets and the Muslim world while undergoing ambitious modernization under Vision 2030.",
     history: [
@@ -781,6 +791,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'South Korea',
     capital: 'Seoul',
     region: 'Asia',
+    currency: { name: 'South Korean won', symbol: '₩' },
     overview:
       'South Korea has transformed from a war-ravaged agrarian nation into one of the world\'s most technologically advanced economies in just decades — the "Miracle on the Han River." Its cultural exports (K-pop, K-drama) now command global audiences.',
     history: [
@@ -859,6 +870,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Australia',
     capital: 'Canberra',
     region: 'Oceania',
+    currency: { name: 'Australian dollar', symbol: 'A$' },
     overview:
       "Australia is a vast island continent and one of the world's most prosperous nations, combining abundant natural resources with a highly educated workforce. It is a key Western ally in the Indo-Pacific and a major minerals and energy exporter.",
     history: [
@@ -937,6 +949,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Canada',
     capital: 'Ottawa',
     region: 'Americas',
+    currency: { name: 'Canadian dollar', symbol: 'C$' },
     overview:
       "Canada is the world's second-largest country by area, known for its vast wilderness, multicultural society, and high quality of life. It is a major energy producer, G7 member, and close ally of the United States.",
     history: [
@@ -1015,6 +1028,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Mexico',
     capital: 'Mexico City',
     region: 'Americas',
+    currency: { name: 'Mexican peso', symbol: 'MX$' },
     overview:
       "Mexico is Latin America's second-largest economy and the U.S.'s largest trading partner. It bridges North and Central America with a rich cultural heritage blending Indigenous and Spanish traditions and a rapidly growing manufacturing sector.",
     history: [
@@ -1093,6 +1107,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Indonesia',
     capital: 'Jakarta',
     region: 'Asia',
+    currency: { name: 'Indonesian rupiah', symbol: 'Rp' },
     overview:
       "Indonesia is the world's largest archipelago nation with over 17,000 islands, the fourth-most populous country, and the world's largest Muslim-majority democracy. It is Southeast Asia's biggest economy and a rising G20 power.",
     history: [
@@ -1171,6 +1186,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Turkey',
     capital: 'Ankara',
     region: 'Asia',
+    currency: { name: 'Turkish lira', symbol: '₺' },
     overview:
       'Turkey straddles Europe and Asia, making it a unique geopolitical bridge between civilizations. A NATO member and regional power, it controls the strategic Bosphorus and Dardanelles straits and has the largest economy in the Middle East-North Africa region.',
     history: [
@@ -1249,6 +1265,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Italy',
     capital: 'Rome',
     region: 'Europe',
+    currency: { name: 'Euro', symbol: '€' },
     overview:
       "Italy is the cradle of Western civilization, birthplace of the Roman Empire and the Renaissance, and home to more UNESCO World Heritage Sites than any other country. It is the EU's third-largest economy and a G7 member.",
     history: [
@@ -1327,6 +1344,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Argentina',
     capital: 'Buenos Aires',
     region: 'Americas',
+    currency: { name: 'Argentine peso', symbol: 'AR$' },
     overview:
       "Argentina is South America's second-largest country with vast agricultural resources and a rich cultural heritage. Once one of the world's wealthiest nations, it has experienced cycles of economic boom and crisis that define its modern trajectory.",
     history: [
@@ -1405,6 +1423,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'South Africa',
     capital: 'Pretoria',
     region: 'Africa',
+    currency: { name: 'South African rand', symbol: 'R' },
     overview:
       "South Africa is the continent's most industrialized economy and a beacon of post-apartheid democratic transition. It holds vast mineral wealth, a sophisticated financial sector, and serves as the gateway to investment in sub-Saharan Africa.",
     history: [
@@ -1483,6 +1502,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Egypt',
     capital: 'Cairo',
     region: 'Africa',
+    currency: { name: 'Egyptian pound', symbol: 'E£' },
     overview:
       "Egypt is the Arab world's most populous nation and the cradle of one of humanity's earliest civilizations. Controlling the Suez Canal — one of the world's most vital trade chokepoints — it remains a pivotal player in Middle Eastern and African geopolitics.",
     history: [

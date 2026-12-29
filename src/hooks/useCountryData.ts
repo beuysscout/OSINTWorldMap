@@ -1,56 +1,40 @@
 import { useState, useEffect } from 'react';
-import type { LiveCountryData, WorldBankIndicator } from '../types';
-import { fetchCountryLiveData, fetchWorldBankIndicators } from '../utils/api';
+import type { WorldBankIndicator } from '../types';
+import { fetchWorldBankIndicators } from '../utils/api';
 
-const liveCache = new Map<string, LiveCountryData>();
+// Successful responses only, so a failed country is retried when reselected
 const indicatorCache = new Map<string, WorldBankIndicator>();
 
 export function useLiveData(countryCode: string | null) {
-  const [liveData, setLiveData] = useState<LiveCountryData | null>(null);
   const [indicators, setIndicators] = useState<WorldBankIndicator | null>(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    if (!countryCode) {
-      setLiveData(null);
-      setIndicators(null);
-      return;
-    }
+    const cached = countryCode ? indicatorCache.get(countryCode) : undefined;
+    setIndicators(cached ?? null);
+    setError(false);
+    setLoading(!!countryCode && !cached);
+    if (!countryCode || cached) return;
 
     let cancelled = false;
-    setLoading(true);
+    fetchWorldBankIndicators(countryCode)
+      .then((data) => {
+        indicatorCache.set(countryCode, data);
+        if (!cancelled) setIndicators(data);
+      })
+      .catch((err: unknown) => {
+        console.warn(`Live data failed for ${countryCode}`, err);
+        if (!cancelled) setError(true);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
 
-    const load = async () => {
-      // REST Countries
-      if (liveCache.has(countryCode)) {
-        setLiveData(liveCache.get(countryCode)!);
-      } else {
-        const data = await fetchCountryLiveData(countryCode);
-        if (!cancelled && data) {
-          liveCache.set(countryCode, data);
-          setLiveData(data);
-        }
-      }
-
-      // World Bank
-      if (indicatorCache.has(countryCode)) {
-        setIndicators(indicatorCache.get(countryCode)!);
-      } else {
-        const data = await fetchWorldBankIndicators(countryCode);
-        if (!cancelled) {
-          indicatorCache.set(countryCode, data);
-          setIndicators(data);
-        }
-      }
-
-      if (!cancelled) setLoading(false);
-    };
-
-    void load();
     return () => {
       cancelled = true;
     };
   }, [countryCode]);
 
-  return { liveData, indicators, loading };
+  return { indicators, loading, error };
 }

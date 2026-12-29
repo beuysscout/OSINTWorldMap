@@ -1,54 +1,55 @@
-import type { LiveCountryData, WorldBankIndicator } from '../types';
+import type { WorldBankIndicator } from '../types';
 
-const REST_COUNTRIES_BASE = 'https://restcountries.com/v3.1';
 const WORLD_BANK_BASE = 'https://api.worldbank.org/v2';
+const REQUEST_TIMEOUT_MS = 45_000; // the API can take 20s+ to respond
+const YEARS_BACK = 5; // publication lag varies by indicator
 
-export async function fetchCountryLiveData(code: string): Promise<LiveCountryData | null> {
-  try {
-    const res = await fetch(
-      `${REST_COUNTRIES_BASE}/alpha/${code}?fields=population,area,flags,currencies`,
-    );
-    if (!res.ok) return null;
-    const data = await res.json();
-    return {
-      population: data.population,
-      area: data.area,
-      flag: data.flags?.svg || data.flags?.png || '',
-      currencies: data.currencies || {},
-    };
-  } catch {
-    return null;
-  }
+const INDICATOR_IDS: Record<string, keyof WorldBankIndicator> = {
+  'SP.POP.TOTL': 'population',
+  'AG.SRF.TOTL.K2': 'area',
+  'NY.GDP.MKTP.CD': 'gdp',
+  'NY.GDP.PCAP.CD': 'gdpPerCapita',
+  'SP.POP.GROW': 'populationGrowth',
+};
+
+interface WorldBankRow {
+  indicator: { id: string };
+  date: string;
+  value: number | null;
 }
 
+/**
+ * Fetches the latest non-null value of every indicator in a single request.
+ * An indicator with no data is left undefined; a failed request throws, so
+ * callers can tell "no data" from "unavailable".
+ */
 export async function fetchWorldBankIndicators(code: string): Promise<WorldBankIndicator> {
-  const indicators: WorldBankIndicator = {};
-  const year = new Date().getFullYear() - 2; // most recent available is usually 2 years behind
+  const ids = Object.keys(INDICATOR_IDS);
+  const year = new Date().getFullYear();
+  const params = new URLSearchParams({
+    source: '2', // World Development Indicators; required for multi-indicator queries
+    date: `${year - YEARS_BACK}:${year}`,
+    format: 'json',
+    per_page: String(ids.length * (YEARS_BACK + 1)),
+  });
+  const res = await fetch(
+    `${WORLD_BANK_BASE}/country/${code}/indicator/${ids.join(';')}?${params}`,
+    { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) },
+  );
+  if (!res.ok) throw new Error(`World Bank API returned ${res.status}`);
 
-  const fetchIndicator = async (indicator: string): Promise<number | undefined> => {
-    try {
-      const res = await fetch(
-        `${WORLD_BANK_BASE}/country/${code}/indicator/${indicator}?date=${year - 2}:${year}&format=json&per_page=5`,
-      );
-      if (!res.ok) return undefined;
-      const data = await res.json();
-      if (!data[1]) return undefined;
-      const entry = data[1].find((d: { value: number | null }) => d.value !== null);
-      return entry?.value ?? undefined;
-    } catch {
-      return undefined;
-    }
-  };
+  // Errors come back as HTTP 200 with a one-element [{ message }] body
+  const body: unknown = await res.json();
+  if (!Array.isArray(body) || body.length < 2) {
+    throw new Error('World Bank API returned an error response');
+  }
+  const rows = (body[1] ?? []) as WorldBankRow[];
 
-  const [gdp, gdpPerCapita, popGrowth] = await Promise.all([
-    fetchIndicator('NY.GDP.MKTP.CD'),
-    fetchIndicator('NY.GDP.PCAP.CD'),
-    fetchIndicator('SP.POP.GROW'),
-  ]);
-
-  indicators.gdp = gdp;
-  indicators.gdpPerCapita = gdpPerCapita;
-  indicators.populationGrowth = popGrowth;
-
-  return indicators;
+  const result: WorldBankIndicator = {};
+  const newestFirst = [...rows].sort((a, b) => Number(b.date) - Number(a.date));
+  for (const { indicator, value } of newestFirst) {
+    const key = INDICATOR_IDS[indicator.id];
+    if (key && value !== null) result[key] ??= value;
+  }
+  return result;
 }
