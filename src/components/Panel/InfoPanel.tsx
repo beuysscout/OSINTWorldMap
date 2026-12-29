@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { CountryStaticData, WorldBankIndicator, TabId } from '../../types';
+import type { CountryStaticData, IndicatorValue, WorldBankIndicator, TabId } from '../../types';
 import { flagUrl } from '../../utils/flags';
 
 interface InfoPanelProps {
@@ -18,16 +18,14 @@ const TABS: { id: TabId; label: string }[] = [
   { id: 'culture', label: 'Culture' },
 ];
 
-function formatNumber(n: number | undefined): string {
-  if (n === undefined) return 'N/A';
+function formatNumber(n: number): string {
   if (n >= 1e12) return `$${(n / 1e12).toFixed(2)}T`;
   if (n >= 1e9) return `$${(n / 1e9).toFixed(2)}B`;
   if (n >= 1e6) return `$${(n / 1e6).toFixed(1)}M`;
   return n.toLocaleString();
 }
 
-function formatPopulation(n: number | undefined): string {
-  if (n === undefined) return 'N/A';
+function formatPopulation(n: number): string {
   if (n >= 1e9) return `${(n / 1e9).toFixed(2)} billion`;
   if (n >= 1e6) return `${(n / 1e6).toFixed(1)} million`;
   return n.toLocaleString();
@@ -104,6 +102,28 @@ export default function InfoPanel({
   );
 }
 
+function IndicatorCard({
+  label,
+  data,
+  format,
+}: {
+  label: string;
+  data: IndicatorValue | undefined;
+  format: (n: number) => string;
+}) {
+  return (
+    <div className="stat-card">
+      <span className="stat-label">{label}</span>
+      <span className="stat-value">{data ? format(data.value) : 'N/A'}</span>
+      {data && (
+        <a className="stat-source" href={data.sourceUrl} target="_blank" rel="noreferrer">
+          {data.year} · World Bank
+        </a>
+      )}
+    </div>
+  );
+}
+
 function LiveDataError() {
   return (
     <p role="status" className="live-data-error">
@@ -137,36 +157,27 @@ function OverviewTab({
       {error && <LiveDataError />}
 
       <div className="stats-grid">
-        <div className="stat-card">
-          <span className="stat-label">Population</span>
-          <span className="stat-value">{formatPopulation(indicators?.population)}</span>
-        </div>
-        <div className="stat-card">
-          <span className="stat-label">Area</span>
-          <span className="stat-value">
-            {indicators?.area ? `${indicators.area.toLocaleString()} km²` : 'N/A'}
-          </span>
-        </div>
-        <div className="stat-card">
-          <span className="stat-label">GDP</span>
-          <span className="stat-value">{formatNumber(indicators?.gdp)}</span>
-        </div>
-        <div className="stat-card">
-          <span className="stat-label">GDP per Capita</span>
-          <span className="stat-value">{formatNumber(indicators?.gdpPerCapita)}</span>
-        </div>
+        <IndicatorCard label="Population" data={indicators?.population} format={formatPopulation} />
+        <IndicatorCard
+          label="Area"
+          data={indicators?.area}
+          format={(n) => `${n.toLocaleString()} km²`}
+        />
+        <IndicatorCard label="GDP" data={indicators?.gdp} format={formatNumber} />
+        <IndicatorCard
+          label="GDP per Capita"
+          data={indicators?.gdpPerCapita}
+          format={formatNumber}
+        />
         <div className="stat-card">
           <span className="stat-label">Government</span>
           <span className="stat-value">{country.geopolitics.governmentType}</span>
         </div>
-        <div className="stat-card">
-          <span className="stat-label">Pop. Growth</span>
-          <span className="stat-value">
-            {indicators?.populationGrowth !== undefined
-              ? `${indicators.populationGrowth.toFixed(2)}%`
-              : 'N/A'}
-          </span>
-        </div>
+        <IndicatorCard
+          label="Pop. Growth"
+          data={indicators?.populationGrowth}
+          format={(n) => `${n.toFixed(2)}%`}
+        />
       </div>
 
       <div className="currency-info">
@@ -222,14 +233,8 @@ function EconomicsTab({
 
       {indicators && (
         <div className="stats-grid" style={{ marginBottom: '1rem' }}>
-          <div className="stat-card">
-            <span className="stat-label">GDP</span>
-            <span className="stat-value">{formatNumber(indicators.gdp)}</span>
-          </div>
-          <div className="stat-card">
-            <span className="stat-label">GDP/Capita</span>
-            <span className="stat-value">{formatNumber(indicators.gdpPerCapita)}</span>
-          </div>
+          <IndicatorCard label="GDP" data={indicators?.gdp} format={formatNumber} />
+          <IndicatorCard label="GDP/Capita" data={indicators?.gdpPerCapita} format={formatNumber} />
         </div>
       )}
 

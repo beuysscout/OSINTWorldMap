@@ -5,6 +5,7 @@ import { fetchWorldBankIndicators } from './api';
 
 const row = (id: string, date: string, value: number | null) => ({
   indicator: { id },
+  country: { id: 'AU' },
   date,
   value,
 });
@@ -29,7 +30,18 @@ describe('fetchWorldBankIndicators', () => {
         row('SP.POP.GROW', '2024', 1.5),
       ],
     ]);
-    expect(await fetchWorldBankIndicators('AUS')).toEqual({ area: 200, populationGrowth: 0 });
+    expect(await fetchWorldBankIndicators('AUS')).toEqual({
+      area: {
+        value: 200,
+        year: '2024',
+        sourceUrl: 'https://data.worldbank.org/indicator/AG.SRF.TOTL.K2?locations=AU',
+      },
+      populationGrowth: {
+        value: 0,
+        year: '2025',
+        sourceUrl: 'https://data.worldbank.org/indicator/SP.POP.GROW?locations=AU',
+      },
+    });
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 

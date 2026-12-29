@@ -1086,6 +1086,15 @@ body {
   margin-top: 0.5rem;
 }
 
+.stat-source {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  color: var(--text-default);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .live-data-error {
   font-size: 0.8rem;
   color: var(--text-default);

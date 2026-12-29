@@ -40,13 +40,16 @@ export interface CountryStaticData {
   culture: CultureData;
 }
 
-export interface WorldBankIndicator {
-  population?: number;
-  area?: number;
-  gdp?: number;
-  gdpPerCapita?: number;
-  populationGrowth?: number;
+/** A sourced value: the year it describes and where it can be checked. */
+export interface IndicatorValue {
+  value: number;
+  year: string;
+  sourceUrl: string;
 }
+
+export type IndicatorKey = 'population' | 'area' | 'gdp' | 'gdpPerCapita' | 'populationGrowth';
+
+export type WorldBankIndicator = Partial<Record<IndicatorKey, IndicatorValue>>;
 
 export interface CountryData {
   static: CountryStaticData;

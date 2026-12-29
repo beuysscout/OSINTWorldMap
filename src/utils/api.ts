@@ -1,10 +1,10 @@
-import type { WorldBankIndicator } from '../types';
+import type { IndicatorKey, WorldBankIndicator } from '../types';
 
 const WORLD_BANK_BASE = 'https://api.worldbank.org/v2';
 const REQUEST_TIMEOUT_MS = 45_000; // the API can take 20s+ to respond
 const YEARS_BACK = 5; // publication lag varies by indicator
 
-const INDICATOR_IDS: Record<string, keyof WorldBankIndicator> = {
+const INDICATOR_IDS: Record<string, IndicatorKey> = {
   'SP.POP.TOTL': 'population',
   'AG.SRF.TOTL.K2': 'area',
   'NY.GDP.MKTP.CD': 'gdp',
@@ -14,6 +14,7 @@ const INDICATOR_IDS: Record<string, keyof WorldBankIndicator> = {
 
 interface WorldBankRow {
   indicator: { id: string };
+  country: { id: string }; // alpha-2
   date: string;
   value: number | null;
 }
@@ -47,9 +48,14 @@ export async function fetchWorldBankIndicators(code: string): Promise<WorldBankI
 
   const result: WorldBankIndicator = {};
   const newestFirst = [...rows].sort((a, b) => Number(b.date) - Number(a.date));
-  for (const { indicator, value } of newestFirst) {
+  for (const { indicator, country, date, value } of newestFirst) {
     const key = INDICATOR_IDS[indicator.id];
-    if (key && value !== null) result[key] ??= value;
+    if (!key || value === null) continue;
+    result[key] ??= {
+      value,
+      year: date,
+      sourceUrl: `https://data.worldbank.org/indicator/${indicator.id}?locations=${country.id}`,
+    };
   }
   return result;
 }
