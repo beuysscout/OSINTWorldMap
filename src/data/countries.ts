@@ -41,6 +41,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         "The U.S. has the world's largest nominal GDP, driven by a highly diversified economy with strengths in technology, finance, healthcare, and energy. The dollar serves as the global reserve currency.",
       keySectors: ['Technology', 'Financial Services', 'Healthcare', 'Energy', 'Defense'],
       tradePartners: ['Canada', 'Mexico', 'China', 'European Union'],
+      tradePartnerKeys: ['CAN', 'MEX', 'CHN', 'EU'],
       challenges: [
         'National debt exceeding $30 trillion',
         'Income inequality and wealth gap',
@@ -51,6 +52,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Presidential Constitutional Republic',
       alliances: ['NATO', 'Five Eyes', 'AUKUS', 'USMCA'],
       rivals: ['China', 'Russia', 'Iran'],
+      rivalKeys: ['CHN', 'RUS', 'IRN'],
       strategicInterests: [
         'Freedom of navigation in Indo-Pacific',
         'Energy independence',
@@ -122,6 +124,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Infrastructure',
       ],
       tradePartners: ['United States', 'European Union', 'ASEAN', 'Japan'],
+      tradePartnerKeys: ['USA', 'EU', 'ASEAN', 'JPN'],
       challenges: [
         'Aging population and demographic decline',
         'Property sector debt crisis',
@@ -132,6 +135,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary One-Party Socialist Republic',
       alliances: ['Shanghai Cooperation Organisation', 'BRICS', 'Belt and Road Initiative'],
       rivals: ['United States', 'India', 'Taiwan tensions'],
+      rivalKeys: ['USA', 'IND', 'TWN'],
       strategicInterests: [
         'Taiwan reunification',
         'South China Sea dominance',
@@ -197,6 +201,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         "Russia's economy is heavily dependent on oil and natural gas exports, making it vulnerable to commodity price swings. It possesses vast natural resources but struggles with diversification and Western sanctions.",
       keySectors: ['Oil & Gas', 'Mining', 'Defense Industry', 'Agriculture', 'Nuclear Energy'],
       tradePartners: ['China', 'India', 'Turkey', 'Belarus'],
+      tradePartnerKeys: ['CHN', 'IND', 'TUR', 'BLR'],
       challenges: [
         'Western sanctions and economic isolation',
         'Over-dependence on hydrocarbons',
@@ -207,6 +212,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Semi-Presidential Republic',
       alliances: ['CSTO', 'BRICS', 'Shanghai Cooperation Organisation', 'Eurasian Economic Union'],
       rivals: ['NATO/United States', 'Ukraine', 'European Union'],
+      rivalKeys: ['USA', 'NATO', 'UKR', 'EU'],
       strategicInterests: [
         'Near-abroad influence over former Soviet states',
         'Arctic resource access',
@@ -278,6 +284,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Aerospace',
       ],
       tradePartners: ['European Union', 'United States', 'China'],
+      tradePartnerKeys: ['EU', 'USA', 'CHN'],
       challenges: [
         'Post-Brexit trade friction',
         'Regional inequality (North-South divide)',
@@ -294,6 +301,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'UN Security Council (P5)',
       ],
       rivals: ['Russia'],
+      rivalKeys: ['RUS'],
       strategicInterests: [
         'Transatlantic alliance with the US',
         'Indo-Pacific tilt',
@@ -365,6 +373,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Nuclear Energy',
       ],
       tradePartners: ['Germany', 'European Union', 'United States', 'China'],
+      tradePartnerKeys: ['DEU', 'EU', 'USA', 'CHN'],
       challenges: [
         'High public debt and fiscal reform needs',
         'Labor market rigidity',
@@ -375,6 +384,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Semi-Presidential Republic',
       alliances: ['NATO', 'European Union', 'UN Security Council (P5)', 'La Francophonie'],
       rivals: ['Russia'],
+      rivalKeys: ['RUS'],
       strategicInterests: [
         'European strategic autonomy',
         'Influence in Africa (Françafrique)',
@@ -446,6 +456,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Renewable Energy',
       ],
       tradePartners: ['European Union', 'United States', 'China', 'United Kingdom'],
+      tradePartnerKeys: ['EU', 'USA', 'CHN', 'GBR'],
       challenges: [
         'Energy transition post-Russian gas dependency',
         'Digital infrastructure lag',
@@ -456,6 +467,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Parliamentary Republic',
       alliances: ['NATO', 'European Union', 'G7', 'OSCE'],
       rivals: ['Russia'],
+      rivalKeys: ['RUS'],
       strategicInterests: [
         'European integration and EU leadership',
         'Energy security (Energiewende)',
@@ -527,6 +539,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Gaming & Entertainment',
       ],
       tradePartners: ['United States', 'China', 'South Korea', 'ASEAN'],
+      tradePartnerKeys: ['USA', 'CHN', 'KOR', 'ASEAN'],
       challenges: [
         'Severe demographic decline and aging society',
         'Massive government debt (over 250% of GDP)',
@@ -537,6 +550,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Parliamentary Constitutional Monarchy',
       alliances: ['US-Japan Security Alliance', 'Quad (US, India, Australia)', 'G7', 'CPTPP'],
       rivals: ['China', 'North Korea', 'Russia (Kuril Islands dispute)'],
+      rivalKeys: ['CHN', 'PRK', 'RUS'],
       strategicInterests: [
         'Free and open Indo-Pacific',
         'Defense normalization',
@@ -608,6 +622,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Space Technology',
       ],
       tradePartners: ['United States', 'China', 'UAE', 'European Union'],
+      tradePartnerKeys: ['USA', 'CHN', 'ARE', 'EU'],
       challenges: [
         'Income inequality and poverty reduction',
         'Infrastructure development needs',
@@ -618,6 +633,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Parliamentary Democratic Republic',
       alliances: ['Quad', 'BRICS', 'Non-Aligned Movement heritage', 'G20'],
       rivals: ['Pakistan', 'China (border disputes)'],
+      rivalKeys: ['PAK', 'CHN'],
       strategicInterests: [
         'Strategic autonomy (multi-alignment)',
         'Indian Ocean security',
@@ -689,6 +705,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Financial Services',
       ],
       tradePartners: ['China', 'United States', 'Argentina', 'European Union'],
+      tradePartnerKeys: ['CHN', 'USA', 'ARG', 'EU'],
       challenges: [
         'Deforestation and environmental sustainability',
         'Political polarization',
@@ -699,6 +716,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Presidential Constitutional Republic',
       alliances: ['BRICS', 'Mercosur', 'G20', 'Community of Portuguese Language Countries'],
       rivals: [],
+      rivalKeys: [],
       strategicInterests: [
         'Amazon sovereignty',
         'South American leadership',
@@ -770,6 +788,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Sovereign Investment',
       ],
       tradePartners: ['China', 'India', 'Japan', 'United States'],
+      tradePartnerKeys: ['CHN', 'IND', 'JPN', 'USA'],
       challenges: [
         'Economic diversification away from oil',
         'Youth unemployment',
@@ -780,6 +799,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Islamic Absolute Monarchy',
       alliances: ['GCC', 'OPEC/OPEC+', 'Arab League', 'Islamic Cooperation Organisation'],
       rivals: ['Iran'],
+      rivalKeys: ['IRN'],
       strategicInterests: [
         'Oil market stability and pricing power',
         'Regional dominance over Iran',
@@ -851,6 +871,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Entertainment & Media',
       ],
       tradePartners: ['China', 'United States', 'Japan', 'Vietnam'],
+      tradePartnerKeys: ['CHN', 'USA', 'JPN', 'VNM'],
       challenges: [
         "World's lowest birth rate and demographic crisis",
         'Chaebol economic concentration',
@@ -861,6 +882,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Presidential Constitutional Republic',
       alliances: ['US-ROK Alliance', 'G20', 'OECD', 'CPTPP (aspirant)'],
       rivals: ['North Korea', 'Japan (historical tensions)'],
+      rivalKeys: ['PRK', 'JPN'],
       strategicInterests: [
         'North Korean denuclearization',
         'Semiconductor supply chain leadership',
@@ -932,6 +954,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Tourism',
       ],
       tradePartners: ['China', 'Japan', 'South Korea', 'United States'],
+      tradePartnerKeys: ['CHN', 'JPN', 'KOR', 'USA'],
       challenges: [
         'Economic dependence on China',
         'Climate change impacts (bushfires, drought)',
@@ -942,6 +965,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Parliamentary Constitutional Monarchy',
       alliances: ['AUKUS', 'Five Eyes', 'Quad', 'ANZUS'],
       rivals: ['China (strategic competition)'],
+      rivalKeys: ['CHN'],
       strategicInterests: [
         'Indo-Pacific security',
         'Nuclear submarine acquisition (AUKUS)',
@@ -1013,6 +1037,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Agriculture & Forestry',
       ],
       tradePartners: ['United States', 'China', 'European Union', 'Mexico'],
+      tradePartnerKeys: ['USA', 'CHN', 'EU', 'MEX'],
       challenges: [
         'Housing affordability in major cities',
         'Over-dependence on US trade',
@@ -1023,6 +1048,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Parliamentary Constitutional Monarchy',
       alliances: ['NATO', 'Five Eyes', 'G7', 'USMCA', 'Commonwealth'],
       rivals: [],
+      rivalKeys: [],
       strategicInterests: [
         'Arctic sovereignty and Northwest Passage',
         'Energy export diversification',
@@ -1094,6 +1120,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Tourism',
       ],
       tradePartners: ['United States', 'China', 'Canada', 'European Union'],
+      tradePartnerKeys: ['USA', 'CHN', 'CAN', 'EU'],
       challenges: [
         'Cartel violence and security',
         'Income inequality between north and south',
@@ -1104,6 +1131,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Presidential Constitutional Republic',
       alliances: ['USMCA', 'Pacific Alliance', 'G20', 'OECD'],
       rivals: [],
+      rivalKeys: [],
       strategicInterests: [
         'US-Mexico border management',
         'Nearshoring investment attraction',
@@ -1175,6 +1203,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Tourism',
       ],
       tradePartners: ['China', 'United States', 'Japan', 'India'],
+      tradePartnerKeys: ['CHN', 'USA', 'JPN', 'IND'],
       challenges: [
         'Deforestation and sustainability',
         'Infrastructure gaps across islands',
@@ -1185,6 +1214,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Presidential Constitutional Republic',
       alliances: ['ASEAN (founding member)', 'G20', 'Non-Aligned Movement', 'APEC'],
       rivals: ['China (South China Sea overlaps)'],
+      rivalKeys: ['CHN'],
       strategicInterests: [
         'ASEAN centrality and leadership',
         'Maritime sovereignty in South China Sea',
@@ -1256,6 +1286,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Defense Industry',
       ],
       tradePartners: ['European Union', 'Russia', 'China', 'United States'],
+      tradePartnerKeys: ['EU', 'RUS', 'CHN', 'USA'],
       challenges: [
         'Currency volatility and high inflation',
         'Political uncertainty affecting investment',
@@ -1266,6 +1297,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Presidential Constitutional Republic',
       alliances: ['NATO', 'G20', 'Organisation of Turkic States'],
       rivals: ['Greece (Aegean disputes)', 'Kurdish groups', 'Syria tensions'],
+      rivalKeys: ['GRC', 'SYR'],
       strategicInterests: [
         'Control of Bosphorus/Dardanelles straits',
         'Turkic world leadership',
@@ -1337,6 +1369,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Machinery & Manufacturing',
       ],
       tradePartners: ['Germany', 'France', 'United States', 'China'],
+      tradePartnerKeys: ['DEU', 'FRA', 'USA', 'CHN'],
       challenges: [
         'High public debt (over 140% of GDP)',
         'North-South economic divide',
@@ -1347,6 +1380,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Parliamentary Republic',
       alliances: ['NATO', 'European Union', 'G7', 'Mediterranean partnerships'],
       rivals: [],
+      rivalKeys: [],
       strategicInterests: [
         'Mediterranean migration management',
         'European integration',
@@ -1418,6 +1452,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Software & Tech',
       ],
       tradePartners: ['Brazil', 'China', 'United States', 'European Union'],
+      tradePartnerKeys: ['BRA', 'CHN', 'USA', 'EU'],
       challenges: [
         'Chronic inflation and currency instability',
         'Sovereign debt sustainability',
@@ -1428,6 +1463,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Presidential Constitutional Republic',
       alliances: ['Mercosur', 'G20', 'BRICS (newest member)'],
       rivals: ['United Kingdom (Falklands/Malvinas dispute)'],
+      rivalKeys: ['GBR'],
       strategicInterests: [
         'Falklands/Malvinas sovereignty claim',
         'Antarctic territory claims',
@@ -1499,6 +1535,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Tourism',
       ],
       tradePartners: ['China', 'European Union', 'United States', 'India'],
+      tradePartnerKeys: ['CHN', 'EU', 'USA', 'IND'],
       challenges: [
         'Extreme inequality (highest Gini coefficient globally)',
         'Unemployment exceeding 30%',
@@ -1509,6 +1546,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Parliamentary Constitutional Republic',
       alliances: ['BRICS', 'African Union', 'SADC', 'G20'],
       rivals: [],
+      rivalKeys: [],
       strategicInterests: [
         'African continental leadership',
         'BRICS engagement for Global South',
@@ -1580,6 +1618,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Textiles',
       ],
       tradePartners: ['European Union', 'Saudi Arabia', 'United States', 'China'],
+      tradePartnerKeys: ['EU', 'SAU', 'USA', 'CHN'],
       challenges: [
         'Population growth straining resources',
         'Foreign debt and currency pressures',
@@ -1590,6 +1629,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Semi-Presidential Republic',
       alliances: ['Arab League', 'African Union', 'US strategic partner'],
       rivals: ['Ethiopia (GERD water dispute)', 'Muslim Brotherhood'],
+      rivalKeys: ['ETH'],
       strategicInterests: [
         'Suez Canal security and revenue',
         'Nile water rights',

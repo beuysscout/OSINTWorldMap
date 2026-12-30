@@ -8,6 +8,8 @@ export interface EconomicsData {
   summary: string;
   keySectors: string[];
   tradePartners: string[];
+  /** Alpha-3 codes, or bloc keys from data/blocs.ts */
+  tradePartnerKeys: string[];
   challenges: string[];
 }
 
@@ -15,6 +17,8 @@ export interface GeopoliticsData {
   governmentType: string;
   alliances: string[];
   rivals: string[];
+  /** Alpha-3 codes, or bloc keys from data/blocs.ts */
+  rivalKeys: string[];
   strategicInterests: string[];
   summary: string;
 }

@@ -1,4 +1,5 @@
 import type { CountryStaticData, LanguageKey, ReligionKey } from '../types';
+import { BLOCS } from './blocs';
 import {
   DEFENSE_TREATIES,
   SECURITY_PARTNERSHIPS,
@@ -8,6 +9,16 @@ import {
 
 export type RelationshipLevel = 'ally' | 'security' | 'partner' | 'neutral' | 'rival';
 
+/** One country naming another, directly or through a bloc the other belongs to */
+export interface Listing {
+  via: string | null;
+}
+
+interface MutualListing {
+  aListsB: Listing | null;
+  bListsA: Listing | null;
+}
+
 export interface CountryRelationship {
   level: RelationshipLevel;
   levelLabel: string;
@@ -16,16 +27,20 @@ export interface CountryRelationship {
   securityPartnerships: string[];
   /** Other shared memberships: forums, trade blocs and political unions */
   sharedOrganizations: string[];
-  tradeLink: { aListsB: boolean; bListsA: boolean };
-  tension: { aListsB: boolean; bListsA: boolean };
+  tradeLink: MutualListing;
+  tension: MutualListing;
   sharedLanguages: LanguageKey[];
   sharedReligions: ReligionKey[];
 }
 
-function nameMatch(entry: string, target: string): boolean {
-  const e = entry.toLowerCase().trim();
-  const t = target.toLowerCase().trim();
-  return e.includes(t) || t.includes(e);
+function isDirect({ aListsB, bListsA }: MutualListing): boolean {
+  return aListsB?.via === null || bListsA?.via === null;
+}
+
+function findListing(keys: string[], code: string): Listing | null {
+  if (keys.includes(code)) return { via: null };
+  const bloc = keys.find((key) => BLOCS[key]?.members.includes(code));
+  return bloc ? { via: BLOCS[bloc].name } : null;
 }
 
 export function computeRelationship(
@@ -42,11 +57,14 @@ export function computeRelationship(
       b.geopolitics.alliances.some((bl) => al.toLowerCase() === bl.toLowerCase()),
   );
 
-  const aListsBAsRival = a.geopolitics.rivals.some((r) => nameMatch(r, b.name));
-  const bListsAAsRival = b.geopolitics.rivals.some((r) => nameMatch(r, a.name));
-
-  const aListsBAsTradePartner = a.economics.tradePartners.some((p) => nameMatch(p, b.name));
-  const bListsAAsTradePartner = b.economics.tradePartners.some((p) => nameMatch(p, a.name));
+  const tension = {
+    aListsB: findListing(a.geopolitics.rivalKeys, b.code),
+    bListsA: findListing(b.geopolitics.rivalKeys, a.code),
+  };
+  const tradeLink = {
+    aListsB: findListing(a.economics.tradePartnerKeys, b.code),
+    bListsA: findListing(b.economics.tradePartnerKeys, a.code),
+  };
 
   const sharedLanguages = a.culture.languageKeys.filter((key) =>
     b.culture.languageKeys.includes(key),
@@ -56,8 +74,10 @@ export function computeRelationship(
     b.culture.religionKeys.includes(key),
   );
 
-  const hasTension = aListsBAsRival || bListsAAsRival;
-  const hasTradeLink = aListsBAsTradePartner || bListsAAsTradePartner;
+  const hasTension = !!(tension.aListsB || tension.bListsA);
+  const hasDirectTension = isDirect(tension);
+  const hasTradeLink = !!(tradeLink.aListsB || tradeLink.bListsA);
+  const hasDirectTradeLink = isDirect(tradeLink);
   const hasMembership = securityNames.length > 0 || sharedOrganizations.length > 0;
 
   let level: RelationshipLevel;
@@ -68,10 +88,14 @@ export function computeRelationship(
     level = 'neutral';
     levelLabel = 'Complex';
     levelDetail = 'Rivals with shared memberships';
+  } else if (hasTension && !hasDirectTension && hasDirectTradeLink) {
+    level = 'neutral';
+    levelLabel = 'Complex';
+    levelDetail = 'Bloc-level rivals that trade directly';
   } else if (hasTension) {
     level = 'rival';
     levelLabel = 'Rivals';
-    levelDetail = 'Designated rivals';
+    levelDetail = hasDirectTension ? 'Designated rivals' : 'Rivals through a bloc';
   } else if (defenseTreaties.length > 0) {
     level = 'ally';
     levelLabel = 'Allied';
@@ -83,7 +107,7 @@ export function computeRelationship(
   } else if (hasTradeLink) {
     level = 'partner';
     levelLabel = 'Trade Partners';
-    levelDetail = 'Bilateral trade relationship';
+    levelDetail = hasDirectTradeLink ? 'Bilateral trade relationship' : 'Trade through a bloc';
   } else if (hasMembership) {
     level = 'neutral';
     levelLabel = 'Shared Memberships';
@@ -101,8 +125,8 @@ export function computeRelationship(
     defenseTreaties,
     securityPartnerships,
     sharedOrganizations,
-    tradeLink: { aListsB: aListsBAsTradePartner, bListsA: bListsAAsTradePartner },
-    tension: { aListsB: aListsBAsRival, bListsA: bListsAAsRival },
+    tradeLink,
+    tension,
     sharedLanguages,
     sharedReligions,
   };

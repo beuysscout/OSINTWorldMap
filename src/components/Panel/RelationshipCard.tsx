@@ -1,7 +1,11 @@
 import { useMemo } from 'react';
 import type { CountryStaticData } from '../../types';
 import { flagUrl } from '../../utils/flags';
-import { computeRelationship, type RelationshipLevel } from '../../data/relationships';
+import {
+  computeRelationship,
+  type Listing,
+  type RelationshipLevel,
+} from '../../data/relationships';
 
 interface RelationshipCardProps {
   countryA: CountryStaticData;
@@ -17,6 +21,10 @@ const LEVEL_STYLES: Record<RelationshipLevel, { color: string; bg: string; dot: 
   neutral: { color: '#7a6a30', bg: 'rgba(122,106,48,0.1)', dot: '#9a8840' },
   rival: { color: '#b5371a', bg: 'rgba(181,55,26,0.1)', dot: '#c94124' },
 };
+
+function listedName(country: CountryStaticData, { via }: Listing): string {
+  return via ? `${via} (which includes ${country.name})` : country.name;
+}
 
 export default function RelationshipCard({
   countryA,
@@ -149,12 +157,14 @@ export default function RelationshipCard({
             <ul className="rel-list">
               {rel.tradeLink.aListsB && (
                 <li className="rel-list-item rel-list-item--trade">
-                  {countryA.name} lists {countryB.name} as a major trade partner
+                  {countryA.name} lists {listedName(countryB, rel.tradeLink.aListsB)} as a major
+                  trade partner
                 </li>
               )}
               {rel.tradeLink.bListsA && (
                 <li className="rel-list-item rel-list-item--trade">
-                  {countryB.name} lists {countryA.name} as a major trade partner
+                  {countryB.name} lists {listedName(countryA, rel.tradeLink.bListsA)} as a major
+                  trade partner
                 </li>
               )}
             </ul>
@@ -168,12 +178,14 @@ export default function RelationshipCard({
             <ul className="rel-list">
               {rel.tension.aListsB && (
                 <li className="rel-list-item rel-list-item--tension">
-                  {countryA.name} designates {countryB.name} as a rival or adversary
+                  {countryA.name} designates {listedName(countryB, rel.tension.aListsB)} as a rival
+                  or adversary
                 </li>
               )}
               {rel.tension.bListsA && (
                 <li className="rel-list-item rel-list-item--tension">
-                  {countryB.name} designates {countryA.name} as a rival or adversary
+                  {countryB.name} designates {listedName(countryA, rel.tension.bListsA)} as a rival
+                  or adversary
                 </li>
               )}
             </ul>
