@@ -44,3 +44,58 @@ describe('computeRelationship', () => {
     }
   });
 });
+
+describe('cultural links', () => {
+  it.each([
+    ['SAU', 'TUR', [], ['Islam']],
+    ['SAU', 'EGY', ['Arabic'], ['Islam']],
+    ['GBR', 'ZAF', ['English'], ['Christianity', 'Islam', 'Hinduism']],
+    ['RUS', 'ITA', [], ['Christianity']],
+    ['USA', 'DEU', [], ['Christianity', 'Islam']], // "Unaffiliated" is not a shared religion
+    ['JPN', 'SAU', [], []],
+  ])('%s and %s', (a, b, languages, religions) => {
+    const rel = relate(a, b);
+    expect(rel.sharedLanguages).toEqual(languages);
+    expect(rel.sharedReligions).toEqual(religions);
+  });
+
+  // Display entries that deliberately have no key: not a religion, or not a single named one
+  const UNKEYED = [
+    'Unaffiliated',
+    'No affiliation',
+    'No religion',
+    'No religion (growing)',
+    'Atheism/Agnosticism',
+    'Secularism (Laïcité)',
+    'Folk religions',
+    'Traditional African religions',
+    'Afro-Brazilian religions',
+    'Evangelicalism', // covered by the Christianity key
+    'Alevism', // Turkey already has the Islam key
+    'Indigenous languages',
+    '68 Indigenous languages',
+    '700+ regional languages',
+    '21 other official languages',
+  ];
+
+  it.each(codes)('%s keys and display text agree', (code) => {
+    const { languages, languageKeys, religions, religionKeys } = countriesData[code].culture;
+    for (const [labels, keys] of [
+      [languages, languageKeys],
+      [religions, religionKeys],
+    ]) {
+      for (const key of keys) {
+        expect(
+          labels.some((l) => l.includes(key)),
+          `key without text: ${key}`,
+        ).toBe(true);
+      }
+      for (const label of labels.filter((l) => !UNKEYED.includes(l))) {
+        expect(
+          keys.some((k) => label.includes(k)),
+          `text without key: ${label}`,
+        ).toBe(true);
+      }
+    }
+  });
+});

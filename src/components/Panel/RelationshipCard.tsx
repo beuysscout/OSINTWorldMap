@@ -212,7 +212,7 @@ export default function RelationshipCard({
         ) : (
           <div className="rel-section">
             <div className="rel-section-label">Cultural Links</div>
-            <p className="rel-empty">No shared official languages or religions on record.</p>
+            <p className="rel-empty">No shared major languages or religions on record.</p>
           </div>
         )}
 

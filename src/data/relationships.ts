@@ -1,4 +1,4 @@
-import type { CountryStaticData } from '../types';
+import type { CountryStaticData, LanguageKey, ReligionKey } from '../types';
 import {
   DEFENSE_TREATIES,
   SECURITY_PARTNERSHIPS,
@@ -18,8 +18,8 @@ export interface CountryRelationship {
   sharedOrganizations: string[];
   tradeLink: { aListsB: boolean; bListsA: boolean };
   tension: { aListsB: boolean; bListsA: boolean };
-  sharedLanguages: string[];
-  sharedReligions: string[];
+  sharedLanguages: LanguageKey[];
+  sharedReligions: ReligionKey[];
 }
 
 function nameMatch(entry: string, target: string): boolean {
@@ -48,12 +48,12 @@ export function computeRelationship(
   const aListsBAsTradePartner = a.economics.tradePartners.some((p) => nameMatch(p, b.name));
   const bListsAAsTradePartner = b.economics.tradePartners.some((p) => nameMatch(p, a.name));
 
-  const sharedLanguages = a.culture.languages.filter((l) =>
-    b.culture.languages.some((bl) => l.toLowerCase() === bl.toLowerCase()),
+  const sharedLanguages = a.culture.languageKeys.filter((key) =>
+    b.culture.languageKeys.includes(key),
   );
 
-  const sharedReligions = a.culture.religions.filter((r) =>
-    b.culture.religions.some((br) => r.toLowerCase() === br.toLowerCase()),
+  const sharedReligions = a.culture.religionKeys.filter((key) =>
+    b.culture.religionKeys.includes(key),
   );
 
   const hasTension = aListsBAsRival || bListsAAsRival;

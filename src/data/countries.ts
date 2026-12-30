@@ -61,6 +61,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'The U.S. maintains a global network of military bases and alliances, projecting power across every continent. Its strategic competition with China defines the current geopolitical era.',
     },
     culture: {
+      languageKeys: ['English', 'Spanish'],
+      religionKeys: ['Christianity', 'Judaism', 'Islam'],
       languages: ['English', 'Spanish'],
       religions: ['Christianity', 'Judaism', 'Islam', 'Unaffiliated'],
       highlights: [
@@ -140,6 +142,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'China pursues a multipolar world order challenging Western dominance, using economic leverage, military modernization, and diplomatic initiatives to expand its sphere of influence across Asia, Africa, and beyond.',
     },
     culture: {
+      languageKeys: ['Mandarin', 'Cantonese', 'Wu', 'Min'],
+      religionKeys: ['Buddhism', 'Taoism'],
       languages: ['Mandarin Chinese', 'Cantonese', 'Wu', 'Min'],
       religions: ['Buddhism', 'Taoism', 'Folk religions', 'Atheism/Agnosticism'],
       highlights: [
@@ -213,6 +217,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Russia seeks to maintain its status as a great power and counterbalance Western influence, leveraging its nuclear arsenal, energy exports, and strategic partnerships with China and other non-Western nations.',
     },
     culture: {
+      languageKeys: ['Russian'],
+      religionKeys: ['Christianity', 'Islam', 'Buddhism'],
       languages: ['Russian'],
       religions: ['Russian Orthodox Christianity', 'Islam', 'Buddhism'],
       highlights: [
@@ -298,6 +304,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'The UK leverages its diplomatic network, intelligence capabilities, and military strength to maintain outsized global influence relative to its size, balancing its special relationship with the US against independent foreign policy goals.',
     },
     culture: {
+      languageKeys: ['English', 'Welsh', 'Scottish Gaelic'],
+      religionKeys: ['Christianity', 'Islam', 'Hinduism', 'Sikhism'],
       languages: ['English', 'Welsh', 'Scottish Gaelic'],
       religions: ['Christianity (Anglican)', 'Islam', 'Hinduism', 'Sikhism'],
       highlights: [
@@ -377,6 +385,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'France pursues an independent foreign policy emphasizing European sovereignty, maintains a nuclear arsenal, and retains significant military and cultural influence across Africa and the Indo-Pacific through overseas territories.',
     },
     culture: {
+      languageKeys: ['French'],
+      religionKeys: ['Christianity', 'Islam', 'Judaism'],
       languages: ['French'],
       religions: ['Christianity (Catholic)', 'Islam', 'Judaism', 'Secularism (Laïcité)'],
       highlights: [
@@ -456,6 +466,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Germany anchors European stability through economic leadership and multilateral diplomacy. Post-2022, it has undergone a historic defense awakening (Zeitenwende), increasing military spending in response to Russian aggression.',
     },
     culture: {
+      languageKeys: ['German'],
+      religionKeys: ['Christianity', 'Islam'],
       languages: ['German'],
       religions: ['Christianity (Protestant/Catholic)', 'Islam', 'Unaffiliated'],
       highlights: [
@@ -535,6 +547,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Japan is pivoting from its post-war pacifism toward a more assertive security posture, driven by rising threats from China and North Korea. It maintains the US-Japan alliance as the cornerstone of its security strategy.',
     },
     culture: {
+      languageKeys: ['Japanese'],
+      religionKeys: ['Shinto', 'Buddhism'],
       languages: ['Japanese'],
       religions: ['Shinto', 'Buddhism'],
       highlights: [
@@ -614,6 +628,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         "India practices strategic autonomy, maintaining relationships with both Western and non-Western blocs. Its rivalry with Pakistan and border tensions with China shape its security calculus, while its democratic model offers an alternative to China's rise.",
     },
     culture: {
+      languageKeys: ['Hindi', 'English'],
+      religionKeys: ['Hinduism', 'Islam', 'Christianity', 'Sikhism', 'Buddhism'],
       languages: ['Hindi', 'English', '21 other official languages'],
       religions: ['Hinduism', 'Islam', 'Christianity', 'Sikhism', 'Buddhism'],
       highlights: [
@@ -693,6 +709,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Brazil seeks to position itself as a leader of the Global South, leveraging its size, resources, and diplomatic tradition to advocate for multilateralism and developing-world interests on the global stage.',
     },
     culture: {
+      languageKeys: ['Portuguese'],
+      religionKeys: ['Christianity'],
       languages: ['Portuguese'],
       religions: ['Christianity (Catholic)', 'Evangelicalism', 'Afro-Brazilian religions'],
       highlights: [
@@ -772,6 +790,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Saudi Arabia leverages its oil wealth, religious authority, and strategic location to project influence across the Middle East. Its rivalry with Iran and evolving relationship with the US define regional dynamics.',
     },
     culture: {
+      languageKeys: ['Arabic'],
+      religionKeys: ['Islam'],
       languages: ['Arabic'],
       religions: ['Islam (Sunni — official state religion)'],
       highlights: [
@@ -851,6 +871,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'South Korea balances its critical security alliance with the US against its economic dependence on China, all while managing the existential threat of a nuclear-armed North Korea across the DMZ.',
     },
     culture: {
+      languageKeys: ['Korean'],
+      religionKeys: ['Christianity', 'Buddhism'],
       languages: ['Korean'],
       religions: ['Christianity', 'Buddhism', 'No affiliation'],
       highlights: [
@@ -930,6 +952,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Australia is navigating a difficult balance between its largest trading partner (China) and its principal security ally (the US). AUKUS nuclear submarine deal signals a decisive tilt toward security over trade interests.',
     },
     culture: {
+      languageKeys: ['English'],
+      religionKeys: ['Christianity', 'Islam', 'Buddhism'],
       languages: ['English', 'Indigenous languages'],
       religions: ['Christianity', 'No religion (growing)', 'Islam', 'Buddhism'],
       highlights: [
@@ -1009,6 +1033,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         "Canada's foreign policy balances its deep integration with the US against its commitment to multilateralism, peacekeeping, and human rights. Arctic sovereignty is growing in strategic importance as climate change opens new shipping routes.",
     },
     culture: {
+      languageKeys: ['English', 'French'],
+      religionKeys: ['Christianity', 'Islam', 'Hinduism', 'Sikhism'],
       languages: ['English', 'French'],
       religions: ['Christianity', 'No religion', 'Islam', 'Hinduism', 'Sikhism'],
       highlights: [
@@ -1088,6 +1114,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         "Mexico's geopolitics are dominated by its relationship with the United States — its largest trading partner, source of remittances, and neighbor with a 3,000 km shared border. It balances sovereignty concerns with deep economic interdependence.",
     },
     culture: {
+      languageKeys: ['Spanish'],
+      religionKeys: ['Christianity'],
       languages: ['Spanish', '68 Indigenous languages'],
       religions: ['Christianity (Catholic)', 'Evangelicalism'],
       highlights: [
@@ -1167,6 +1195,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Indonesia pursues an independent foreign policy rooted in ASEAN centrality and non-alignment. Its control of critical nickel reserves and strategic location along major shipping lanes give it growing geopolitical leverage.',
     },
     culture: {
+      languageKeys: ['Indonesian'],
+      religionKeys: ['Islam', 'Christianity', 'Hinduism', 'Buddhism'],
       languages: ['Indonesian (Bahasa Indonesia)', '700+ regional languages'],
       religions: ['Islam', 'Christianity', 'Hinduism (Bali)', 'Buddhism'],
       highlights: [
@@ -1246,6 +1276,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Turkey plays multiple sides as a NATO member that also maintains relations with Russia, a EU aspirant that charts an independent course. Its control of vital waterways and large military give it unique geopolitical leverage.',
     },
     culture: {
+      languageKeys: ['Turkish', 'Kurdish'],
+      religionKeys: ['Islam'],
       languages: ['Turkish', 'Kurdish'],
       religions: ['Islam (Sunni majority)', 'Alevism'],
       highlights: [
@@ -1325,6 +1357,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Italy leverages its Mediterranean position, cultural prestige, and EU membership to influence European and global affairs. It faces unique challenges as a frontline state for migration from Africa and the Middle East.',
     },
     culture: {
+      languageKeys: ['Italian'],
+      religionKeys: ['Christianity'],
       languages: ['Italian'],
       religions: ['Christianity (Catholic)'],
       highlights: [
@@ -1404,6 +1438,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Argentina balances regional partnerships in South America with its Falklands dispute with Britain and growing ties to China. Its vast natural resources and strategic Antarctic position give it geopolitical significance beyond its economic weight.',
     },
     culture: {
+      languageKeys: ['Spanish'],
+      religionKeys: ['Christianity'],
       languages: ['Spanish'],
       religions: ['Christianity (Catholic)'],
       highlights: [
@@ -1483,6 +1519,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         "South Africa positions itself as Africa's leading voice in global forums, leveraging BRICS membership and AU influence. It advocates for Global South interests while navigating domestic challenges of inequality and governance.",
     },
     culture: {
+      languageKeys: ['Zulu', 'Xhosa', 'Afrikaans', 'English'],
+      religionKeys: ['Christianity', 'Islam', 'Hinduism'],
       languages: ['11 official languages including Zulu, Xhosa, Afrikaans, English'],
       religions: ['Christianity', 'Traditional African religions', 'Islam', 'Hinduism'],
       highlights: [
@@ -1562,6 +1600,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         "Egypt's control of the Suez Canal and its role as a mediator in Israeli-Palestinian affairs make it indispensable to regional stability. US military aid and Gulf investment sustain its strategic position.",
     },
     culture: {
+      languageKeys: ['Arabic'],
+      religionKeys: ['Islam', 'Christianity'],
       languages: ['Arabic'],
       religions: ['Islam (Sunni)', 'Coptic Christianity'],
       highlights: [

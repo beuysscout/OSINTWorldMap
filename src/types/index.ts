@@ -19,9 +19,47 @@ export interface GeopoliticsData {
   summary: string;
 }
 
+export type LanguageKey =
+  | 'Afrikaans'
+  | 'Arabic'
+  | 'Cantonese'
+  | 'English'
+  | 'French'
+  | 'German'
+  | 'Hindi'
+  | 'Indonesian'
+  | 'Italian'
+  | 'Japanese'
+  | 'Korean'
+  | 'Kurdish'
+  | 'Mandarin'
+  | 'Min'
+  | 'Portuguese'
+  | 'Russian'
+  | 'Scottish Gaelic'
+  | 'Spanish'
+  | 'Turkish'
+  | 'Welsh'
+  | 'Wu'
+  | 'Xhosa'
+  | 'Zulu';
+
+export type ReligionKey =
+  | 'Buddhism'
+  | 'Christianity'
+  | 'Hinduism'
+  | 'Islam'
+  | 'Judaism'
+  | 'Shinto'
+  | 'Sikhism'
+  | 'Taoism';
+
 export interface CultureData {
+  /** Display text; compare countries with the keys below instead */
   languages: string[];
   religions: string[];
+  languageKeys: LanguageKey[];
+  religionKeys: ReligionKey[];
   highlights: string[];
   summary: string;
 }
