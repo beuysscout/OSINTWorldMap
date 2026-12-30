@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import type { CountryStaticData, LiveCountryData, WorldBankIndicator, TabId } from '../../types';
+import type { CountryStaticData, IndicatorValue, WorldBankIndicator, TabId } from '../../types';
+import { flagUrl } from '../../utils/flags';
 
 interface InfoPanelProps {
   country: CountryStaticData;
-  liveData: LiveCountryData | null;
   indicators: WorldBankIndicator | null;
   loading: boolean;
+  error: boolean;
   onClose: () => void;
 }
 
@@ -17,16 +18,14 @@ const TABS: { id: TabId; label: string }[] = [
   { id: 'culture', label: 'Culture' },
 ];
 
-function formatNumber(n: number | undefined): string {
-  if (n === undefined) return 'N/A';
+function formatNumber(n: number): string {
   if (n >= 1e12) return `$${(n / 1e12).toFixed(2)}T`;
   if (n >= 1e9) return `$${(n / 1e9).toFixed(2)}B`;
   if (n >= 1e6) return `$${(n / 1e6).toFixed(1)}M`;
   return n.toLocaleString();
 }
 
-function formatPopulation(n: number | undefined): string {
-  if (n === undefined) return 'N/A';
+function formatPopulation(n: number): string {
   if (n >= 1e9) return `${(n / 1e9).toFixed(2)} billion`;
   if (n >= 1e6) return `${(n / 1e6).toFixed(1)} million`;
   return n.toLocaleString();
@@ -34,9 +33,9 @@ function formatPopulation(n: number | undefined): string {
 
 export default function InfoPanel({
   country,
-  liveData,
   indicators,
   loading,
+  error,
   onClose,
 }: InfoPanelProps) {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
@@ -45,9 +44,7 @@ export default function InfoPanel({
     <div className="info-panel">
       <div className="panel-header">
         <div className="panel-title-row">
-          {liveData?.flag && (
-            <img src={liveData.flag} alt={`${country.name} flag`} className="country-flag" />
-          )}
+          <img src={flagUrl(country.code)} alt={`${country.name} flag`} className="country-flag" />
           <div>
             <h2>{country.name}</h2>
             <span className="capital">
@@ -92,16 +89,11 @@ export default function InfoPanel({
 
       <div className="panel-body">
         {activeTab === 'overview' && (
-          <OverviewTab
-            country={country}
-            liveData={liveData}
-            indicators={indicators}
-            loading={loading}
-          />
+          <OverviewTab country={country} indicators={indicators} loading={loading} error={error} />
         )}
         {activeTab === 'history' && <HistoryTab country={country} />}
         {activeTab === 'economics' && (
-          <EconomicsTab country={country} indicators={indicators} loading={loading} />
+          <EconomicsTab country={country} indicators={indicators} loading={loading} error={error} />
         )}
         {activeTab === 'geopolitics' && <GeopoliticsTab country={country} />}
         {activeTab === 'culture' && <CultureTab country={country} />}
@@ -110,16 +102,46 @@ export default function InfoPanel({
   );
 }
 
+function IndicatorCard({
+  label,
+  data,
+  format,
+}: {
+  label: string;
+  data: IndicatorValue | undefined;
+  format: (n: number) => string;
+}) {
+  return (
+    <div className="stat-card">
+      <span className="stat-label">{label}</span>
+      <span className="stat-value">{data ? format(data.value) : 'N/A'}</span>
+      {data && (
+        <a className="stat-source" href={data.sourceUrl} target="_blank" rel="noreferrer">
+          {data.year} · World Bank
+        </a>
+      )}
+    </div>
+  );
+}
+
+function LiveDataError() {
+  return (
+    <p role="status" className="live-data-error">
+      Live data unavailable: the World Bank API could not be reached.
+    </p>
+  );
+}
+
 function OverviewTab({
   country,
-  liveData,
   indicators,
   loading,
+  error,
 }: {
   country: CountryStaticData;
-  liveData: LiveCountryData | null;
   indicators: WorldBankIndicator | null;
   loading: boolean;
+  error: boolean;
 }) {
   return (
     <div className="tab-overview">
@@ -132,47 +154,36 @@ function OverviewTab({
         </div>
       )}
 
+      {error && <LiveDataError />}
+
       <div className="stats-grid">
-        <div className="stat-card">
-          <span className="stat-label">Population</span>
-          <span className="stat-value">{formatPopulation(liveData?.population)}</span>
-        </div>
-        <div className="stat-card">
-          <span className="stat-label">Area</span>
-          <span className="stat-value">
-            {liveData?.area ? `${liveData.area.toLocaleString()} km²` : 'N/A'}
-          </span>
-        </div>
-        <div className="stat-card">
-          <span className="stat-label">GDP</span>
-          <span className="stat-value">{formatNumber(indicators?.gdp)}</span>
-        </div>
-        <div className="stat-card">
-          <span className="stat-label">GDP per Capita</span>
-          <span className="stat-value">{formatNumber(indicators?.gdpPerCapita)}</span>
-        </div>
+        <IndicatorCard label="Population" data={indicators?.population} format={formatPopulation} />
+        <IndicatorCard
+          label="Area"
+          data={indicators?.area}
+          format={(n) => `${n.toLocaleString()} km²`}
+        />
+        <IndicatorCard label="GDP" data={indicators?.gdp} format={formatNumber} />
+        <IndicatorCard
+          label="GDP per Capita"
+          data={indicators?.gdpPerCapita}
+          format={formatNumber}
+        />
         <div className="stat-card">
           <span className="stat-label">Government</span>
           <span className="stat-value">{country.geopolitics.governmentType}</span>
         </div>
-        <div className="stat-card">
-          <span className="stat-label">Pop. Growth</span>
-          <span className="stat-value">
-            {indicators?.populationGrowth !== undefined
-              ? `${indicators.populationGrowth.toFixed(2)}%`
-              : 'N/A'}
-          </span>
-        </div>
+        <IndicatorCard
+          label="Pop. Growth"
+          data={indicators?.populationGrowth}
+          format={(n) => `${n.toFixed(2)}%`}
+        />
       </div>
 
-      {liveData?.currencies && (
-        <div className="currency-info">
-          <strong>Currencies: </strong>
-          {Object.values(liveData.currencies)
-            .map((c) => `${c.name} (${c.symbol})`)
-            .join(', ')}
-        </div>
-      )}
+      <div className="currency-info">
+        <strong>Currency: </strong>
+        {country.currency.name} ({country.currency.symbol})
+      </div>
     </div>
   );
 }
@@ -200,10 +211,12 @@ function EconomicsTab({
   country,
   indicators,
   loading,
+  error,
 }: {
   country: CountryStaticData;
   indicators: WorldBankIndicator | null;
   loading: boolean;
+  error: boolean;
 }) {
   return (
     <div className="tab-economics">
@@ -216,16 +229,12 @@ function EconomicsTab({
         </div>
       )}
 
+      {error && <LiveDataError />}
+
       {indicators && (
         <div className="stats-grid" style={{ marginBottom: '1rem' }}>
-          <div className="stat-card">
-            <span className="stat-label">GDP</span>
-            <span className="stat-value">{formatNumber(indicators.gdp)}</span>
-          </div>
-          <div className="stat-card">
-            <span className="stat-label">GDP/Capita</span>
-            <span className="stat-value">{formatNumber(indicators.gdpPerCapita)}</span>
-          </div>
+          <IndicatorCard label="GDP" data={indicators?.gdp} format={formatNumber} />
+          <IndicatorCard label="GDP/Capita" data={indicators?.gdpPerCapita} format={formatNumber} />
         </div>
       )}
 

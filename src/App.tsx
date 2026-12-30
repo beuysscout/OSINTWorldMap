@@ -24,8 +24,7 @@ export default function App() {
     return countriesData[compareCode] ?? null;
   }, [compareCode]);
 
-  const { liveData, indicators, loading } = useLiveData(selectedCountry?.code ?? null);
-  const { liveData: compareLiveData } = useLiveData(compareCode);
+  const { indicators, loading, error } = useLiveData(selectedCountry?.code ?? null);
 
   const suggestions = useMemo(() => {
     if (searchQuery.length < 2) return [];
@@ -225,17 +224,15 @@ export default function App() {
             <RelationshipCard
               countryA={selectedCountry}
               countryB={compareCountry}
-              flagA={liveData?.flag}
-              flagB={compareLiveData?.flag}
               onClose={handleCloseCompare}
               onSwap={handleSwap}
             />
           ) : selectedCountry ? (
             <InfoPanel
               country={selectedCountry}
-              liveData={liveData}
               indicators={indicators}
               loading={loading}
+              error={error}
               onClose={handleClose}
             />
           ) : null)}

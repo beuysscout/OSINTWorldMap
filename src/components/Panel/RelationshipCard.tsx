@@ -1,28 +1,34 @@
 import { useMemo } from 'react';
 import type { CountryStaticData } from '../../types';
-import { computeRelationship, type RelationshipLevel } from '../../data/relationships';
+import { flagUrl } from '../../utils/flags';
+import {
+  computeRelationship,
+  type Listing,
+  type RelationshipLevel,
+} from '../../data/relationships';
 
 interface RelationshipCardProps {
   countryA: CountryStaticData;
   countryB: CountryStaticData;
-  flagA?: string | null;
-  flagB?: string | null;
   onClose: () => void;
   onSwap: () => void;
 }
 
 const LEVEL_STYLES: Record<RelationshipLevel, { color: string; bg: string; dot: string }> = {
   ally: { color: '#1a7f4b', bg: 'rgba(26,127,75,0.1)', dot: '#1a7f4b' },
+  security: { color: '#0f6b75', bg: 'rgba(15,107,117,0.1)', dot: '#0f6b75' },
   partner: { color: '#1d6fa8', bg: 'rgba(29,111,168,0.1)', dot: '#1d6fa8' },
   neutral: { color: '#7a6a30', bg: 'rgba(122,106,48,0.1)', dot: '#9a8840' },
   rival: { color: '#b5371a', bg: 'rgba(181,55,26,0.1)', dot: '#c94124' },
 };
 
+function listedName(country: CountryStaticData, { via }: Listing): string {
+  return via ? `${via} (which includes ${country.name})` : country.name;
+}
+
 export default function RelationshipCard({
   countryA,
   countryB,
-  flagA,
-  flagB,
   onClose,
   onSwap,
 }: RelationshipCardProps) {
@@ -39,7 +45,7 @@ export default function RelationshipCard({
       <div className="rel-header">
         <div className="rel-countries">
           <div className="rel-country-a">
-            {flagA && <img src={flagA} alt={countryA.name} className="rel-flag rel-flag-a" />}
+            <img src={flagUrl(countryA.code)} alt="" className="rel-flag rel-flag-a" />
             <span className="rel-country-name">{countryA.name}</span>
           </div>
 
@@ -64,7 +70,7 @@ export default function RelationshipCard({
 
           <div className="rel-country-b">
             <span className="rel-country-name">{countryB.name}</span>
-            {flagB && <img src={flagB} alt={countryB.name} className="rel-flag rel-flag-b" />}
+            <img src={flagUrl(countryB.code)} alt="" className="rel-flag rel-flag-b" />
           </div>
         </div>
 
@@ -94,23 +100,48 @@ export default function RelationshipCard({
           {rel.levelLabel}
         </span>
         <span className="rel-level-sub" style={{ color: style.color }}>
-          {rel.level === 'rival' && 'Designated rivals'}
-          {rel.level === 'ally' && 'Formal alliance members'}
-          {rel.level === 'partner' && 'Bilateral trade relationship'}
-          {rel.level === 'neutral' &&
-            rel.sharedAlliances.length > 0 &&
-            'Rivals with shared memberships'}
-          {rel.level === 'neutral' && rel.sharedAlliances.length === 0 && 'Limited documented ties'}
+          {rel.levelDetail}
         </span>
       </div>
 
       <div className="rel-body">
+        {/* Defense treaties */}
+        {rel.defenseTreaties.length > 0 && (
+          <div className="rel-section">
+            <div className="rel-section-label">Mutual Defense Treaties</div>
+            <ul className="rel-list">
+              {rel.defenseTreaties.map((t) => (
+                <li key={t.name} className="rel-list-item rel-list-item--neutral">
+                  {t.name} ({t.year}){' '}
+                  <a className="rel-source" href={t.sourceUrl} target="_blank" rel="noreferrer">
+                    Source
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Security partnerships */}
+        {rel.securityPartnerships.length > 0 && (
+          <div className="rel-section">
+            <div className="rel-section-label">Security Partnerships</div>
+            <div className="tag-list">
+              {rel.securityPartnerships.map((p) => (
+                <span key={p} className="badge badge-outline badge-info badge-sm">
+                  {p}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Shared organizations */}
-        {rel.sharedAlliances.length > 0 && (
+        {rel.sharedOrganizations.length > 0 && (
           <div className="rel-section">
             <div className="rel-section-label">Shared Organizations</div>
             <div className="tag-list">
-              {rel.sharedAlliances.map((a) => (
+              {rel.sharedOrganizations.map((a) => (
                 <span key={a} className="badge badge-outline badge-info badge-sm">
                   {a}
                 </span>
@@ -126,12 +157,14 @@ export default function RelationshipCard({
             <ul className="rel-list">
               {rel.tradeLink.aListsB && (
                 <li className="rel-list-item rel-list-item--trade">
-                  {countryA.name} lists {countryB.name} as a major trade partner
+                  {countryA.name} lists {listedName(countryB, rel.tradeLink.aListsB)} as a major
+                  trade partner
                 </li>
               )}
               {rel.tradeLink.bListsA && (
                 <li className="rel-list-item rel-list-item--trade">
-                  {countryB.name} lists {countryA.name} as a major trade partner
+                  {countryB.name} lists {listedName(countryA, rel.tradeLink.bListsA)} as a major
+                  trade partner
                 </li>
               )}
             </ul>
@@ -145,12 +178,14 @@ export default function RelationshipCard({
             <ul className="rel-list">
               {rel.tension.aListsB && (
                 <li className="rel-list-item rel-list-item--tension">
-                  {countryA.name} designates {countryB.name} as a rival or adversary
+                  {countryA.name} designates {listedName(countryB, rel.tension.aListsB)} as a rival
+                  or adversary
                 </li>
               )}
               {rel.tension.bListsA && (
                 <li className="rel-list-item rel-list-item--tension">
-                  {countryB.name} designates {countryA.name} as a rival or adversary
+                  {countryB.name} designates {listedName(countryA, rel.tension.bListsA)} as a rival
+                  or adversary
                 </li>
               )}
             </ul>
@@ -189,7 +224,7 @@ export default function RelationshipCard({
         ) : (
           <div className="rel-section">
             <div className="rel-section-label">Cultural Links</div>
-            <p className="rel-empty">No shared official languages or religions on record.</p>
+            <p className="rel-empty">No shared major languages or religions on record.</p>
           </div>
         )}
 

@@ -7,6 +7,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'United States',
     capital: 'Washington, D.C.',
     region: 'Americas',
+    currency: { name: 'US dollar', symbol: '$' },
     overview:
       "The United States is the world's largest economy and most powerful military force, wielding enormous influence over global politics, finance, and culture. As a federal republic of 50 states, it has shaped the post-WWII international order through institutions like NATO, the UN, and the Bretton Woods system.",
     history: [
@@ -40,6 +41,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         "The U.S. has the world's largest nominal GDP, driven by a highly diversified economy with strengths in technology, finance, healthcare, and energy. The dollar serves as the global reserve currency.",
       keySectors: ['Technology', 'Financial Services', 'Healthcare', 'Energy', 'Defense'],
       tradePartners: ['Canada', 'Mexico', 'China', 'European Union'],
+      tradePartnerKeys: ['CAN', 'MEX', 'CHN', 'EU'],
       challenges: [
         'National debt exceeding $30 trillion',
         'Income inequality and wealth gap',
@@ -50,6 +52,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Presidential Constitutional Republic',
       alliances: ['NATO', 'Five Eyes', 'AUKUS', 'USMCA'],
       rivals: ['China', 'Russia', 'Iran'],
+      rivalKeys: ['CHN', 'RUS', 'IRN'],
       strategicInterests: [
         'Freedom of navigation in Indo-Pacific',
         'Energy independence',
@@ -60,6 +63,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'The U.S. maintains a global network of military bases and alliances, projecting power across every continent. Its strategic competition with China defines the current geopolitical era.',
     },
     culture: {
+      languageKeys: ['English', 'Spanish'],
+      religionKeys: ['Christianity', 'Judaism', 'Islam'],
       languages: ['English', 'Spanish'],
       religions: ['Christianity', 'Judaism', 'Islam', 'Unaffiliated'],
       highlights: [
@@ -79,6 +84,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'China',
     capital: 'Beijing',
     region: 'Asia',
+    currency: { name: 'Chinese yuan', symbol: '¥' },
     overview:
       "China is the world's most populous country and second-largest economy, with a civilization stretching back over 5,000 years. Under the Chinese Communist Party, it has undergone rapid industrialization and now challenges American hegemony as a rising superpower.",
     history: [
@@ -118,6 +124,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Infrastructure',
       ],
       tradePartners: ['United States', 'European Union', 'ASEAN', 'Japan'],
+      tradePartnerKeys: ['USA', 'EU', 'ASEAN', 'JPN'],
       challenges: [
         'Aging population and demographic decline',
         'Property sector debt crisis',
@@ -128,6 +135,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary One-Party Socialist Republic',
       alliances: ['Shanghai Cooperation Organisation', 'BRICS', 'Belt and Road Initiative'],
       rivals: ['United States', 'India', 'Taiwan tensions'],
+      rivalKeys: ['USA', 'IND', 'TWN'],
       strategicInterests: [
         'Taiwan reunification',
         'South China Sea dominance',
@@ -138,6 +146,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'China pursues a multipolar world order challenging Western dominance, using economic leverage, military modernization, and diplomatic initiatives to expand its sphere of influence across Asia, Africa, and beyond.',
     },
     culture: {
+      languageKeys: ['Mandarin', 'Cantonese', 'Wu', 'Min'],
+      religionKeys: ['Buddhism', 'Taoism'],
       languages: ['Mandarin Chinese', 'Cantonese', 'Wu', 'Min'],
       religions: ['Buddhism', 'Taoism', 'Folk religions', 'Atheism/Agnosticism'],
       highlights: [
@@ -157,6 +167,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Russia',
     capital: 'Moscow',
     region: 'Europe',
+    currency: { name: 'Russian ruble', symbol: '₽' },
     overview:
       "Russia is the world's largest country by area, spanning 11 time zones from Eastern Europe to the Pacific. A nuclear superpower and major energy exporter, it plays a pivotal role in global geopolitics despite economic challenges.",
     history: [
@@ -190,6 +201,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         "Russia's economy is heavily dependent on oil and natural gas exports, making it vulnerable to commodity price swings. It possesses vast natural resources but struggles with diversification and Western sanctions.",
       keySectors: ['Oil & Gas', 'Mining', 'Defense Industry', 'Agriculture', 'Nuclear Energy'],
       tradePartners: ['China', 'India', 'Turkey', 'Belarus'],
+      tradePartnerKeys: ['CHN', 'IND', 'TUR', 'BLR'],
       challenges: [
         'Western sanctions and economic isolation',
         'Over-dependence on hydrocarbons',
@@ -200,6 +212,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Semi-Presidential Republic',
       alliances: ['CSTO', 'BRICS', 'Shanghai Cooperation Organisation', 'Eurasian Economic Union'],
       rivals: ['NATO/United States', 'Ukraine', 'European Union'],
+      rivalKeys: ['USA', 'NATO', 'UKR', 'EU'],
       strategicInterests: [
         'Near-abroad influence over former Soviet states',
         'Arctic resource access',
@@ -210,6 +223,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Russia seeks to maintain its status as a great power and counterbalance Western influence, leveraging its nuclear arsenal, energy exports, and strategic partnerships with China and other non-Western nations.',
     },
     culture: {
+      languageKeys: ['Russian'],
+      religionKeys: ['Christianity', 'Islam', 'Buddhism'],
       languages: ['Russian'],
       religions: ['Russian Orthodox Christianity', 'Islam', 'Buddhism'],
       highlights: [
@@ -229,6 +244,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'United Kingdom',
     capital: 'London',
     region: 'Europe',
+    currency: { name: 'Pound sterling', symbol: '£' },
     overview:
       'The United Kingdom, comprising England, Scotland, Wales, and Northern Ireland, was once the center of the largest empire in history. Today it remains a major global financial center, nuclear power, and permanent member of the UN Security Council.',
     history: [
@@ -268,6 +284,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Aerospace',
       ],
       tradePartners: ['European Union', 'United States', 'China'],
+      tradePartnerKeys: ['EU', 'USA', 'CHN'],
       challenges: [
         'Post-Brexit trade friction',
         'Regional inequality (North-South divide)',
@@ -284,6 +301,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'UN Security Council (P5)',
       ],
       rivals: ['Russia'],
+      rivalKeys: ['RUS'],
       strategicInterests: [
         'Transatlantic alliance with the US',
         'Indo-Pacific tilt',
@@ -294,6 +312,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'The UK leverages its diplomatic network, intelligence capabilities, and military strength to maintain outsized global influence relative to its size, balancing its special relationship with the US against independent foreign policy goals.',
     },
     culture: {
+      languageKeys: ['English', 'Welsh', 'Scottish Gaelic'],
+      religionKeys: ['Christianity', 'Islam', 'Hinduism', 'Sikhism'],
       languages: ['English', 'Welsh', 'Scottish Gaelic'],
       religions: ['Christianity (Anglican)', 'Islam', 'Hinduism', 'Sikhism'],
       highlights: [
@@ -313,6 +333,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'France',
     capital: 'Paris',
     region: 'Europe',
+    currency: { name: 'Euro', symbol: '€' },
     overview:
       "France is Western Europe's largest country and a founding member of the EU. A nuclear power and UN Security Council permanent member, it wields significant soft power through its language, culture, cuisine, and diplomatic tradition.",
     history: [
@@ -352,6 +373,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Nuclear Energy',
       ],
       tradePartners: ['Germany', 'European Union', 'United States', 'China'],
+      tradePartnerKeys: ['DEU', 'EU', 'USA', 'CHN'],
       challenges: [
         'High public debt and fiscal reform needs',
         'Labor market rigidity',
@@ -362,6 +384,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Semi-Presidential Republic',
       alliances: ['NATO', 'European Union', 'UN Security Council (P5)', 'La Francophonie'],
       rivals: ['Russia'],
+      rivalKeys: ['RUS'],
       strategicInterests: [
         'European strategic autonomy',
         'Influence in Africa (Françafrique)',
@@ -372,6 +395,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'France pursues an independent foreign policy emphasizing European sovereignty, maintains a nuclear arsenal, and retains significant military and cultural influence across Africa and the Indo-Pacific through overseas territories.',
     },
     culture: {
+      languageKeys: ['French'],
+      religionKeys: ['Christianity', 'Islam', 'Judaism'],
       languages: ['French'],
       religions: ['Christianity (Catholic)', 'Islam', 'Judaism', 'Secularism (Laïcité)'],
       highlights: [
@@ -391,6 +416,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Germany',
     capital: 'Berlin',
     region: 'Europe',
+    currency: { name: 'Euro', symbol: '€' },
     overview:
       "Germany is Europe's largest economy and the de facto leader of the European Union. Rebuilt from the devastation of World War II and reunified in 1990, it is a manufacturing powerhouse known for engineering excellence and export-driven growth.",
     history: [
@@ -430,6 +456,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Renewable Energy',
       ],
       tradePartners: ['European Union', 'United States', 'China', 'United Kingdom'],
+      tradePartnerKeys: ['EU', 'USA', 'CHN', 'GBR'],
       challenges: [
         'Energy transition post-Russian gas dependency',
         'Digital infrastructure lag',
@@ -440,6 +467,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Parliamentary Republic',
       alliances: ['NATO', 'European Union', 'G7', 'OSCE'],
       rivals: ['Russia'],
+      rivalKeys: ['RUS'],
       strategicInterests: [
         'European integration and EU leadership',
         'Energy security (Energiewende)',
@@ -450,6 +478,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Germany anchors European stability through economic leadership and multilateral diplomacy. Post-2022, it has undergone a historic defense awakening (Zeitenwende), increasing military spending in response to Russian aggression.',
     },
     culture: {
+      languageKeys: ['German'],
+      religionKeys: ['Christianity', 'Islam'],
       languages: ['German'],
       religions: ['Christianity (Protestant/Catholic)', 'Islam', 'Unaffiliated'],
       highlights: [
@@ -469,6 +499,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Japan',
     capital: 'Tokyo',
     region: 'Asia',
+    currency: { name: 'Japanese yen', symbol: '¥' },
     overview:
       "Japan is the world's third-largest economy and a technological leader known for innovation, manufacturing excellence, and a unique blend of ancient tradition and ultra-modernity. It is a key U.S. ally in the Indo-Pacific.",
     history: [
@@ -508,6 +539,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Gaming & Entertainment',
       ],
       tradePartners: ['United States', 'China', 'South Korea', 'ASEAN'],
+      tradePartnerKeys: ['USA', 'CHN', 'KOR', 'ASEAN'],
       challenges: [
         'Severe demographic decline and aging society',
         'Massive government debt (over 250% of GDP)',
@@ -518,6 +550,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Parliamentary Constitutional Monarchy',
       alliances: ['US-Japan Security Alliance', 'Quad (US, India, Australia)', 'G7', 'CPTPP'],
       rivals: ['China', 'North Korea', 'Russia (Kuril Islands dispute)'],
+      rivalKeys: ['CHN', 'PRK', 'RUS'],
       strategicInterests: [
         'Free and open Indo-Pacific',
         'Defense normalization',
@@ -528,6 +561,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Japan is pivoting from its post-war pacifism toward a more assertive security posture, driven by rising threats from China and North Korea. It maintains the US-Japan alliance as the cornerstone of its security strategy.',
     },
     culture: {
+      languageKeys: ['Japanese'],
+      religionKeys: ['Shinto', 'Buddhism'],
       languages: ['Japanese'],
       religions: ['Shinto', 'Buddhism'],
       highlights: [
@@ -547,6 +582,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'India',
     capital: 'New Delhi',
     region: 'Asia',
+    currency: { name: 'Indian rupee', symbol: '₹' },
     overview:
       "India is the world's most populous country and its fastest-growing major economy. The birthplace of Hinduism and Buddhism, it is the world's largest democracy and an emerging great power with a young, dynamic workforce.",
     history: [
@@ -586,6 +622,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Space Technology',
       ],
       tradePartners: ['United States', 'China', 'UAE', 'European Union'],
+      tradePartnerKeys: ['USA', 'CHN', 'ARE', 'EU'],
       challenges: [
         'Income inequality and poverty reduction',
         'Infrastructure development needs',
@@ -596,6 +633,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Parliamentary Democratic Republic',
       alliances: ['Quad', 'BRICS', 'Non-Aligned Movement heritage', 'G20'],
       rivals: ['Pakistan', 'China (border disputes)'],
+      rivalKeys: ['PAK', 'CHN'],
       strategicInterests: [
         'Strategic autonomy (multi-alignment)',
         'Indian Ocean security',
@@ -606,6 +644,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         "India practices strategic autonomy, maintaining relationships with both Western and non-Western blocs. Its rivalry with Pakistan and border tensions with China shape its security calculus, while its democratic model offers an alternative to China's rise.",
     },
     culture: {
+      languageKeys: ['Hindi', 'English'],
+      religionKeys: ['Hinduism', 'Islam', 'Christianity', 'Sikhism', 'Buddhism'],
       languages: ['Hindi', 'English', '21 other official languages'],
       religions: ['Hinduism', 'Islam', 'Christianity', 'Sikhism', 'Buddhism'],
       highlights: [
@@ -625,6 +665,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Brazil',
     capital: 'Brasília',
     region: 'Americas',
+    currency: { name: 'Brazilian real', symbol: 'R$' },
     overview:
       "Brazil is South America's largest country and the world's ninth-largest economy. Home to most of the Amazon rainforest and extraordinary biodiversity, it is a regional powerhouse and major agricultural exporter.",
     history: [
@@ -664,6 +705,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Financial Services',
       ],
       tradePartners: ['China', 'United States', 'Argentina', 'European Union'],
+      tradePartnerKeys: ['CHN', 'USA', 'ARG', 'EU'],
       challenges: [
         'Deforestation and environmental sustainability',
         'Political polarization',
@@ -674,6 +716,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Presidential Constitutional Republic',
       alliances: ['BRICS', 'Mercosur', 'G20', 'Community of Portuguese Language Countries'],
       rivals: [],
+      rivalKeys: [],
       strategicInterests: [
         'Amazon sovereignty',
         'South American leadership',
@@ -684,6 +727,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Brazil seeks to position itself as a leader of the Global South, leveraging its size, resources, and diplomatic tradition to advocate for multilateralism and developing-world interests on the global stage.',
     },
     culture: {
+      languageKeys: ['Portuguese'],
+      religionKeys: ['Christianity'],
       languages: ['Portuguese'],
       religions: ['Christianity (Catholic)', 'Evangelicalism', 'Afro-Brazilian religions'],
       highlights: [
@@ -703,6 +748,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Saudi Arabia',
     capital: 'Riyadh',
     region: 'Asia',
+    currency: { name: 'Saudi riyal', symbol: 'SAR' },
     overview:
       "Saudi Arabia is the world's largest oil exporter and custodian of Islam's two holiest cities, Mecca and Medina. It wields enormous influence in global energy markets and the Muslim world while undergoing ambitious modernization under Vision 2030.",
     history: [
@@ -742,6 +788,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Sovereign Investment',
       ],
       tradePartners: ['China', 'India', 'Japan', 'United States'],
+      tradePartnerKeys: ['CHN', 'IND', 'JPN', 'USA'],
       challenges: [
         'Economic diversification away from oil',
         'Youth unemployment',
@@ -752,6 +799,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Islamic Absolute Monarchy',
       alliances: ['GCC', 'OPEC/OPEC+', 'Arab League', 'Islamic Cooperation Organisation'],
       rivals: ['Iran'],
+      rivalKeys: ['IRN'],
       strategicInterests: [
         'Oil market stability and pricing power',
         'Regional dominance over Iran',
@@ -762,6 +810,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Saudi Arabia leverages its oil wealth, religious authority, and strategic location to project influence across the Middle East. Its rivalry with Iran and evolving relationship with the US define regional dynamics.',
     },
     culture: {
+      languageKeys: ['Arabic'],
+      religionKeys: ['Islam'],
       languages: ['Arabic'],
       religions: ['Islam (Sunni — official state religion)'],
       highlights: [
@@ -781,6 +831,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'South Korea',
     capital: 'Seoul',
     region: 'Asia',
+    currency: { name: 'South Korean won', symbol: '₩' },
     overview:
       'South Korea has transformed from a war-ravaged agrarian nation into one of the world\'s most technologically advanced economies in just decades — the "Miracle on the Han River." Its cultural exports (K-pop, K-drama) now command global audiences.',
     history: [
@@ -820,6 +871,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Entertainment & Media',
       ],
       tradePartners: ['China', 'United States', 'Japan', 'Vietnam'],
+      tradePartnerKeys: ['CHN', 'USA', 'JPN', 'VNM'],
       challenges: [
         "World's lowest birth rate and demographic crisis",
         'Chaebol economic concentration',
@@ -830,6 +882,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Presidential Constitutional Republic',
       alliances: ['US-ROK Alliance', 'G20', 'OECD', 'CPTPP (aspirant)'],
       rivals: ['North Korea', 'Japan (historical tensions)'],
+      rivalKeys: ['PRK', 'JPN'],
       strategicInterests: [
         'North Korean denuclearization',
         'Semiconductor supply chain leadership',
@@ -840,6 +893,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'South Korea balances its critical security alliance with the US against its economic dependence on China, all while managing the existential threat of a nuclear-armed North Korea across the DMZ.',
     },
     culture: {
+      languageKeys: ['Korean'],
+      religionKeys: ['Christianity', 'Buddhism'],
       languages: ['Korean'],
       religions: ['Christianity', 'Buddhism', 'No affiliation'],
       highlights: [
@@ -859,6 +914,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Australia',
     capital: 'Canberra',
     region: 'Oceania',
+    currency: { name: 'Australian dollar', symbol: 'A$' },
     overview:
       "Australia is a vast island continent and one of the world's most prosperous nations, combining abundant natural resources with a highly educated workforce. It is a key Western ally in the Indo-Pacific and a major minerals and energy exporter.",
     history: [
@@ -898,6 +954,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Tourism',
       ],
       tradePartners: ['China', 'Japan', 'South Korea', 'United States'],
+      tradePartnerKeys: ['CHN', 'JPN', 'KOR', 'USA'],
       challenges: [
         'Economic dependence on China',
         'Climate change impacts (bushfires, drought)',
@@ -908,6 +965,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Parliamentary Constitutional Monarchy',
       alliances: ['AUKUS', 'Five Eyes', 'Quad', 'ANZUS'],
       rivals: ['China (strategic competition)'],
+      rivalKeys: ['CHN'],
       strategicInterests: [
         'Indo-Pacific security',
         'Nuclear submarine acquisition (AUKUS)',
@@ -918,6 +976,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Australia is navigating a difficult balance between its largest trading partner (China) and its principal security ally (the US). AUKUS nuclear submarine deal signals a decisive tilt toward security over trade interests.',
     },
     culture: {
+      languageKeys: ['English'],
+      religionKeys: ['Christianity', 'Islam', 'Buddhism'],
       languages: ['English', 'Indigenous languages'],
       religions: ['Christianity', 'No religion (growing)', 'Islam', 'Buddhism'],
       highlights: [
@@ -937,6 +997,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Canada',
     capital: 'Ottawa',
     region: 'Americas',
+    currency: { name: 'Canadian dollar', symbol: 'C$' },
     overview:
       "Canada is the world's second-largest country by area, known for its vast wilderness, multicultural society, and high quality of life. It is a major energy producer, G7 member, and close ally of the United States.",
     history: [
@@ -976,6 +1037,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Agriculture & Forestry',
       ],
       tradePartners: ['United States', 'China', 'European Union', 'Mexico'],
+      tradePartnerKeys: ['USA', 'CHN', 'EU', 'MEX'],
       challenges: [
         'Housing affordability in major cities',
         'Over-dependence on US trade',
@@ -986,6 +1048,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Parliamentary Constitutional Monarchy',
       alliances: ['NATO', 'Five Eyes', 'G7', 'USMCA', 'Commonwealth'],
       rivals: [],
+      rivalKeys: [],
       strategicInterests: [
         'Arctic sovereignty and Northwest Passage',
         'Energy export diversification',
@@ -996,6 +1059,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         "Canada's foreign policy balances its deep integration with the US against its commitment to multilateralism, peacekeeping, and human rights. Arctic sovereignty is growing in strategic importance as climate change opens new shipping routes.",
     },
     culture: {
+      languageKeys: ['English', 'French'],
+      religionKeys: ['Christianity', 'Islam', 'Hinduism', 'Sikhism'],
       languages: ['English', 'French'],
       religions: ['Christianity', 'No religion', 'Islam', 'Hinduism', 'Sikhism'],
       highlights: [
@@ -1015,6 +1080,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Mexico',
     capital: 'Mexico City',
     region: 'Americas',
+    currency: { name: 'Mexican peso', symbol: 'MX$' },
     overview:
       "Mexico is Latin America's second-largest economy and the U.S.'s largest trading partner. It bridges North and Central America with a rich cultural heritage blending Indigenous and Spanish traditions and a rapidly growing manufacturing sector.",
     history: [
@@ -1054,6 +1120,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Tourism',
       ],
       tradePartners: ['United States', 'China', 'Canada', 'European Union'],
+      tradePartnerKeys: ['USA', 'CHN', 'CAN', 'EU'],
       challenges: [
         'Cartel violence and security',
         'Income inequality between north and south',
@@ -1064,6 +1131,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Presidential Constitutional Republic',
       alliances: ['USMCA', 'Pacific Alliance', 'G20', 'OECD'],
       rivals: [],
+      rivalKeys: [],
       strategicInterests: [
         'US-Mexico border management',
         'Nearshoring investment attraction',
@@ -1074,6 +1142,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         "Mexico's geopolitics are dominated by its relationship with the United States — its largest trading partner, source of remittances, and neighbor with a 3,000 km shared border. It balances sovereignty concerns with deep economic interdependence.",
     },
     culture: {
+      languageKeys: ['Spanish'],
+      religionKeys: ['Christianity'],
       languages: ['Spanish', '68 Indigenous languages'],
       religions: ['Christianity (Catholic)', 'Evangelicalism'],
       highlights: [
@@ -1093,6 +1163,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Indonesia',
     capital: 'Jakarta',
     region: 'Asia',
+    currency: { name: 'Indonesian rupiah', symbol: 'Rp' },
     overview:
       "Indonesia is the world's largest archipelago nation with over 17,000 islands, the fourth-most populous country, and the world's largest Muslim-majority democracy. It is Southeast Asia's biggest economy and a rising G20 power.",
     history: [
@@ -1132,6 +1203,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Tourism',
       ],
       tradePartners: ['China', 'United States', 'Japan', 'India'],
+      tradePartnerKeys: ['CHN', 'USA', 'JPN', 'IND'],
       challenges: [
         'Deforestation and sustainability',
         'Infrastructure gaps across islands',
@@ -1142,6 +1214,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Presidential Constitutional Republic',
       alliances: ['ASEAN (founding member)', 'G20', 'Non-Aligned Movement', 'APEC'],
       rivals: ['China (South China Sea overlaps)'],
+      rivalKeys: ['CHN'],
       strategicInterests: [
         'ASEAN centrality and leadership',
         'Maritime sovereignty in South China Sea',
@@ -1152,6 +1225,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Indonesia pursues an independent foreign policy rooted in ASEAN centrality and non-alignment. Its control of critical nickel reserves and strategic location along major shipping lanes give it growing geopolitical leverage.',
     },
     culture: {
+      languageKeys: ['Indonesian'],
+      religionKeys: ['Islam', 'Christianity', 'Hinduism', 'Buddhism'],
       languages: ['Indonesian (Bahasa Indonesia)', '700+ regional languages'],
       religions: ['Islam', 'Christianity', 'Hinduism (Bali)', 'Buddhism'],
       highlights: [
@@ -1171,6 +1246,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Turkey',
     capital: 'Ankara',
     region: 'Asia',
+    currency: { name: 'Turkish lira', symbol: '₺' },
     overview:
       'Turkey straddles Europe and Asia, making it a unique geopolitical bridge between civilizations. A NATO member and regional power, it controls the strategic Bosphorus and Dardanelles straits and has the largest economy in the Middle East-North Africa region.',
     history: [
@@ -1210,6 +1286,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Defense Industry',
       ],
       tradePartners: ['European Union', 'Russia', 'China', 'United States'],
+      tradePartnerKeys: ['EU', 'RUS', 'CHN', 'USA'],
       challenges: [
         'Currency volatility and high inflation',
         'Political uncertainty affecting investment',
@@ -1220,6 +1297,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Presidential Constitutional Republic',
       alliances: ['NATO', 'G20', 'Organisation of Turkic States'],
       rivals: ['Greece (Aegean disputes)', 'Kurdish groups', 'Syria tensions'],
+      rivalKeys: ['GRC', 'SYR'],
       strategicInterests: [
         'Control of Bosphorus/Dardanelles straits',
         'Turkic world leadership',
@@ -1230,6 +1308,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Turkey plays multiple sides as a NATO member that also maintains relations with Russia, a EU aspirant that charts an independent course. Its control of vital waterways and large military give it unique geopolitical leverage.',
     },
     culture: {
+      languageKeys: ['Turkish', 'Kurdish'],
+      religionKeys: ['Islam'],
       languages: ['Turkish', 'Kurdish'],
       religions: ['Islam (Sunni majority)', 'Alevism'],
       highlights: [
@@ -1249,6 +1329,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Italy',
     capital: 'Rome',
     region: 'Europe',
+    currency: { name: 'Euro', symbol: '€' },
     overview:
       "Italy is the cradle of Western civilization, birthplace of the Roman Empire and the Renaissance, and home to more UNESCO World Heritage Sites than any other country. It is the EU's third-largest economy and a G7 member.",
     history: [
@@ -1288,6 +1369,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Machinery & Manufacturing',
       ],
       tradePartners: ['Germany', 'France', 'United States', 'China'],
+      tradePartnerKeys: ['DEU', 'FRA', 'USA', 'CHN'],
       challenges: [
         'High public debt (over 140% of GDP)',
         'North-South economic divide',
@@ -1298,6 +1380,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Parliamentary Republic',
       alliances: ['NATO', 'European Union', 'G7', 'Mediterranean partnerships'],
       rivals: [],
+      rivalKeys: [],
       strategicInterests: [
         'Mediterranean migration management',
         'European integration',
@@ -1308,6 +1391,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Italy leverages its Mediterranean position, cultural prestige, and EU membership to influence European and global affairs. It faces unique challenges as a frontline state for migration from Africa and the Middle East.',
     },
     culture: {
+      languageKeys: ['Italian'],
+      religionKeys: ['Christianity'],
       languages: ['Italian'],
       religions: ['Christianity (Catholic)'],
       highlights: [
@@ -1327,6 +1412,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Argentina',
     capital: 'Buenos Aires',
     region: 'Americas',
+    currency: { name: 'Argentine peso', symbol: 'AR$' },
     overview:
       "Argentina is South America's second-largest country with vast agricultural resources and a rich cultural heritage. Once one of the world's wealthiest nations, it has experienced cycles of economic boom and crisis that define its modern trajectory.",
     history: [
@@ -1366,6 +1452,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Software & Tech',
       ],
       tradePartners: ['Brazil', 'China', 'United States', 'European Union'],
+      tradePartnerKeys: ['BRA', 'CHN', 'USA', 'EU'],
       challenges: [
         'Chronic inflation and currency instability',
         'Sovereign debt sustainability',
@@ -1376,6 +1463,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Federal Presidential Constitutional Republic',
       alliances: ['Mercosur', 'G20', 'BRICS (newest member)'],
       rivals: ['United Kingdom (Falklands/Malvinas dispute)'],
+      rivalKeys: ['GBR'],
       strategicInterests: [
         'Falklands/Malvinas sovereignty claim',
         'Antarctic territory claims',
@@ -1386,6 +1474,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Argentina balances regional partnerships in South America with its Falklands dispute with Britain and growing ties to China. Its vast natural resources and strategic Antarctic position give it geopolitical significance beyond its economic weight.',
     },
     culture: {
+      languageKeys: ['Spanish'],
+      religionKeys: ['Christianity'],
       languages: ['Spanish'],
       religions: ['Christianity (Catholic)'],
       highlights: [
@@ -1405,6 +1495,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'South Africa',
     capital: 'Pretoria',
     region: 'Africa',
+    currency: { name: 'South African rand', symbol: 'R' },
     overview:
       "South Africa is the continent's most industrialized economy and a beacon of post-apartheid democratic transition. It holds vast mineral wealth, a sophisticated financial sector, and serves as the gateway to investment in sub-Saharan Africa.",
     history: [
@@ -1444,6 +1535,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Tourism',
       ],
       tradePartners: ['China', 'European Union', 'United States', 'India'],
+      tradePartnerKeys: ['CHN', 'EU', 'USA', 'IND'],
       challenges: [
         'Extreme inequality (highest Gini coefficient globally)',
         'Unemployment exceeding 30%',
@@ -1454,6 +1546,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Parliamentary Constitutional Republic',
       alliances: ['BRICS', 'African Union', 'SADC', 'G20'],
       rivals: [],
+      rivalKeys: [],
       strategicInterests: [
         'African continental leadership',
         'BRICS engagement for Global South',
@@ -1464,6 +1557,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         "South Africa positions itself as Africa's leading voice in global forums, leveraging BRICS membership and AU influence. It advocates for Global South interests while navigating domestic challenges of inequality and governance.",
     },
     culture: {
+      languageKeys: ['Zulu', 'Xhosa', 'Afrikaans', 'English'],
+      religionKeys: ['Christianity', 'Islam', 'Hinduism'],
       languages: ['11 official languages including Zulu, Xhosa, Afrikaans, English'],
       religions: ['Christianity', 'Traditional African religions', 'Islam', 'Hinduism'],
       highlights: [
@@ -1483,6 +1578,7 @@ export const countriesData: Record<string, CountryStaticData> = {
     name: 'Egypt',
     capital: 'Cairo',
     region: 'Africa',
+    currency: { name: 'Egyptian pound', symbol: 'E£' },
     overview:
       "Egypt is the Arab world's most populous nation and the cradle of one of humanity's earliest civilizations. Controlling the Suez Canal — one of the world's most vital trade chokepoints — it remains a pivotal player in Middle Eastern and African geopolitics.",
     history: [
@@ -1522,6 +1618,7 @@ export const countriesData: Record<string, CountryStaticData> = {
         'Textiles',
       ],
       tradePartners: ['European Union', 'Saudi Arabia', 'United States', 'China'],
+      tradePartnerKeys: ['EU', 'SAU', 'USA', 'CHN'],
       challenges: [
         'Population growth straining resources',
         'Foreign debt and currency pressures',
@@ -1532,6 +1629,7 @@ export const countriesData: Record<string, CountryStaticData> = {
       governmentType: 'Unitary Semi-Presidential Republic',
       alliances: ['Arab League', 'African Union', 'US strategic partner'],
       rivals: ['Ethiopia (GERD water dispute)', 'Muslim Brotherhood'],
+      rivalKeys: ['ETH'],
       strategicInterests: [
         'Suez Canal security and revenue',
         'Nile water rights',
@@ -1542,6 +1640,8 @@ export const countriesData: Record<string, CountryStaticData> = {
         "Egypt's control of the Suez Canal and its role as a mediator in Israeli-Palestinian affairs make it indispensable to regional stability. US military aid and Gulf investment sustain its strategic position.",
     },
     culture: {
+      languageKeys: ['Arabic'],
+      religionKeys: ['Islam', 'Christianity'],
       languages: ['Arabic'],
       religions: ['Islam (Sunni)', 'Coptic Christianity'],
       highlights: [
