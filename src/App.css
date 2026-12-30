@@ -1347,6 +1347,11 @@ body {
   text-align: right;
 }
 
+.rel-source {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .rel-body {
   flex: 1;
   overflow-y: auto;

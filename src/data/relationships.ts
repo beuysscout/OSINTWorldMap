@@ -1,11 +1,21 @@
 import type { CountryStaticData } from '../types';
+import {
+  DEFENSE_TREATIES,
+  SECURITY_PARTNERSHIPS,
+  sharedTies,
+  type DefenseTreaty,
+} from './securityTies';
 
-export type RelationshipLevel = 'ally' | 'partner' | 'neutral' | 'rival';
+export type RelationshipLevel = 'ally' | 'security' | 'partner' | 'neutral' | 'rival';
 
 export interface CountryRelationship {
   level: RelationshipLevel;
   levelLabel: string;
-  sharedAlliances: string[];
+  levelDetail: string;
+  defenseTreaties: DefenseTreaty[];
+  securityPartnerships: string[];
+  /** Other shared memberships: forums, trade blocs and political unions */
+  sharedOrganizations: string[];
   tradeLink: { aListsB: boolean; bListsA: boolean };
   tension: { aListsB: boolean; bListsA: boolean };
   sharedLanguages: string[];
@@ -22,8 +32,14 @@ export function computeRelationship(
   a: CountryStaticData,
   b: CountryStaticData,
 ): CountryRelationship {
-  const sharedAlliances = a.geopolitics.alliances.filter((al) =>
-    b.geopolitics.alliances.some((bl) => al.toLowerCase() === bl.toLowerCase()),
+  const defenseTreaties = sharedTies(DEFENSE_TREATIES, a.code, b.code);
+  const securityPartnerships = sharedTies(SECURITY_PARTNERSHIPS, a.code, b.code).map((p) => p.name);
+  const securityNames = [...defenseTreaties.map((t) => t.name), ...securityPartnerships];
+
+  const sharedOrganizations = a.geopolitics.alliances.filter(
+    (al) =>
+      !securityNames.includes(al) &&
+      b.geopolitics.alliances.some((bl) => al.toLowerCase() === bl.toLowerCase()),
   );
 
   const aListsBAsRival = a.geopolitics.rivals.some((r) => nameMatch(r, b.name));
@@ -42,32 +58,49 @@ export function computeRelationship(
 
   const hasTension = aListsBAsRival || bListsAAsRival;
   const hasTradeLink = aListsBAsTradePartner || bListsAAsTradePartner;
-  const hasAlliances = sharedAlliances.length > 0;
+  const hasMembership = securityNames.length > 0 || sharedOrganizations.length > 0;
 
   let level: RelationshipLevel;
   let levelLabel: string;
+  let levelDetail: string;
 
-  if (hasTension && hasAlliances) {
+  if (hasTension && hasMembership) {
     level = 'neutral';
     levelLabel = 'Complex';
+    levelDetail = 'Rivals with shared memberships';
   } else if (hasTension) {
     level = 'rival';
     levelLabel = 'Rivals';
-  } else if (hasAlliances) {
+    levelDetail = 'Designated rivals';
+  } else if (defenseTreaties.length > 0) {
     level = 'ally';
     levelLabel = 'Allied';
+    levelDetail = 'Mutual defense treaty';
+  } else if (securityPartnerships.length > 0) {
+    level = 'security';
+    levelLabel = 'Security Partners';
+    levelDetail = 'No mutual defense treaty';
   } else if (hasTradeLink) {
     level = 'partner';
     levelLabel = 'Trade Partners';
+    levelDetail = 'Bilateral trade relationship';
+  } else if (hasMembership) {
+    level = 'neutral';
+    levelLabel = 'Shared Memberships';
+    levelDetail = 'No mutual defense treaty';
   } else {
     level = 'neutral';
     levelLabel = 'No Significant Ties';
+    levelDetail = 'Limited documented ties';
   }
 
   return {
     level,
     levelLabel,
-    sharedAlliances,
+    levelDetail,
+    defenseTreaties,
+    securityPartnerships,
+    sharedOrganizations,
     tradeLink: { aListsB: aListsBAsTradePartner, bListsA: bListsAAsTradePartner },
     tension: { aListsB: aListsBAsRival, bListsA: bListsAAsRival },
     sharedLanguages,
