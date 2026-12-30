@@ -1,3 +1,5 @@
+import { SIMULATION_PROVENANCE } from '../../data/provenance';
+import SourceFlag from '../UI/SourceFlag';
 import { SCENARIOS, type ConflictRole } from '../../data/allianceDrag';
 
 interface AllianceDragProps {
@@ -62,6 +64,7 @@ export default function AllianceDrag({
               Choose a conflict scenario to watch alliance obligations cascade across the map — wave
               by wave.
             </p>
+            <SourceFlag provenance={SIMULATION_PROVENANCE} showNote />
           </div>
 
           <div className="sim-picker-grid">
@@ -122,6 +125,7 @@ export default function AllianceDrag({
             {CONFLICT_TYPE_ICON[scenario?.conflictType ?? ''] ?? '⚡'}
           </span>
           <span className="sim-controls-title">{scenario?.title}</span>
+          <SourceFlag provenance={SIMULATION_PROVENANCE} />
         </div>
 
         <div className="sim-controls-wave">

@@ -525,6 +525,82 @@ body {
   flex-shrink: 0;
 }
 
+/* ─── Source Flags ───────────────────────────────── */
+.source-flag {
+  --flag: #a33117;
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text-default);
+}
+
+.source-flag--sourced {
+  --flag: #17683f;
+}
+.source-flag--unverified {
+  --flag: #7d5700;
+}
+.source-flag--analysis {
+  --flag: #5546a0;
+}
+
+[data-theme='dark'] .source-flag {
+  --flag: #f0957d;
+}
+[data-theme='dark'] .source-flag--sourced {
+  --flag: #74c99b;
+}
+[data-theme='dark'] .source-flag--unverified {
+  --flag: #e0b04f;
+}
+[data-theme='dark'] .source-flag--analysis {
+  --flag: #b3a7f0;
+}
+
+.source-flag-label {
+  font-weight: 600;
+  color: var(--flag);
+}
+
+.source-flag-note {
+  margin-left: 0.35rem;
+}
+
+.panel-body > .source-flag {
+  margin-bottom: 0.75rem;
+}
+
+.rel-section-label .source-flag {
+  display: inline;
+  margin-left: 0.4rem;
+}
+
+.tooltip-flags {
+  margin-top: 4px;
+}
+
+.source-key {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.7rem;
+  color: var(--text-default);
+}
+.source-key summary {
+  cursor: pointer;
+}
+.source-key .source-flag {
+  margin-top: 0.35rem;
+}
+
+.preset-sources {
+  margin: 0.5rem 0;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: var(--text-default);
+}
+
 /* ─── Layer Control: Tabs ────────────────────────── */
 .layer-control-tabs {
   display: flex;

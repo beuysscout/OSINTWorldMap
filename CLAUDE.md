@@ -76,6 +76,7 @@ Follow this pattern for every new data layer:
 3. Import and spread `FOO_INTERACTIVE_LAYER_IDS` into `interactiveLayerIds` in `WorldMap.tsx`
 4. Add a toggle state (`Set<FooCategory>`) and handler in `WorldMap.tsx`
 5. Add the toggle UI to `LayerControl.tsx`
+6. Add the layer to `LAYER_PROVENANCE` in `src/data/provenance.ts` (the build fails without it) and show the flag in its tooltip
 
 ## Key Files
 

@@ -1,3 +1,5 @@
+import { HISTORICAL_BORDERS_PROVENANCE } from '../../data/provenance';
+import SourceFlag from './SourceFlag';
 import { HISTORICAL_SNAPSHOTS } from '../../data/historicalBorders';
 
 interface TimeSliderProps {
@@ -56,6 +58,7 @@ export default function TimeSlider({ selectedYear, onChange, onClose }: TimeSlid
       {activeSnapshot && (
         <div className="time-info">
           <p className="time-desc">{activeSnapshot.description}</p>
+          <SourceFlag provenance={HISTORICAL_BORDERS_PROVENANCE} showNote />
           <div className="time-legend">
             {activeSnapshot.geojson.features.map((f) => (
               <span key={f.properties.id} className="legend-item">

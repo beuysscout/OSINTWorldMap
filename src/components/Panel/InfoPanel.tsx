@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import type { CountryStaticData, IndicatorValue, WorldBankIndicator, TabId } from '../../types';
+import { PROFILE_PROVENANCE } from '../../data/provenance';
 import { flagUrl } from '../../utils/flags';
+import SourceFlag from '../UI/SourceFlag';
 
 interface InfoPanelProps {
   country: CountryStaticData;
@@ -88,6 +90,7 @@ export default function InfoPanel({
       </div>
 
       <div className="panel-body">
+        <SourceFlag provenance={PROFILE_PROVENANCE[activeTab]} showNote />
         {activeTab === 'overview' && (
           <OverviewTab country={country} indicators={indicators} loading={loading} error={error} />
         )}

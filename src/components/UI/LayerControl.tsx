@@ -17,6 +17,14 @@ import { SPACE_LAYER_DEFS } from '../../data/spacePnt';
 import type { SpacePntCategory } from '../../data/spacePnt';
 import { HEALTH_LAYER_DEFS } from '../../data/healthShock';
 import type { HealthShockCategory } from '../../data/healthShock';
+import {
+  LAYER_PROVENANCE,
+  PROVENANCE_META,
+  STORY_PROVENANCE,
+  type Provenance,
+  type ProvenanceStatus,
+} from '../../data/provenance';
+import SourceFlag from './SourceFlag';
 import { STORY_PRESETS } from '../../data/storyPresets';
 import type { LayerPreset } from '../../data/storyPresets';
 
@@ -115,6 +123,30 @@ function getPresetLayerChips(preset: LayerPreset): { label: string; color: strin
   return chips;
 }
 
+const STATUSES = Object.keys(PROVENANCE_META) as ProvenanceStatus[];
+
+/** e.g. "3 unsourced · 1 analysis" across the layers a story turns on */
+function summarizePresetSources(preset: LayerPreset): string {
+  const ids = [
+    ...preset.alliances,
+    ...preset.trade,
+    ...preset.military,
+    ...preset.resources,
+    ...preset.natural,
+    ...preset.foodWater,
+    ...preset.illicit,
+    ...preset.space,
+    ...preset.health,
+  ];
+  return STATUSES.map((status) => ({
+    label: PROVENANCE_META[status].label.toLowerCase(),
+    count: ids.filter((id) => LAYER_PROVENANCE[id].status === status).length,
+  }))
+    .filter(({ count }) => count > 0)
+    .map(({ label, count }) => `${count} ${label}`)
+    .join(' · ');
+}
+
 function Chevron({ open }: { open: boolean }) {
   return (
     <svg
@@ -138,12 +170,14 @@ function LayerBtn({
   color,
   label,
   description,
+  provenance,
   onToggle,
 }: {
   active: boolean;
   color: string;
   label: string;
   description: string;
+  provenance: Provenance;
   onToggle: () => void;
 }) {
   return (
@@ -156,7 +190,10 @@ function LayerBtn({
         className="layer-swatch"
         style={{ background: active ? color : 'transparent', borderColor: color }}
       />
-      <span className="layer-label">{label}</span>
+      <span className="layer-label">
+        {label}
+        <SourceFlag provenance={provenance} showNote={active} />
+      </span>
       <span
         className={`badge badge-xs font-bold ${active ? '' : 'opacity-40'}`}
         style={
@@ -286,6 +323,10 @@ export default function LayerControl({
                         </span>
                       ))}
                     </div>
+                    <div className="preset-sources">
+                      <SourceFlag provenance={STORY_PROVENANCE} showNote />
+                      <span>Layers: {summarizePresetSources(preset)}</span>
+                    </div>
                     <button
                       className={`preset-activate-btn${isActive ? ' active' : ''}`}
                       style={
@@ -327,6 +368,18 @@ export default function LayerControl({
       {/* Layers tab */}
       {activeTab === 'layers' && (
         <ul className="layer-control-list">
+          <li>
+            <details className="source-key">
+              <summary>What the source labels mean</summary>
+              {STATUSES.map((status) => (
+                <SourceFlag
+                  key={status}
+                  provenance={{ status, note: PROVENANCE_META[status].meaning }}
+                  showNote
+                />
+              ))}
+            </details>
+          </li>
           {/* ── Terrain (Mapbox DEM) ─────────────────────────────────────────── */}
           <li className="layer-section">
             <SectionHeader
@@ -343,6 +396,7 @@ export default function LayerControl({
                     color="#6b7c3a"
                     label="Shaded relief"
                     description="Global hillshade from terrain elevation (2D)"
+                    provenance={LAYER_PROVENANCE.terrain}
                     onToggle={onTerrainReliefToggle}
                   />
                 </li>
@@ -352,6 +406,7 @@ export default function LayerControl({
                     color="#5a6d8a"
                     label="3D terrain"
                     description="Extruded surface with pitch; max pitch capped for stability"
+                    provenance={LAYER_PROVENANCE.terrain}
                     onToggle={onTerrain3dToggle}
                   />
                 </li>
@@ -382,6 +437,7 @@ export default function LayerControl({
                               color={def.color}
                               label={def.label}
                               description={def.description}
+                              provenance={LAYER_PROVENANCE[def.id]}
                               onToggle={() => onPowerAllianceToggle(id)}
                             />
                           </li>
@@ -417,6 +473,7 @@ export default function LayerControl({
                               color={layer.color}
                               label={layer.label}
                               description={layer.description}
+                              provenance={LAYER_PROVENANCE[layer.id]}
                               onToggle={() => onToggle(id)}
                             />
                           </li>
@@ -446,6 +503,7 @@ export default function LayerControl({
                       color={def.color}
                       label={def.label}
                       description={def.description}
+                      provenance={LAYER_PROVENANCE[def.id]}
                       onToggle={() => onMilitaryToggle(def.id)}
                     />
                   </li>
@@ -474,6 +532,7 @@ export default function LayerControl({
                           color={def.color}
                           label={def.label}
                           description={def.description}
+                          provenance={LAYER_PROVENANCE[def.id]}
                           onToggle={() => onNaturalToggle(id)}
                         />
                       </li>
@@ -501,6 +560,7 @@ export default function LayerControl({
                       color={def.color}
                       label={def.label}
                       description={def.description}
+                      provenance={LAYER_PROVENANCE[def.id]}
                       onToggle={() => onResourcesToggle(def.id)}
                     />
                   </li>
@@ -526,6 +586,7 @@ export default function LayerControl({
                       color={def.color}
                       label={def.label}
                       description={def.description}
+                      provenance={LAYER_PROVENANCE[def.id]}
                       onToggle={() => onFoodWaterToggle(def.id)}
                     />
                   </li>
@@ -551,6 +612,7 @@ export default function LayerControl({
                       color={def.color}
                       label={def.label}
                       description={def.description}
+                      provenance={LAYER_PROVENANCE[def.id]}
                       onToggle={() => onIllicitToggle(def.id)}
                     />
                   </li>
@@ -576,6 +638,7 @@ export default function LayerControl({
                       color={def.color}
                       label={def.label}
                       description={def.description}
+                      provenance={LAYER_PROVENANCE[def.id]}
                       onToggle={() => onSpaceToggle(def.id)}
                     />
                   </li>
@@ -601,6 +664,7 @@ export default function LayerControl({
                       color={def.color}
                       label={def.label}
                       description={def.description}
+                      provenance={LAYER_PROVENANCE[def.id]}
                       onToggle={() => onHealthToggle(def.id)}
                     />
                   </li>

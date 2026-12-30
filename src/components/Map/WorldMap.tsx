@@ -17,6 +17,8 @@ import HealthShockLayer, { HEALTH_INTERACTIVE_LAYER_IDS } from './HealthShockLay
 import GeoLabels from './GeoLabels';
 import GraticuleLayer from './GraticuleLayer';
 import StreetDetailLayers from './StreetDetailLayers';
+import SourceFlag, { LayerFlags } from '../UI/SourceFlag';
+import { HISTORICAL_BORDERS_PROVENANCE, SIMULATION_PROVENANCE } from '../../data/provenance';
 import LayerControl from '../UI/LayerControl';
 import TerrainReliefLayer, { TERRAIN_DEM_SOURCE_ID } from './TerrainReliefLayer';
 import HistoricalBordersLayer, { HISTORICAL_FILL_ID } from './HistoricalBordersLayer';
@@ -175,6 +177,7 @@ function buildTradeTooltip(props: Record<string, unknown>, layerId: string): Rea
           {props.teuCapacity as number}M TEU / year · {props.country as string}
         </div>
         {props.description && <div className="tooltip-desc">{props.description as string}</div>}
+        <LayerFlags ids={[props.category as string]} />
       </>
     );
   }
@@ -186,6 +189,7 @@ function buildTradeTooltip(props: Record<string, unknown>, layerId: string): Rea
         <div className="tooltip-stat" style={{ color: '#ef5350' }}>
           {props.throughput as string}
         </div>
+        <LayerFlags ids={[props.category as string]} />
       </>
     );
   }
@@ -193,6 +197,7 @@ function buildTradeTooltip(props: Record<string, unknown>, layerId: string): Rea
     <>
       <strong>{props.name as string}</strong>
       {props.description && <div className="tooltip-desc">{props.description as string}</div>}
+      <LayerFlags ids={[props.category as string]} />
     </>
   );
 }
@@ -711,7 +716,14 @@ export default function WorldMap({
       setTooltip({
         x: e.point.x,
         y: e.point.y,
-        content: <strong style={{ color: props.color }}>{props.name}</strong>,
+        content: (
+          <>
+            <strong style={{ color: props.color }}>{props.name}</strong>
+            <div className="tooltip-flags">
+              <SourceFlag provenance={HISTORICAL_BORDERS_PROVENANCE} />
+            </div>
+          </>
+        ),
       });
     } else if (mineralFeat) {
       const props = mineralFeat.properties as {
@@ -740,6 +752,7 @@ export default function WorldMap({
             )}
             {props.country && <div className="tooltip-stat">{props.country}</div>}
             {props.description && <div className="tooltip-desc">{props.description}</div>}
+            <LayerFlags ids={['minerals']} />
           </>
         ),
       });
@@ -770,6 +783,15 @@ export default function WorldMap({
               </div>
             )}
             {props.description && <div className="tooltip-desc">{props.description}</div>}
+            <LayerFlags
+              ids={[
+                cat === 'breadbasket'
+                  ? 'breadbaskets'
+                  : cat === 'fertilizer'
+                    ? 'fertilizerRoutes'
+                    : 'riverBasins',
+              ]}
+            />
           </>
         ),
       });
@@ -789,6 +811,7 @@ export default function WorldMap({
               Endemic belt (indicative) · {props.disease ?? 'vector risk'}
             </div>
             {props.vintageNote && <div className="tooltip-desc">{props.vintageNote}</div>}
+            <LayerFlags ids={['diseaseBelts']} />
           </>
         ),
       });
@@ -804,6 +827,7 @@ export default function WorldMap({
               Macro corridor (illustrative)
             </div>
             {props.description && <div className="tooltip-desc">{props.description}</div>}
+            <LayerFlags ids={['narcoticsRoutes']} />
           </>
         ),
       });
@@ -820,6 +844,7 @@ export default function WorldMap({
             </div>
             {props.country && <div className="tooltip-stat">{props.country}</div>}
             {props.notes && <div className="tooltip-desc">{props.notes}</div>}
+            <LayerFlags ids={['vaccineHubs']} />
           </>
         ),
       });
@@ -856,6 +881,7 @@ export default function WorldMap({
             )}
             {props.country && <div className="tooltip-stat">{props.country}</div>}
             {props.notes && <div className="tooltip-desc">{props.notes}</div>}
+            <LayerFlags ids={[props.pntCategory]} />
           </>
         ),
       });
@@ -877,6 +903,9 @@ export default function WorldMap({
                 {label}
               </div>
               <div className="tooltip-desc">{entry.rationale}</div>
+              <div className="tooltip-flags">
+                <SourceFlag provenance={SIMULATION_PROVENANCE} />
+              </div>
             </>
           ),
         });
@@ -982,6 +1011,16 @@ export default function WorldMap({
                     </span>
                   </div>
                 )}
+                <LayerFlags
+                  ids={[
+                    waterLevel && 'waterStress',
+                    foodLevel && 'foodImport',
+                    climateLevel && 'climateDisplacement',
+                    corruptionLevel && 'corruptionCpi',
+                    shadowLevel && 'shadowEconomy',
+                    healthSecLevel && 'healthSecurity',
+                  ]}
+                />
               </>
             )}
             {showCompareHint && (
@@ -1005,7 +1044,11 @@ export default function WorldMap({
         ),
       });
     } else if (naturalFeat) {
-      const props = naturalFeat.properties as { name?: string; description?: string };
+      const props = naturalFeat.properties as {
+        category?: string;
+        name?: string;
+        description?: string;
+      };
       setTooltip({
         x: e.point.x,
         y: e.point.y,
@@ -1013,11 +1056,13 @@ export default function WorldMap({
           <>
             <strong>{props.name}</strong>
             {props.description && <div className="tooltip-desc">{props.description}</div>}
+            <LayerFlags ids={[props.category]} />
           </>
         ),
       });
     } else if (militaryFeat) {
       const props = militaryFeat.properties as {
+        category?: string;
         name?: string;
         nation?: string;
         description?: string;
@@ -1039,6 +1084,7 @@ export default function WorldMap({
             )}
             {nationLabel && <div className="tooltip-stat">{nationLabel}</div>}
             {props.description && <div className="tooltip-desc">{props.description}</div>}
+            <LayerFlags ids={[props.category]} />
           </>
         ),
       });

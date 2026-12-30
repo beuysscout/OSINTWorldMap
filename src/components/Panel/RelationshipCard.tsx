@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 import type { CountryStaticData } from '../../types';
+import { RELATIONSHIP_PROVENANCE } from '../../data/provenance';
+import SourceFlag from '../UI/SourceFlag';
 import { flagUrl } from '../../utils/flags';
 import {
   computeRelationship,
@@ -108,7 +110,9 @@ export default function RelationshipCard({
         {/* Defense treaties */}
         {rel.defenseTreaties.length > 0 && (
           <div className="rel-section">
-            <div className="rel-section-label">Mutual Defense Treaties</div>
+            <div className="rel-section-label">
+              Mutual Defense Treaties <SourceFlag provenance={RELATIONSHIP_PROVENANCE.treaties} />
+            </div>
             <ul className="rel-list">
               {rel.defenseTreaties.map((t) => (
                 <li key={t.name} className="rel-list-item rel-list-item--neutral">
@@ -125,7 +129,9 @@ export default function RelationshipCard({
         {/* Security partnerships */}
         {rel.securityPartnerships.length > 0 && (
           <div className="rel-section">
-            <div className="rel-section-label">Security Partnerships</div>
+            <div className="rel-section-label">
+              Security Partnerships <SourceFlag provenance={RELATIONSHIP_PROVENANCE.partnerships} />
+            </div>
             <div className="tag-list">
               {rel.securityPartnerships.map((p) => (
                 <span key={p} className="badge badge-outline badge-info badge-sm">
@@ -139,7 +145,9 @@ export default function RelationshipCard({
         {/* Shared organizations */}
         {rel.sharedOrganizations.length > 0 && (
           <div className="rel-section">
-            <div className="rel-section-label">Shared Organizations</div>
+            <div className="rel-section-label">
+              Shared Organizations <SourceFlag provenance={RELATIONSHIP_PROVENANCE.organizations} />
+            </div>
             <div className="tag-list">
               {rel.sharedOrganizations.map((a) => (
                 <span key={a} className="badge badge-outline badge-info badge-sm">
@@ -153,7 +161,9 @@ export default function RelationshipCard({
         {/* Trade */}
         {hasTrade && (
           <div className="rel-section">
-            <div className="rel-section-label">Trade Relationship</div>
+            <div className="rel-section-label">
+              Trade Relationship <SourceFlag provenance={RELATIONSHIP_PROVENANCE.trade} />
+            </div>
             <ul className="rel-list">
               {rel.tradeLink.aListsB && (
                 <li className="rel-list-item rel-list-item--trade">
@@ -174,7 +184,9 @@ export default function RelationshipCard({
         {/* Tensions */}
         {hasTension && (
           <div className="rel-section">
-            <div className="rel-section-label">Tensions &amp; Disputes</div>
+            <div className="rel-section-label">
+              Tensions &amp; Disputes <SourceFlag provenance={RELATIONSHIP_PROVENANCE.tensions} />
+            </div>
             <ul className="rel-list">
               {rel.tension.aListsB && (
                 <li className="rel-list-item rel-list-item--tension">
@@ -195,7 +207,9 @@ export default function RelationshipCard({
         {/* Cultural links */}
         {hasCultural ? (
           <div className="rel-section">
-            <div className="rel-section-label">Cultural Links</div>
+            <div className="rel-section-label">
+              Cultural Links <SourceFlag provenance={RELATIONSHIP_PROVENANCE.culture} />
+            </div>
             {rel.sharedLanguages.length > 0 && (
               <div className="rel-sub-row">
                 <span className="rel-sub-label">Languages</span>
@@ -223,14 +237,19 @@ export default function RelationshipCard({
           </div>
         ) : (
           <div className="rel-section">
-            <div className="rel-section-label">Cultural Links</div>
+            <div className="rel-section-label">
+              Cultural Links <SourceFlag provenance={RELATIONSHIP_PROVENANCE.culture} />
+            </div>
             <p className="rel-empty">No shared major languages or religions on record.</p>
           </div>
         )}
 
         {/* Strategic interests overlap */}
         <div className="rel-section">
-          <div className="rel-section-label">Individual Strategic Interests</div>
+          <div className="rel-section-label">
+            Individual Strategic Interests{' '}
+            <SourceFlag provenance={RELATIONSHIP_PROVENANCE.interests} />
+          </div>
           <div className="rel-interests-grid">
             <div className="rel-interests-col">
               <div className="rel-interests-country">{countryA.name}</div>
